@@ -1,0 +1,92 @@
+{
+  "schema" : "santa-eval/v2",
+  "op" : "AvlTree.unsupported_eval_nodes_untaken_v6",
+  "blessed_by" : "jvm:sigma-state-6.0.7",
+  "source" : "santa:authored-avl-review-rows",
+  "entries" : [
+    {
+      "name" : "treelookup-untaken-true#0",
+      "script" : "sigmaProp(if (false) TreeLookup(T, K1, Pf).isDefined else true)  // TreeLookup parses; in a branch never taken it is never evaluated: true",
+      "tree_bytes_hex" : "0bdf01d1950100e6b764bf260acffd37c960dd946aacfdcc7fedb94dbf665e5581a4013a72e0cc32ea48020720000e2001010101010101010101010101010101010101010101010101010101010101010e8d0103e97b407dbcbf58aefc91cec7293c87b2afc236f1fbe52f88a0ec95cf3719ab210201010101010101010101010101010101010101010101010101010101010101010303030303030303030303030303030303030303030303030303030303030303000000020a0b03735ec187876c0e29b389129e0190b22fb6736f4b8bf07a9db07d67c8f17e2b83000104020101",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "SigmaProp",
+          "raw_hex" : "d3"
+        },
+        "cost" : 35,
+        "error" : null
+      }
+    },
+    {
+      "name" : "createavltree-none-untaken-true#1",
+      "script" : "sigmaProp(if (false) CreateAvlTree(7, d, 32, None).digest == d else true)  // four values, the fourth an Option[Int] constant; tree v3: true",
+      "tree_bytes_hex" : "0b57d195010093db6401b602070e21111111111111111111111111111111111111111111111111111111111111111111044028000e211111111111111111111111111111111111111111111111111111111111111111110101",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "SigmaProp",
+          "raw_hex" : "d3"
+        },
+        "cost" : 35,
+        "error" : null
+      }
+    },
+    {
+      "name" : "createavltree-getvar-untaken-v0-true#2",
+      "script" : "sigmaProp(if (false) CreateAvlTree(7, d, 32, getVar[Int](1)).digest == d else true)  // the fourth value an expression, at tree v0 (unsized): true",
+      "tree_bytes_hex" : "00d195010093db6401b602070e211111111111111111111111111111111111111111111111111111111111111111110440e301040e211111111111111111111111111111111111111111111111111111111111111111110101",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "SigmaProp",
+          "raw_hex" : "d3"
+        },
+        "cost" : 35,
+        "error" : null
+      }
+    },
+    {
+      "name" : "createavltree-getvar-option-untaken-true#3",
+      "script" : "sigmaProp(if (false) CreateAvlTree(7, d, 32, getVar[Option[Int]](2).get).digest == d else true)  // the fourth value a non-constant Option[Int]; tree v3: true",
+      "tree_bytes_hex" : "0b59d195010093db6401b602070e211111111111111111111111111111111111111111111111111111111111111111110440e4e302280e211111111111111111111111111111111111111111111111111111111111111111110101",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "SigmaProp",
+          "raw_hex" : "d3"
+        },
+        "cost" : 35,
+        "error" : null
+      }
+    }
+  ]
+}

@@ -6932,6 +6932,48 @@
       "unwalked" : 0,
       "version" : "v6"
     },
+    "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json" : {
+      "accepts" : 4,
+      "entries" : 4,
+      "methods" : [
+        "100:1 AvlTree.digest"
+      ],
+      "op" : "AvlTree.unsupported_eval_nodes_untaken_v6",
+      "ops" : [
+        "BoolToSigmaProp",
+        "Const",
+        "CreateAvlTree",
+        "EQ",
+        "GetVar",
+        "If",
+        "MethodCall",
+        "OptionGet",
+        "OptionIsDefined",
+        "TreeLookup"
+      ],
+      "provenance" : "authored",
+      "rejects" : 0,
+      "tree_shapes" : [
+        {
+          "accepts" : 1,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : false,
+          "rejects" : 0,
+          "tree_version" : 0
+        },
+        {
+          "accepts" : 3,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : true,
+          "rejects" : 0,
+          "tree_version" : 3
+        }
+      ],
+      "unwalked" : 0,
+      "version" : "v6"
+    },
     "v6/authored/AvlTree.unsupported_eval_nodes_v6.json" : {
       "accepts" : 0,
       "entries" : 2,
@@ -6952,6 +6994,50 @@
           "has_deserialize" : false,
           "has_size" : true,
           "rejects" : 2,
+          "tree_version" : 3
+        }
+      ],
+      "unwalked" : 0,
+      "version" : "v6"
+    },
+    "v6/authored/AvlTree.updateDigest_any_length_v6.json" : {
+      "accepts" : 4,
+      "entries" : 6,
+      "methods" : [
+        "100:1 AvlTree.digest",
+        "100:12 AvlTree.insert",
+        "100:15 AvlTree.updateDigest",
+        "100:8 AvlTree.updateOperations",
+        "100:9 AvlTree.contains",
+        "106:3 SigmaDslBuilder.serialize",
+        "106:4 SigmaDslBuilder.deserializeTo"
+      ],
+      "op" : "AvlTree.updateDigest_any_length_v6",
+      "ops" : [
+        "BoolToSigmaProp",
+        "Const",
+        "EQ",
+        "Global$",
+        "MethodCall",
+        "OptionIsDefined"
+      ],
+      "provenance" : "authored",
+      "rejects" : 2,
+      "tree_shapes" : [
+        {
+          "accepts" : 0,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : false,
+          "rejects" : 1,
+          "tree_version" : 0
+        },
+        {
+          "accepts" : 4,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : true,
+          "rejects" : 1,
           "tree_version" : 3
         }
       ],
@@ -9914,8 +10000,8 @@
       "version" : "v6"
     },
     "v6/authored/Global.serialize_Header.json" : {
-      "accepts" : 1,
-      "entries" : 1,
+      "accepts" : 2,
+      "entries" : 2,
       "methods" : [
         "106:3 SigmaDslBuilder.serialize"
       ],
@@ -9933,7 +10019,7 @@
       "rejects" : 0,
       "tree_shapes" : [
         {
-          "accepts" : 1,
+          "accepts" : 2,
           "constant_segregation" : true,
           "has_deserialize" : false,
           "has_size" : true,
@@ -18202,6 +18288,8 @@
         "v5/authored/Coll.patch_array_class_context.json",
         "v5/spec/AvlTree_properties_equivalence.json",
         "v6/authored/AvlTree.digest_any_collection_v6.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/Coll.patch_array_class_context_v6.json",
         "v6/captured/h111766-67eb9e994be2.json",
         "v6/captured/h111814-51ad38443b00.json",
@@ -18300,6 +18388,7 @@
         "v6/authored/AvlTree.method_call_charge_order_v6.json",
         "v6/authored/AvlTree.negative_keylength_tree_v6.json",
         "v6/authored/AvlTree.per_op_failure_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/Coll.unequal_pairs_readers_v6.json",
         "v6/captured/h111766-67eb9e994be2.json",
         "v6/captured/h111814-51ad38443b00.json",
@@ -18389,6 +18478,7 @@
         "v5/authored/AvlTree.updateOperations_updateDigest.json",
         "v5/authored/MethodCall.argument_widening.json",
         "v6/authored/AvlTree.digest_any_collection_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/MethodCall.argument_widening_v6.json"
       ],
       "name" : "AvlTree.updateDigest"
@@ -18459,6 +18549,7 @@
       "families" : [
         "v5/authored/AvlTree.updateOperations_updateDigest.json",
         "v6/authored/AvlTree.digest_any_collection_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/MethodCall.argument_widening_v6.json"
       ],
       "name" : "AvlTree.updateOperations"
@@ -18474,6 +18565,7 @@
         "v5/authored/AvlTree.wrong_tree_proof.json",
         "v6/authored/AvlTree.digest_any_collection_v6.json",
         "v6/authored/AvlTree.item_bind_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/captured/h261770-5dad90a5021b.json",
         "v6/captured/h264948-bf31b3635b88.json",
         "v6/captured/h265399-83f7c92a5d39.json",
@@ -18844,6 +18936,7 @@
     "106:3" : {
       "families" : [
         "v6/authored/AvlTree.digest_any_collection_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/Coll.length_limit_whole_trees_v6.json",
         "v6/authored/Coll.method_type_variable_names_v6.json",
         "v6/authored/Coll.patch_array_class_v6.json",
@@ -18901,6 +18994,7 @@
     "106:4" : {
       "families" : [
         "v6/authored/AND.item_by_item_context_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/Coll.method_type_variable_names_v6.json",
         "v6/authored/Evaluation.stypeToRType_sites_v6.json",
         "v6/authored/Global.deserializeTo_Box_token_window.json",
@@ -20870,6 +20964,8 @@
         "v5/spec/or_sigma_equivalence.json",
         "v5/spec/sigmaProp_equivalence.json",
         "v5/spec/substConstants_equivalence.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/BoolToSigmaProp.activated_version_gate_v6.json",
         "v6/authored/Coll.length_limit_whole_trees_v6.json",
         "v6/authored/ConstantPlaceholder.segregated_tuple_v6.json",
@@ -21469,6 +21565,8 @@
         "v6/authored/AvlTree.item_bind_edges_v6.json",
         "v6/authored/AvlTree.item_bind_v6.json",
         "v6/authored/AvlTree.method_call_charge_order_v6.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/BigInt.range_check_tree_version.json",
         "v6/authored/BigInt.shift_and_inverse_range_edges.json",
         "v6/authored/BinAnd.item_by_item_v6.json",
@@ -21835,6 +21933,7 @@
     },
     "CreateAvlTree" : {
       "families" : [
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
         "v6/authored/AvlTree.unsupported_eval_nodes_v6.json",
         "v6/authored/Unevaluated.node_kinds.json"
       ],
@@ -21944,6 +22043,8 @@
         "v5/spec/lazy_or_and_and_boolean_equivalence.json",
         "v6/authored/AND.item_by_item_v6.json",
         "v6/authored/AvlTree.digest_any_collection_v6.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/BinAnd.item_by_item_v6.json",
         "v6/authored/BinOr.item_by_item_v6.json",
         "v6/authored/ByIndex.tuple_item_v6.json",
@@ -23096,6 +23197,7 @@
         "v5/spec/xorOf_equivalence.json",
         "v6/authored/AND.item_by_item_context_v6.json",
         "v6/authored/AvlTree.item_bind_context_v6.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
         "v6/authored/Box.getReg_adversarial.json",
         "v6/authored/Box.getReg_dynamic_index.json",
         "v6/authored/ByIndex.tuple_item_v6.json",
@@ -23235,6 +23337,7 @@
         "v6/authored/Append.reference_array_store.json",
         "v6/authored/AvlTree.digest_any_collection_v6.json",
         "v6/authored/AvlTree.item_bind_context_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/BinAnd.item_by_item_v6.json",
         "v6/authored/BinOr.item_by_item_v6.json",
         "v6/authored/Coll.generic_producers_census_v6.json",
@@ -23442,6 +23545,7 @@
         "v6/authored/AvlTree.digest_any_collection_v6.json",
         "v6/authored/AvlTree.item_bind_context_v6.json",
         "v6/authored/AvlTree.item_bind_edges_v6.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
         "v6/authored/Box.getReg_adversarial.json",
         "v6/authored/Coll.append_concat_v6.json",
         "v6/authored/Coll.append_runtime_item_type.json",
@@ -23932,6 +24036,8 @@
         "v6/authored/AvlTree.method_call_charge_order_v6.json",
         "v6/authored/AvlTree.negative_keylength_tree_v6.json",
         "v6/authored/AvlTree.per_op_failure_v6.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/BigInt.shift_and_inverse_range_edges.json",
         "v6/authored/Box.getReg_adversarial.json",
         "v6/authored/Box.getReg_dynamic_index.json",
@@ -24387,6 +24493,7 @@
         "v5/spec/xorOf_equivalence.json",
         "v6/authored/AND.item_by_item_context_v6.json",
         "v6/authored/AvlTree.item_bind_context_v6.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
         "v6/authored/Box.getReg_adversarial.json",
         "v6/authored/Box.getReg_dynamic_index.json",
         "v6/authored/ByIndex.tuple_item_v6.json",
@@ -24576,6 +24683,8 @@
         "v5/authored/Evaluation.stypeToRType_sites.json",
         "v5/spec/Conditional_access_to_registers.json",
         "v6/authored/AvlTree.digest_any_collection_v6.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
+        "v6/authored/AvlTree.updateDigest_any_length_v6.json",
         "v6/authored/Box.getReg_adversarial.json",
         "v6/authored/Coll.unequal_pairs_readers_v6.json",
         "v6/authored/Evaluation.stypeToRType_sites_v6.json",
@@ -25343,6 +25452,7 @@
     "TreeLookup" : {
       "families" : [
         "v5/authored/AvlTree.unsupported_eval_nodes.json",
+        "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
         "v6/authored/AvlTree.unsupported_eval_nodes_v6.json"
       ],
       "op_codes" : [
@@ -26051,12 +26161,12 @@
   "schema" : "santa-coverage/v1",
   "tier" : "eval",
   "totals" : {
-    "accepts" : 22395,
+    "accepts" : 22404,
     "distinct_methods" : 162,
     "distinct_ops" : 90,
-    "entries" : 50018,
-    "files" : 486,
-    "rejects" : 27623,
+    "entries" : 50029,
+    "files" : 488,
+    "rejects" : 27625,
     "unwalked" : 2557
   }
 }
