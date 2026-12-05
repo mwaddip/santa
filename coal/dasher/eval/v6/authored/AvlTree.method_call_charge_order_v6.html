@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>dasher · eval/v6/authored/AvlTree.method_call_charge_order_v6: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>dasher &middot; <code>eval/v6/authored/AvlTree.method_call_charge_order_v6</code></h1>
+<p>5 red (not-implemented 5)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[F1] `tree.insert(true, Coll(2.toByte))` on a tree whose flags are all OFF — THROWS `IllegalArgumentException: argument type mismatch`: `insert` is reached by reflection (`evalMethod.invoke`, values.scala:1391), and a `Boolean` where a collection is declared is refused by the reflective call BEFORE the body's flag check (CErgoTreeEvaluator.scala:134) runs. SEPARATING: an evaluator that checks the flag first answers None (F1c)."><code>flag-off-insert-boolean-arg-errored#0</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+<tr><td title="[F2] `tree.update(Coll(), true)` on a tree whose flags are all OFF — THROWS `IllegalArgumentException: argument type mismatch`: `update` is reached by reflection (`evalMethod.invoke`, values.scala:1391), and a `Boolean` where a collection is declared is refused by the reflective call BEFORE the body's flag check (CErgoTreeEvaluator.scala:170) runs. SEPARATING: an evaluator that checks the flag first answers None (F2c)."><code>flag-off-update-boolean-arg-errored#2</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+<tr><td title="[F3] `tree.remove(true, Coll(2.toByte))` on a tree whose flags are all OFF — THROWS `IllegalArgumentException: argument type mismatch`: `remove` is reached by reflection (`evalMethod.invoke`, values.scala:1391), and a `Boolean` where a collection is declared is refused by the reflective call BEFORE the body's flag check (CErgoTreeEvaluator.scala:234) runs. SEPARATING: an evaluator that checks the flag first answers None (F3c)."><code>flag-off-remove-boolean-arg-errored#4</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+<tr><td title="[F4] `tree.insertOrUpdate(Coll(), true)` on a tree whose flags are all OFF — THROWS `IllegalArgumentException: argument type mismatch`: `insertOrUpdate` is reached by reflection (`evalMethod.invoke`, values.scala:1391), and a `Boolean` where a collection is declared is refused by the reflective call BEFORE the body's flag check (CErgoTreeEvaluator.scala:201) runs. SEPARATING: an evaluator that checks the flag first answers None (F4c)."><code>flag-off-insertOrUpdate-boolean-arg-errored#6</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+<tr><td title="[F5] `zeroTree.insert(true, Coll(2.toByte))` on an all-zero digest, key length 32, flags are all OFF — THROWS `IllegalArgumentException: argument type mismatch`: `insert` is reached by reflection (`evalMethod.invoke`, values.scala:1391), and a `Boolean` where a collection is declared is refused by the reflective call BEFORE the body's flag check (CErgoTreeEvaluator.scala:134) runs. SEPARATING: an evaluator that checks the flag first answers None (F5c)."><code>flag-off-zero-digest-insert-boolean-arg-errored#8</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+</table>
+</body></html>

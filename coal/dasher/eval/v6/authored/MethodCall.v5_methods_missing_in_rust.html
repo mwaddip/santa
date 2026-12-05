@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>dasher · eval/v6/authored/MethodCall.v5_methods_missing_in_rust: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>dasher &middot; <code>eval/v6/authored/MethodCall.v5_methods_missing_in_rust</code></h1>
+<p>4 red (not-implemented 4)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="`SELF.R0.isDefined` with R0 as a PropertyCall (SBox id 9). **The JVM PARSES it and CANNOT INVOKE it:** `NoSuchMethodException: sigma.Box.R0()`. The descriptor is `R0[T](implicit cT: RType[T])`, so a reflective lookup for a no-arg `R0()` finds nothing — the probe's own suspicion, confirmed. The dedicated `ExtractRegisterAs` node does the same job at cost 60.  // row 3 of the probe"><code>box_r0_is_defined-errored#2</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+<tr><td title="`SELF.R4.isDefined` (SBox id 13). Same `NoSuchMethodException: sigma.Box.R4()`. R0 is mandatory and R4 is not, and it makes NO difference — the failure is the lookup, before any register is read, so all ten of R0..R9 are dead the same way.  // row 4 of the probe"><code>box_r4_is_defined-errored#3</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+<tr><td title="`Global.some[Int](5).getOrElse(9)` — SOption id 4, Fixed 20. **PARSES and CANNOT BE INVOKED:** `NoSuchMethodException: scala.Option.getOrElse(int)`. Scala's `getOrElse` takes a BY-NAME default (`Function0`), so no `getOrElse(int)` exists — the probe's second suspicion, also confirmed. The dedicated `OptionGetOrElse` node works, at cost 30.  // row 9 of the probe"><code>option_get_or_else_some-errored#8</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+<tr><td title="`Global.none[Int].getOrElse(9)`. The same `NoSuchMethodException` — the receiver being `none` changes nothing, because the lookup fails before the receiver is used.  // row 10 of the probe"><code>option_get_or_else_none-errored#9</code> <span class="dim">[not-implemented]</span></td><td><code>errored</code></td><td><code>not-implemented</code></td><td class="note"></td></tr>
+</table>
+</body></html>
