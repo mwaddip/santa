@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>dasher · eval/v6/authored/Global.serialize_runtime_class_empty_wrong_elem: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>dasher &middot; <code>eval/v6/authored/Global.serialize_runtime_class_empty_wrong_elem</code></h1>
+<p>2 red (reject 2)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[A] `Global.serialize(if (false) Coll[Byte]() else Coll[Int]())` — an empty collection of the wrong runtime class. STATIC TYPE: `Coll[Byte]`; RUNTIME VALUE: `Coll[Int]()` (empty). REFUSED (`ClassCastException: class [I cannot be cast to class [B`). THE FINDING: ergots accepts and returns `Coll(0)` at cost 45 because the element-kind checks pass vacuously on an empty collection. The JVM's cast of the backing array to the static element type's array class fires regardless of item count. **SEPARATING: empty wrong-class collection.**"><code>static_coll_byte_runtime_coll_int_empty-errored#0</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;elem&quot;:{&quot;tag&quot;:&quot;SByte&quot;},&quot;items&quot;:[{&quot;kind&quot;:&quot;Byte&quot;,&quot;value&quot;:0}],&quot;kind&quot;:&quot;Coll&quot;} @ cost 45</code></td><td class="note"></td></tr>
+<tr><td title="[B] `Global.serialize(if (false) Coll[Boolean]() else Coll[Int]())` — same shape, Boolean static type. STATIC TYPE: `Coll[Boolean]`; RUNTIME VALUE: `Coll[Int]()` (empty). REFUSED (`ClassCastException: class [I cannot be cast to class [Z`). Same root cause as A: the JVM casts the backing array regardless of item count. **SEPARATING: empty wrong-class collection at Boolean element type.**"><code>static_coll_boolean_runtime_coll_int_empty-errored#1</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;elem&quot;:{&quot;tag&quot;:&quot;SByte&quot;},&quot;items&quot;:[{&quot;kind&quot;:&quot;Byte&quot;,&quot;value&quot;:0}],&quot;kind&quot;:&quot;Coll&quot;} @ cost 45</code></td><td class="note"></td></tr>
+</table>
+</body></html>
