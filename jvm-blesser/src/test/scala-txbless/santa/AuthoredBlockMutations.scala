@@ -36,7 +36,8 @@ object AuthoredBlockMutations {
                                     mutate: Json => Json,
                                     donorSlug: String = MidEpochDonor,
                                     entryName: Option[String] = None,
-                                    description: String)
+                                    description: String,
+                                    blessedBy: String = BlessedBy)
 
   // ── hex tampering helpers (length-preserving, stay lowercase hex) ──────────
 
@@ -93,6 +94,15 @@ object AuthoredBlockMutations {
     val swapped = bt.txs.updated(0, bt.txs(1)).updated(1, bt.txs(0))
     c.set(Json.fromString(BlockSectionBytes.hexOf(bt.headerId, bt.blockVersion, swapped))).top
       .getOrElse(sys.error("txs-reorder: cursor set failed"))
+  }
+
+  /** Swap the first two extension fields: keys and values kept, only the order changes. */
+  private def swapFirstTwoExtensionFields(entry: Json): Json = {
+    val c = cursorAt(entry, Seq("block", "extension", "fields"))
+    val fs = c.focus.flatMap(_.asArray).getOrElse(sys.error("extension-tamper: extension.fields is not an array"))
+    if (fs.size < 2 || fs(0) == fs(1)) sys.error("extension-tamper: need two different fields to swap")
+    c.set(Json.fromValues(fs.updated(0, fs(1)).updated(1, fs(0)))).top
+      .getOrElse(sys.error("extension-tamper: cursor set failed"))
   }
 
   /** Remove the ADProofs section: its bytes and its digest both empty. Hand-made in July 2026 with a
@@ -164,7 +174,15 @@ object AuthoredBlockMutations {
     Mutation("proofless", "blake2b256(proofBytes)", dropProofs, entryName = Some("proofless-2666"),
       description = "Block 2666 with no ADProofs section: its bytes and its digest both empty. The empty " +
         "bytes cannot hash to the header's `adProofsRoot`, so the block is INVALID: the degenerate limit of " +
-        "adproof-tamper."))
+        "adproof-tamper."),
+    // 8. reorder two extension fields → the fields' Merkle root no longer matches extensionRoot
+    Mutation("extension-tamper", "extensionRoot mismatch", swapFirstTwoExtensionFields,
+      description = "Block 2666 with its first two extension fields swapped: every field keeps its key and " +
+        "value, only their order changes, so the fields' Merkle root no longer matches the header's " +
+        "`extensionRoot` (`extensionHash` in the header JSON) and the block is INVALID. The header and its PoW " +
+        "are untouched, and the block's `extension.digest` is left at the header's value. This pins the root " +
+        "check; the extension content rules (`exValueLength`, `exDuplicateKeys`) are not in this oracle.",
+      blessedBy = "jvm:ergo-core-6.0.8-execTransactions-model"))
 
   // ── donor loading ───────────────────────────────────────────────────────────
 
@@ -215,7 +233,7 @@ object AuthoredBlockMutations {
     val envelope = Json.obj(
       "schema"     -> Json.fromString("santa-block/v1"),
       "op"         -> Json.fromString(s"block:mutation:${m.name}"),
-      "blessed_by" -> Json.fromString(BlessedBy),
+      "blessed_by" -> Json.fromString(m.blessedBy),
       "entries"    -> Json.arr(entry))
 
     (m.name, envelope)

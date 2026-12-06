@@ -5,6 +5,7 @@ import io.circe.Json
 import org.ergoplatform.ErgoBox
 import org.ergoplatform.http.api.ApiCodecs
 import org.ergoplatform.modifiers.history.{ADProofs, BlockTransactions, BlockTransactionsSerializer, CPreHeader}
+import org.ergoplatform.modifiers.history.extension.ExtensionCandidate
 import org.ergoplatform.modifiers.history.header.Header
 import org.ergoplatform.modifiers.mempool.ErgoTransaction
 import org.ergoplatform.modifiers.state.StateChanges
@@ -122,6 +123,26 @@ object BlockEngine extends ApiCodecs {
           if (!java.util.Arrays.equals(computed, header.transactionsRoot))
             Some(s"bsCorrespondsToHeader: transactionsRoot mismatch " +
               s"(computed ${hex(computed)} != header ${hex(header.transactionsRoot)})")
+          else None
+        }
+        // The extension section, by the same rule: the Merkle root of its delivered fields, in their order, must
+        // equal header.extensionRoot (extensionHash in the header JSON; the node's bsCorrespondsToHeader for the
+        // Extension section). The extension content rules (exValueLength, exDuplicateKeys) are not modelled: a
+        // block mined over an extension that breaks one has a matching root and is not refused here.
+        .orElse {
+          val fields: Seq[(Array[Byte], Array[Byte])] =
+            blockJson.hcursor.downField("extension").downField("fields").focus.flatMap(_.asArray)
+              .getOrElse(sys.error("block: extension.fields missing"))
+              .map { pair =>
+                val kv = pair.asArray.filter(_.size == 2).getOrElse(sys.error("block: an extension field is not a pair"))
+                def bytesOf(j: Json): Array[Byte] = j.asString.flatMap(h => scorex.util.encode.Base16.decode(h).toOption)
+                  .getOrElse(sys.error("block: an extension field is not hex"))
+                (bytesOf(kv(0)), bytesOf(kv(1)))
+              }
+          val computed = ExtensionCandidate(fields).digest
+          if (!java.util.Arrays.equals(computed, header.extensionRoot))
+            Some(s"bsCorrespondsToHeader: extensionRoot mismatch " +
+              s"(computed ${hex(computed)} != header ${hex(header.extensionRoot)})")
           else None
         }
 

@@ -172,6 +172,13 @@ executable form; every interpreter is proven against them (SANTA's in `santa-che
   section is a consensus reject. This class is live in the wild: the rust AVL prover emits
   valid-but-non-canonical proofs for data-input lookups — the reason seed 28474 is not yet
   a vector.
+- **The extension section matches its header.** The Merkle root of the delivered `extension.fields`, in their
+  order, must equal the header's `extensionRoot` (`extensionHash` in the header JSON), as for the transactions
+  section (`extension-tamper` reorders two fields). The block's `extension.digest` is not authoritative: recompute
+  it.
+- **Extension-content exclusion.** The oracle does not run the extension content rules (`exValueLength`,
+  `exDuplicateKeys`). A block mined over an extension that breaks one has a matching root, so it would bless valid
+  here; the corpus has no vector for them, and changing a captured block's extension cannot make one.
 - **The version gate fires only at epoch boundaries.** The JVM compares the parameters'
   declared blockVersion to `header.version` only inside `processExtension`, which runs iff
   `header.votingStarts(votingEpochLength)` (`ErgoStateContext.scala:246`); mid-epoch the
@@ -182,8 +189,8 @@ executable form; every interpreter is proven against them (SANTA's in `santa-che
 - **JVM oracle recipe (compact).** Gated `BlockEngine` (ergo-core composition,
   equivalence-anchored against the node-module `ErgoState.execTransactions` on block 2666):
   header/section tier (`exBlockVersion` params-vs-header at epoch boundaries only ·
-  `hdrPoW` `powScheme.validate` · `bsCorrespondsToHeader` transactionsRoot +
-  proofs-section digest) → per-tx `validateStateless`/`validateStateful` with threaded accumulated cost
+  `hdrPoW` `powScheme.validate` · `bsCorrespondsToHeader` transactionsRoot + extensionRoot (the Merkle root of
+  the delivered extension fields) + proofs-section digest) → per-tx `validateStateless`/`validateStateful` with threaded accumulated cost
   (first failure stops, node `cfor` semantics) → `ADProofs.verify` replaying the
   reproduced `ErgoState.stateChanges` (TreeMap-ordered Remove/Insert with in-block
   create-then-spend collapse; dataInput Lookups in tx order; operations =
@@ -245,9 +252,9 @@ at bless time.
 rust-regenerated proof verifies but is non-canonical for the data-input Lookup. Joins
 when a JVM UTXO source regenerates it or the fork fix lands.
 
-**Authored (8):** the four rows of `kept-tree-bytes-in-block` (§6 — a synthetic block, not a
-mutation) and seven mutation classes: `params-shrink-maxBlockCost` · `stateroot-flip` · `adproof-tamper` ·
-`txs-reorder` · `pow-solution-flip` · `proofless` over the 2666 donor + **`version-gate`
+**Authored (9):** the four rows of `kept-tree-bytes-in-block` (§6 — a synthetic block, not a
+mutation) and eight mutation classes: `params-shrink-maxBlockCost` · `stateroot-flip` · `adproof-tamper` ·
+`txs-reorder` · `pow-solution-flip` · `proofless` · `extension-tamper` over the 2666 donor + **`version-gate`
 over the epoch-boundary-2560 donor** (its first, mid-epoch authoring was retired by the §5
 finding; over a boundary the gate genuinely fires on-chain). The mutation shrinks the
 HANDED `parameters.table["123"]` while the block's own extension still packs

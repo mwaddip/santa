@@ -250,7 +250,7 @@ headers a script sees, the pre-header and the parameters → `valid`, and the co
 
 ## Block
 
-15 entries in 12 files, in the digest-state shape: the parent state digest, up to ten headers, the parameters, and
+16 entries in 13 files, in the digest-state shape: the parent state digest, up to ten headers, the parameters, and
 the block with its ADProofs → `valid`, the computed post-state digest, and the cost. A block's transactions travel as
 the section's bytes, because a JSON transaction re-writes its trees.
 
@@ -258,6 +258,7 @@ the section's bytes, because a JSON transaction re-writes its trees.
   epoch-boundary block 2560.
 - **Authored mutations**, each confirmed to reject for its intended reason:
   - `adproof-tamper`;
+  - `extension-tamper` (two extension fields reordered: their Merkle root against the header's `extensionRoot`);
   - `params-shrink-maxBlockCost`;
   - `pow-solution-flip`;
   - `proofless`;

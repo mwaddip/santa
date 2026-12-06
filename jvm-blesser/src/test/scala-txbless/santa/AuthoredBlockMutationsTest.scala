@@ -15,7 +15,7 @@ class AuthoredBlockMutationsTest extends munit.FunSuite {
 
   private val Classes = Seq(
     "params-shrink-maxBlockCost", "stateroot-flip", "adproof-tamper",
-    "txs-reorder", "pow-solution-flip", "version-gate", "proofless")
+    "txs-reorder", "pow-solution-flip", "version-gate", "proofless", "extension-tamper")
 
   /** Per-class donor (the source-string assertion below): version-gate rides the
     * epoch-boundary donor — exBlockVersion fires only at epochStarts. */
@@ -40,7 +40,7 @@ class AuthoredBlockMutationsTest extends munit.FunSuite {
 
   test("blessed class set matches spec §7 exactly") {
     assertEquals(blessed.map(_._1), Classes,
-      "mutation classes drifted from the committed set (spec §7 ranking, then proofless)")
+      "mutation classes drifted from the committed set (spec §7 ranking, then proofless, extension-tamper)")
   }
 
   // ── per-class vector shape ────────────────────────────────────────────────
@@ -98,6 +98,16 @@ class AuthoredBlockMutationsTest extends munit.FunSuite {
     val donorIds = BlockSectionBytes.parse(section("params-shrink-maxBlockCost")).txs.map(_.id)
     assert(donorIds.size >= 2, "the donor needs two transactions to swap")
     assertEquals(ids, donorIds.updated(0, donorIds(1)).updated(1, donorIds(0)))
+  }
+
+  test("extension-tamper holds the donor's extension fields with only the first two swapped") {
+    def fields(name: String) = entry(name).downField("block").downField("extension").downField("fields")
+      .focus.flatMap(_.asArray).getOrElse(fail(s"$name: extension.fields missing"))
+    val donor = fields("params-shrink-maxBlockCost")
+    assert(donor.size >= 2 && donor(0) != donor(1), "the donor needs two different fields to swap")
+    assertEquals(fields("extension-tamper"), donor.updated(0, donor(1)).updated(1, donor(0)))
+    assertEquals(entry("extension-tamper").downField("block").downField("header").focus,
+      entry("params-shrink-maxBlockCost").downField("block").downField("header").focus)
   }
 
   test("proofless removes the ADProofs section: bytes and digest both empty") {
