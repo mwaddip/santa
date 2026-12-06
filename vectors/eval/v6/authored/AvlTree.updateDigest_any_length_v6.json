@@ -1,0 +1,128 @@
+{
+  "schema" : "santa-eval/v2",
+  "op" : "AvlTree.updateDigest_any_length_v6",
+  "blessed_by" : "jvm:sigma-state-6.0.7",
+  "source" : "santa:authored-avl-review-rows",
+  "entries" : [
+    {
+      "name" : "deserializeTo-1byte-errored#0",
+      "script" : "sigmaProp(deserializeTo[AvlTree](serialize(T.updateDigest(Coll(1)))).digest == Coll(1))  // the reader takes 33 digest bytes and the 4 bytes run out: errored",
+      "tree_bytes_hex" : "0b3fd193db6401dc6a04dd01dc6a03dd01dc640f64bf260acffd37c960dd946aacfdcc7fedb94dbf665e5581a4013a72e0cc32ea4802072000010e0101640e0101",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "deserializeTo-34byte-false#1",
+      "script" : "sigmaProp(deserializeTo[AvlTree](serialize(T.updateDigest(34 x 0x33))).digest == d)  // the reader takes a 33-byte digest, so the tree it returns does not have d as its digest: false (the row checks the digest only)",
+      "tree_bytes_hex" : "0b8101d193db6401dc6a04dd01dc6a03dd01dc640f64bf260acffd37c960dd946aacfdcc7fedb94dbf665e5581a4013a72e0cc32ea4802072000010e2233333333333333333333333333333333333333333333333333333333333333333333640e2233333333333333333333333333333333333333333333333333333333333333333333",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "SigmaProp",
+          "raw_hex" : "d2"
+        },
+        "cost" : 325,
+        "error" : null
+      }
+    },
+    {
+      "name" : "contains-34byte-false#2",
+      "script" : "sigmaProp(T.updateDigest(34 x 0x33).contains(K1, Pf) == false)  // no verifier over a 34-byte digest: contains is false",
+      "tree_bytes_hex" : "0b8702d193dc6409dc640f64bf260acffd37c960dd946aacfdcc7fedb94dbf665e5581a4013a72e0cc32ea4802072000010e2233333333333333333333333333333333333333333333333333333333333333333333020e2001010101010101010101010101010101010101010101010101010101010101010e8d0103e97b407dbcbf58aefc91cec7293c87b2afc236f1fbe52f88a0ec95cf3719ab210201010101010101010101010101010101010101010101010101010101010101010303030303030303030303030303030303030303030303030303030303030303000000020a0b03735ec187876c0e29b389129e0190b22fb6736f4b8bf07a9db07d67c8f17e2b83000104020100",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "SigmaProp",
+          "raw_hex" : "d3"
+        },
+        "cost" : 301,
+        "error" : null
+      }
+    },
+    {
+      "name" : "insert-1byte-v3-none#3",
+      "script" : "sigmaProp(T.updateDigest(Coll(1)).insert(Coll((K2, 0c)), Pf).isDefined)  // over T's own digest this insert succeeds; over 1 byte it fails, and at tree v3 the failed insert is None, so false",
+      "tree_bytes_hex" : "0bea01d1e6dc640cdc640f64bf260acffd37c960dd946aacfdcc7fedb94dbf665e5581a4013a72e0cc32ea4802072000010e0101020c3c0e0e01200202020202020202020202020202020202020202020202020202020202020202010c0e8d0103e97b407dbcbf58aefc91cec7293c87b2afc236f1fbe52f88a0ec95cf3719ab210201010101010101010101010101010101010101010101010101010101010101010303030303030303030303030303030303030303030303030303030303030303000000020a0b03735ec187876c0e29b389129e0190b22fb6736f4b8bf07a9db07d67c8f17e2b8300010402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "SigmaProp",
+          "raw_hex" : "d2"
+        },
+        "cost" : 328,
+        "error" : null
+      }
+    },
+    {
+      "name" : "insert-1byte-v0-errored#4",
+      "script" : "sigmaProp(T.updateDigest(Coll(1)).insert(Coll((K2, 0c)), Pf).isDefined)  // the same at tree v0 (unsized): below tree v3 the failed insert raises, errored",
+      "tree_bytes_hex" : "00d1e6dc640cdc640f64bf260acffd37c960dd946aacfdcc7fedb94dbf665e5581a4013a72e0cc32ea4802072000010e0101020c3c0e0e01200202020202020202020202020202020202020202020202020202020202020202010c0e8d0103e97b407dbcbf58aefc91cec7293c87b2afc236f1fbe52f88a0ec95cf3719ab210201010101010101010101010101010101010101010101010101010101010101010303030303030303030303030303030303030303030303030303030303030303000000020a0b03735ec187876c0e29b389129e0190b22fb6736f4b8bf07a9db07d67c8f17e2b8300010402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "updateOperations-1byte-true#5",
+      "script" : "sigmaProp(T.updateDigest(Coll(1)).updateOperations(0).digest == Coll(1))  // the stored digest is kept",
+      "tree_bytes_hex" : "0b3ad193db6401dc6408dc640f64bf260acffd37c960dd946aacfdcc7fedb94dbf665e5581a4013a72e0cc32ea4802072000010e01010102000e0101",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "SigmaProp",
+          "raw_hex" : "d3"
+        },
+        "cost" : 165,
+        "error" : null
+      }
+    }
+  ]
+}
