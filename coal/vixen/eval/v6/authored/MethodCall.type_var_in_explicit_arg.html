@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>vixen · eval/v6/authored/MethodCall.type_var_in_explicit_arg: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>vixen &middot; <code>eval/v6/authored/MethodCall.type_var_in_explicit_arg</code></h1>
+<p>6 red (value 6)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[S1] Global.some[Q](1): MethodCallSerializer applies T -&gt; Q then specializeFor unifies Q := SInt from IntConstant(1), so mtype.tRange is Option[SInt] and extraDescriptors succeeds (Some(1) @19). SEPARATING: catches evaluators that run stypeToRType on raw explicitTypeArgs[T] instead of specialized mtype."><code>global_some_Q_int_arg-accept#6</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1}} @ cost 19</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[S2] Global.some[T](1): T -&gt; T then specializeFor unifies T := SInt from IntConstant(1) -&gt; ACCEPTS (Some(1) @19). SEPARATING."><code>global_some_T_int_arg-accept#7</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1}} @ cost 19</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[S3] Global.serialize(Global.some[Q](1)): mc.tpe is Option[SInt], so serialization succeeds with Coll(1, 2) @42. SEPARATING."><code>serialize_global_some_Q_int_arg-accept#8</code> <span class="dim">[value]</span></td><td><code>{&quot;elem&quot;:{&quot;tag&quot;:&quot;SByte&quot;},&quot;items&quot;:[{&quot;kind&quot;:&quot;Byte&quot;,&quot;value&quot;:1},{&quot;kind&quot;:&quot;Byte&quot;,&quot;value&quot;:2}],&quot;kind&quot;:&quot;Co… @ cost 42</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[S4] Global.some[Option[Q]](Global.none[Int]): specializeFor unifies Option[Q] with Option[SInt] -&gt; Q := SInt, so mtype.tRange is Option[Option[SInt]] -&gt; ACCEPTS. SEPARATING."><code>global_some_Option_Q_none_int-accept#9</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null}} @ cost 28</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[S5] Global.some[Coll[Q]](Coll[Int]()): specializeFor unifies Coll[Q] with Coll[SInt] -&gt; Q := SInt -&gt; ACCEPTS. SEPARATING."><code>global_some_Coll_Q_coll_int-accept#10</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:{&quot;elem&quot;:{&quot;tag&quot;:&quot;SInt&quot;},&quot;items&quot;:[],&quot;kind&quot;:&quot;Coll&quot;}} @ cost 19</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[S9] Global.some[Coll[T]](Coll[Int]()): nested self-named T unifies T := SInt before second explicit substitution, so Option[Coll[SInt]] accepts cleanly. SEPARATING."><code>global_some_Coll_T_coll_int-accept#31</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:{&quot;elem&quot;:{&quot;tag&quot;:&quot;SInt&quot;},&quot;items&quot;:[],&quot;kind&quot;:&quot;Coll&quot;}} @ cost 19</code></td><td><code>errored</code></td><td class="note"></td></tr>
+</table>
+</body></html>

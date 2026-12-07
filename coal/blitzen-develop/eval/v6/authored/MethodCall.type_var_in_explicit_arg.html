@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>blitzen-develop · eval/v6/authored/MethodCall.type_var_in_explicit_arg: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>blitzen-develop &middot; <code>eval/v6/authored/MethodCall.type_var_in_explicit_arg</code></h1>
+<p>11 red (reject 8 · value 2 · panicked 1)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[N1] sigmaProp(!Global.none[Q].isDefined): explicit type arg STypeVar(Q) fails in extraDescriptors / stypeToRType at eval. SEPARATING."><code>global_none_Q_isDefined-errored#0</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d3&quot;} @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[N2] Global.none[Q]: bare call fails in extraDescriptors / stypeToRType(Q). SEPARATING."><code>global_none_Q-errored#1</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null} @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[N3] Global.none[Option[Q]]: nested type variable Q inside Option[Q] fails in stypeToRType. SEPARATING."><code>global_none_Option_Q-errored#2</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null} @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[N4] Global.none[T]: self-named type variable T fails in extraDescriptors / stypeToRType(T). SEPARATING."><code>global_none_T-errored#3</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null} @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[S7] Global.some[Int](OptionGet(optMapR)): explicit T -&gt; SInt makes mtype concrete before arg unification -&gt; ACCEPTS (Some(1) @102). CONTROL."><code>global_some_Int_unspecialized_arg-accept#12</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1}} @ cost 102</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[D1] sigmaProp(!Global.deserializeTo[Option[Q]](Coll(0.toByte)).isDefined): fails in deserializeTo_eval stypeToRType(mc.tpe). SEPARATING."><code>global_deserializeTo_Option_Q-errored#14</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d3&quot;} @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[D4] Global.deserializeTo[Coll[T]](Coll(0.toByte)): double explicit substitution yields Coll[Coll[T]] and fails in stypeToRType. SEPARATING."><code>global_deserializeTo_Coll_T-errored#17</code> <span class="dim">[panicked]</span></td><td><code>errored</code></td><td><code>panicked</code></td><td class="note">the actual fails santa-eval.actuals.schema.json: value: {&quot;elem&quot;:{&quot;tag&quot;:&quot;STypeVar(\&quot;T\&quot;)&quot;},&quot;items&quot;:[],&quot;kind&quot;:&quot;Coll&quot;} is not valid under any of the schemas listed in the 'oneOf' keyword</td></tr>
+<tr><td title="[B4] Box.getReg[Int](4): concrete baseline returning None. CONTROL."><code>box_getReg_Int_control-accept#26</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null} @ cost 64</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[C1] CONTEXT.getVarFromInput[Q](0, 1): fails in extraDescriptors / stypeToRType(Q). SEPARATING."><code>context_getVarFromInput_Q-errored#27</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null} @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[C2] CONTEXT.getVarFromInput[Option[Q]](0, 1): nested Q fails in extraDescriptors / stypeToRType. SEPARATING."><code>context_getVarFromInput_Option_Q-errored#28</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null} @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[C3] CONTEXT.getVarFromInput[T](0, 1): self-named T fails in extraDescriptors / stypeToRType(T). SEPARATING."><code>context_getVarFromInput_T-errored#29</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null} @ cost 0</code></td><td class="note"></td></tr>
+</table>
+</body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>blitzen-develop · eval/v6/authored/MethodCall.int_owner_type_specialization: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>blitzen-develop &middot; <code>eval/v6/authored/MethodCall.int_owner_type_specialization</code></h1>
+<p>6 red (value 6)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[A1] if (true) true else (Int.bitwiseOr(1, 1L) == 1): SIntMethods.bitwiseOr keeps concrete SInt range when arg width mismatches, so EQ(SInt, SInt) parses and returns true @20. SEPARATING."><code>dead_int_bitwiseOr_int_long_eq_int-accept#0</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Boolean&quot;,&quot;value&quot;:true} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[A2] if (true) true else (Int.shiftLeft(1, 1L) == 1): SIntMethods.shiftLeft keeps concrete SInt range, so EQ(SInt, SInt) parses and returns true @20. SEPARATING."><code>dead_int_shiftLeft_int_long_eq_int-accept#1</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Boolean&quot;,&quot;value&quot;:true} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[A3] if (true) true else (Int.bitwiseOr(1L, 1L) == 1): even when both receiver and arg are Long, SIntMethods.bitwiseOr keeps concrete owner type SInt, so EQ(SInt, SInt) parses and returns true @20. SEPARATING."><code>dead_int_bitwiseOr_long_long_eq_int-accept#2</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Boolean&quot;,&quot;value&quot;:true} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[C1] if (true) true else (Byte.bitwiseOr(1.toByte, 1) == 1.toByte): SByte owner type parses. SEPARATING."><code>dead_byte_bitwiseOr_byte_int_eq_byte-accept#10</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Boolean&quot;,&quot;value&quot;:true} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[C3] if (true) true else (Short.bitwiseOr(1.toShort, 1) == 1.toShort): SShort owner type parses. SEPARATING."><code>dead_short_bitwiseOr_short_int_eq_short-accept#12</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Boolean&quot;,&quot;value&quot;:true} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[C5] if (true) true else (Long.bitwiseOr(1L, 1) == 1L): SLong owner type parses. SEPARATING."><code>dead_long_bitwiseOr_long_int_eq_long-accept#14</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Boolean&quot;,&quot;value&quot;:true} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+</table>
+</body></html>

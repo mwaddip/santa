@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>blitzen-develop · eval/v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>blitzen-develop &middot; <code>eval/v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6</code></h1>
+<p>3 red (value 3)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="sigmaProp(if (false) CreateAvlTree(7, d, 32, None).digest == d else true)  // four values, the fourth an Option[Int] constant; tree v3: true"><code>createavltree-none-untaken-true#1</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d3&quot;} @ cost 35</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="sigmaProp(if (false) CreateAvlTree(7, d, 32, getVar[Int](1)).digest == d else true)  // the fourth value an expression, at tree v0 (unsized): true"><code>createavltree-getvar-untaken-v0-true#2</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d3&quot;} @ cost 35</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="sigmaProp(if (false) CreateAvlTree(7, d, 32, getVar[Option[Int]](2).get).digest == d else true)  // the fourth value a non-constant Option[Int]; tree v3: true"><code>createavltree-getvar-option-untaken-true#3</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d3&quot;} @ cost 35</code></td><td><code>errored</code></td><td class="note"></td></tr>
+</table>
+</body></html>

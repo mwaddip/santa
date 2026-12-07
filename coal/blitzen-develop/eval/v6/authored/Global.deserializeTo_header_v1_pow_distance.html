@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>blitzen-develop · eval/v6/authored/Global.deserializeTo_header_v1_pow_distance: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>blitzen-develop &middot; <code>eval/v6/authored/Global.deserializeTo_header_v1_pow_distance</code></h1>
+<p>4 red (reject 2 · value 2)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[A] Global.deserializeTo[Header] on a v1 header with powDistance = 0 (dLen = 0): parses cleanly and retains the consumed input slice in ErgoHeader.bytes (ending 0x00). SEPARATING."><code>v1_d_zero_len0-accept#0</code> <span class="dim">[value]</span></td><td><code>{&quot;bytes_hex&quot;:&quot;01ac2101807f0000ca01ff0119db227f202201007f62000177a080005d440896d05d3f80dcff7f5e7f… @ cost 370</code></td><td><code>{&quot;bytes_hex&quot;:&quot;01ac2101807f0000ca01ff0119db227f202201007f62000177a080005d440896d05d3f80dcff7f5e7f… @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[E] Global.deserializeTo[Header] on a v1 header with powDistance = 2^255 - 1 padded with one leading zero byte (dLen = 33: 0x00 7f ff..ff): parses cleanly and returns the CHeader whose ErgoHeader.bytes retains the non-canonical 33-byte d slice (ErgoHeader.scala:132-136,167-180; EvalCore.scala:175-177). SEPARATING."><code>v1_d_max_2p255_minus_1_lead0-accept#4</code> <span class="dim">[value]</span></td><td><code>{&quot;bytes_hex&quot;:&quot;01ac2101807f0000ca01ff0119db227f202201007f62000177a080005d440896d05d3f80dcff7f5e7f… @ cost 434</code></td><td><code>{&quot;bytes_hex&quot;:&quot;01ac2101807f0000ca01ff0119db227f202201007f62000177a080005d440896d05d3f80dcff7f5e7f… @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[F] Global.deserializeTo[Header] on a v1 header with powDistance = 2^255 (0x80 00..00): the outer v3 tree parses cleanly and evaluation rejects inside ErgoHeader.sigmaSerializer with ArithmeticException (BigInteger out of 256 bit range). SEPARATING: lower reject boundary."><code>v1_d_2p255_reject-errored#5</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;bytes_hex&quot;:&quot;01ac2101807f0000ca01ff0119db227f202201007f62000177a080005d440896d05d3f80dcff7f5e7f… @ cost 0</code></td><td class="note"></td></tr>
+<tr><td title="[G] Global.deserializeTo[Header] on a v1 header with powDistance = 2^256 (33 bytes: 0x01 00..00): evaluation rejects inside ErgoHeader.sigmaSerializer with ArithmeticException (BigInteger out of 256 bit range). SEPARATING: multi-byte overflow past 256 bits."><code>v1_d_2p256_reject-errored#6</code> <span class="dim">[reject]</span></td><td><code>errored</code></td><td><code>{&quot;bytes_hex&quot;:&quot;01ac2101807f0000ca01ff0119db227f202201007f62000177a080005d440896d05d3f80dcff7f5e7f… @ cost 0</code></td><td class="note"></td></tr>
+</table>
+</body></html>

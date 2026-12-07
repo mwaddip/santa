@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>blitzen-develop · eval/v6/authored/BigInt.modulo_wide_operand: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>blitzen-develop &middot; <code>eval/v6/authored/BigInt.modulo_wide_operand</code></h1>
+<p>3 red (value 3)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[M1] (BigInt.MIN / -1) % 7 at tree v0: wide dividend 2^255 is accepted below v3 and reduces to 1 (2^255 mod 7 = 1). SEPARATING: catches evaluators that reject wide BigInt operands at v0."><code>wide_dividend_mod_7_v0-accept#0</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;BigInt&quot;,&quot;value&quot;:&quot;1&quot;} @ cost 65</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[M2] BigInt(-1) % (BigInt.MIN / -1) at tree v0: wide modulus 2^255 produces BigInt.MAX (2^255 - 1), the largest BigInt.mod result reachable from arithmetic BigInt operands below v3. SEPARATING."><code>minus_one_mod_wide_modulus_v0-accept#2</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;BigInt&quot;,&quot;value&quot;:&quot;5789604461865809771178549250434395392663499233282028201972879200395656… @ cost 65</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[M3] (BigInt.MIN / -1) % (BigInt.MIN / -1) at tree v0: both dividend and modulus are 2^255; returns 0. SEPARATING."><code>wide_dividend_mod_wide_modulus_v0-accept#4</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;BigInt&quot;,&quot;value&quot;:&quot;0&quot;} @ cost 95</code></td><td><code>errored</code></td><td class="note"></td></tr>
+</table>
+</body></html>

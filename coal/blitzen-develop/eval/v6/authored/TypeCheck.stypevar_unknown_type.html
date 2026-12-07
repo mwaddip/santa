@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>blitzen-develop · eval/v6/authored/TypeCheck.stypevar_unknown_type: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>blitzen-develop &middot; <code>eval/v6/authored/TypeCheck.stypevar_unknown_type</code></h1>
+<p>6 red (value 6)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[T1] OptionGet(If(false, 1, Some(1)).map((x: Int) =&gt; 1)): static type is bare STypeVar(R), runtime value is Int(1); OptionGet does not invoke Value.checkType, so it returns Int(1) @88. SEPARATING."><code>raw_option_get_stypevar_R-accept#0</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1} @ cost 88</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[T5] If(false, optGetR, 1): although If.tpe is trueBranch.tpe = STypeVar(R), If.eval checks the TAKEN branch (Value.checkType(falseBranch, 1), trees.scala:1364), so it accepts Int(1) @20. SEPARATING: catches evaluators that check If.tpe instead of the taken branch's static type."><code>if_false_branch_when_true_is_stypevar_R-accept#4</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[C1] If(true, 1, optGetR): If.tpe is trueBranch.tpe = SInt, so taking trueBranch passes checkType(1, SInt) and returns Int(1). CONTROL."><code>if_true_int_false_stypevar_R_control-accept#5</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[C2] BlockValue(ValDef(1, optGetInt), true): concrete Option[Int] control matching T2. CONTROL."><code>valdef_int_control-accept#6</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Boolean&quot;,&quot;value&quot;:true} @ cost 85</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[C3] BlockValue(ValDef(1, 1), optGetInt): concrete Option[Int] control matching T3. CONTROL."><code>block_result_int_control-accept#7</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1} @ cost 85</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[C4] If(true, optGetInt, 1): concrete Option[Int] control matching T4. CONTROL."><code>if_true_branch_int_control-accept#8</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1} @ cost 88</code></td><td><code>errored</code></td><td class="note"></td></tr>
+</table>
+</body></html>
