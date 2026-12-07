@@ -168,7 +168,7 @@ Two more non-identity round-trips are pinned:
 
 ## Transaction
 
-About 3,520 entries in 81 files, each a signed transaction as bytes, with its input and data-input boxes, the nine
+About 3,535 entries in 83 files, each a signed transaction as bytes, with its input and data-input boxes, the nine
 headers a script sees, the pre-header and the parameters → `valid`, and the cost of an accepted spend.
 
 - **Captured** (`transaction/*/captured/`): real spends from testnet and mainnet. They include:
@@ -258,6 +258,13 @@ headers a script sees, the pre-header and the parameters → `valid`, and the co
     its bytes, so an output may carry one that holds a 0- or 1-item tuple type, and the transaction is valid.
   - **Which block version activates scripts** (`block-version-source`): the voted parameters' block version, not the
     header's. The header's version only feeds PoW, serialization and `CONTEXT.preHeader`.
+  - **Context header linkage and node-to-sigma header projection** (`context-header-linkage`, `transaction/any/`):
+    `ErgoLikeContext` checks newest-first header parent linkage (`headers(i - 1).parentId == headers(i).id`) and
+    `headers(0).id == preHeader.parentId` before storage rent and before `checkSoftForkCondition`. `TxEngine` parses
+    `headers_hex` via node `HeaderSerializer` (accepting v1 `d = 2^255` and hashing v1 `d = 0` over `01 00` for
+    `preHeader.parentId`) and passes those headers into `UpcomingStateContext`, whose `sigmaLastHeaders` projects every
+    header through `Header.toSigma` (`ErgoHeader.sigmaSerializer`, hashing v1 `d = 0` over empty bytes `00`), pinning
+    both the head `preHeader.parentId` mismatch and non-head parent linkage.
 
 ## Block
 
