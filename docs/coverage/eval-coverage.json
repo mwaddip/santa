@@ -7044,6 +7044,40 @@
       "unwalked" : 0,
       "version" : "v6"
     },
+    "v6/authored/BigInt.modulo_wide_operand.json" : {
+      "accepts" : 5,
+      "entries" : 8,
+      "methods" : [
+      ],
+      "op" : "BigInt.modulo_wide_operand",
+      "ops" : [
+        "%",
+        "/",
+        "Const"
+      ],
+      "provenance" : "authored",
+      "rejects" : 3,
+      "tree_shapes" : [
+        {
+          "accepts" : 4,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : false,
+          "rejects" : 0,
+          "tree_version" : 0
+        },
+        {
+          "accepts" : 1,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : true,
+          "rejects" : 3,
+          "tree_version" : 3
+        }
+      ],
+      "unwalked" : 0,
+      "version" : "v6"
+    },
     "v6/authored/BigInt.range_check_tree_version.json" : {
       "accepts" : 4,
       "entries" : 12,
@@ -9630,6 +9664,33 @@
       "unwalked" : 0,
       "version" : "v6"
     },
+    "v6/authored/Global.deserializeTo_header_v1_pow_distance.json" : {
+      "accepts" : 5,
+      "entries" : 7,
+      "methods" : [
+        "106:4 SigmaDslBuilder.deserializeTo"
+      ],
+      "op" : "Global.deserializeTo_header_v1_pow_distance",
+      "ops" : [
+        "Const",
+        "Global$",
+        "MethodCall"
+      ],
+      "provenance" : "authored",
+      "rejects" : 2,
+      "tree_shapes" : [
+        {
+          "accepts" : 5,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : true,
+          "rejects" : 2,
+          "tree_version" : 3
+        }
+      ],
+      "unwalked" : 0,
+      "version" : "v6"
+    },
     "v6/authored/Global.none_pre_v3_dead_branch.json" : {
       "accepts" : 1,
       "entries" : 2,
@@ -10322,8 +10383,8 @@
       "version" : "v6"
     },
     "v6/authored/Global.serialize_runtime_class_empty_wrong_elem.json" : {
-      "accepts" : 0,
-      "entries" : 3,
+      "accepts" : 2,
+      "entries" : 5,
       "methods" : [
         "106:3 SigmaDslBuilder.serialize"
       ],
@@ -10338,7 +10399,7 @@
       "rejects" : 3,
       "tree_shapes" : [
         {
-          "accepts" : 0,
+          "accepts" : 2,
           "constant_segregation" : false,
           "has_deserialize" : false,
           "has_size" : true,
@@ -11368,6 +11429,73 @@
       "unwalked" : 1,
       "version" : "v6"
     },
+    "v6/authored/MethodCall.flatmap_option_map_body_type.json" : {
+      "accepts" : 8,
+      "entries" : 15,
+      "methods" : [
+        "106:10 SigmaDslBuilder.none",
+        "106:3 SigmaDslBuilder.serialize",
+        "106:9 SigmaDslBuilder.some",
+        "12:15 SCollection.flatMap",
+        "36:7 SOption.map"
+      ],
+      "op" : "MethodCall.flatmap_option_map_body_type",
+      "ops" : [
+        "Const",
+        "EQ",
+        "FuncValue",
+        "Global$",
+        "If",
+        "MethodCall",
+        "SizeOf"
+      ],
+      "provenance" : "authored",
+      "rejects" : 7,
+      "tree_shapes" : [
+        {
+          "accepts" : 8,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : true,
+          "rejects" : 7,
+          "tree_version" : 3
+        }
+      ],
+      "unwalked" : 0,
+      "version" : "v6"
+    },
+    "v6/authored/MethodCall.int_owner_type_specialization.json" : {
+      "accepts" : 8,
+      "entries" : 16,
+      "methods" : [
+        "2:9 Byte.bitwiseOr",
+        "3:9 Short.bitwiseOr",
+        "4:12 Int.shiftLeft",
+        "4:9 Int.bitwiseOr",
+        "5:9 Long.bitwiseOr"
+      ],
+      "op" : "MethodCall.int_owner_type_specialization",
+      "ops" : [
+        "Const",
+        "EQ",
+        "If",
+        "MethodCall"
+      ],
+      "provenance" : "authored",
+      "rejects" : 8,
+      "tree_shapes" : [
+        {
+          "accepts" : 8,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : true,
+          "rejects" : 3,
+          "tree_version" : 3
+        }
+      ],
+      "unwalked" : 5,
+      "version" : "v6"
+    },
     "v6/authored/MethodCall.numeric_receiver_width.json" : {
       "accepts" : 2,
       "entries" : 12,
@@ -11477,6 +11605,47 @@
         }
       ],
       "unwalked" : 449,
+      "version" : "v6"
+    },
+    "v6/authored/MethodCall.type_var_in_explicit_arg.json" : {
+      "accepts" : 15,
+      "entries" : 35,
+      "methods" : [
+        "101:12 Context.getVarFromInput",
+        "106:10 SigmaDslBuilder.none",
+        "106:3 SigmaDslBuilder.serialize",
+        "106:4 SigmaDslBuilder.deserializeTo",
+        "106:5 SigmaDslBuilder.fromBigEndianBytes",
+        "106:9 SigmaDslBuilder.some",
+        "36:7 SOption.map",
+        "99:19 Box.getReg"
+      ],
+      "op" : "MethodCall.type_var_in_explicit_arg",
+      "ops" : [
+        "BoolToSigmaProp",
+        "Const",
+        "Context$",
+        "FuncValue",
+        "Global$",
+        "If",
+        "LogicalNot",
+        "MethodCall",
+        "OptionGet",
+        "OptionIsDefined"
+      ],
+      "provenance" : "authored",
+      "rejects" : 20,
+      "tree_shapes" : [
+        {
+          "accepts" : 15,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : true,
+          "rejects" : 20,
+          "tree_version" : 3
+        }
+      ],
+      "unwalked" : 0,
       "version" : "v6"
     },
     "v6/authored/MethodCall.unspecialised_call_names_v6.json" : {
@@ -13063,6 +13232,43 @@
         }
       ],
       "unwalked" : 1,
+      "version" : "v6"
+    },
+    "v6/authored/TypeCheck.stypevar_unknown_type.json" : {
+      "accepts" : 6,
+      "entries" : 12,
+      "methods" : [
+        "106:10 SigmaDslBuilder.none",
+        "106:9 SigmaDslBuilder.some",
+        "36:7 SOption.map"
+      ],
+      "op" : "TypeCheck.stypevar_unknown_type",
+      "ops" : [
+        "Apply",
+        "BlockValue",
+        "Const",
+        "FuncValue",
+        "Global$",
+        "If",
+        "MethodCall",
+        "OptionGet",
+        "OptionGetOrElse",
+        "Tuple",
+        "ValDef"
+      ],
+      "provenance" : "authored",
+      "rejects" : 6,
+      "tree_shapes" : [
+        {
+          "accepts" : 6,
+          "constant_segregation" : false,
+          "has_deserialize" : false,
+          "has_size" : true,
+          "rejects" : 6,
+          "tree_version" : 3
+        }
+      ],
+      "unwalked" : 0,
       "version" : "v6"
     },
     "v6/authored/Unevaluated.node_kinds.json" : {
@@ -18690,6 +18896,7 @@
         "v6/authored/MethodCall.argument_widening_v6.json",
         "v6/authored/MethodCall.receiver_kind.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/Tuple.binding_provenance_input_var.json",
         "v6/captured/h111766-67eb9e994be2.json",
         "v6/captured/h92839-ef080dcdc493.json"
@@ -18994,9 +19201,12 @@
         "v6/authored/Evaluation.stypeToRType_sites_v6.json",
         "v6/authored/Global.none_pre_v3_dead_branch.json",
         "v6/authored/Global.some_none.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.v5_methods_missing_in_rust.json",
-        "v6/authored/Option.method_type_variable_names_v6.json"
+        "v6/authored/Option.method_type_variable_names_v6.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json"
       ],
       "name" : "SigmaDslBuilder.none"
     },
@@ -19053,6 +19263,8 @@
         "v6/authored/Global.serialize_shared_nested_bounded_G_size_serialize_32768x8192.json",
         "v6/authored/Global.serialize_small_tuple.json",
         "v6/authored/Global.serialize_tuple_arm.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
         "v6/authored/Option.method_type_variable_names_v6.json",
@@ -19080,8 +19292,10 @@
         "v6/authored/Global.deserializeTo_Box_token_window.json",
         "v6/authored/Global.deserializeTo_Box_type_var_name_range.json",
         "v6/authored/Global.deserializeTo_Header_id_basis.json",
+        "v6/authored/Global.deserializeTo_header_v1_pow_distance.json",
         "v6/authored/GroupElement.compressed_prefix.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/OR.item_by_item_context_v6.json",
         "v6/authored/String.jdk_utf8_decode_v6.json",
         "v6/authored/Tuple.non_pair_value_producers.json",
@@ -19096,6 +19310,7 @@
     "106:5" : {
       "families" : [
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/captured/h28474-527dd0cad822.json",
         "v6/spec/Global_fromBigEndianBytes.json"
       ],
@@ -19136,11 +19351,14 @@
         "v6/authored/Global.serialize_count_range_at_depth.json",
         "v6/authored/Global.serialize_runtime_class.json",
         "v6/authored/Global.some_none.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/MethodCall.v5_methods_missing_in_rust.json",
         "v6/authored/Option.method_type_variable_names_v6.json",
-        "v6/authored/SubstConstants.lift_by_class_v6.json"
+        "v6/authored/SubstConstants.lift_by_class_v6.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json"
       ],
       "name" : "SigmaDslBuilder.some"
     },
@@ -19230,6 +19448,7 @@
         "v6/authored/Coll.length_limit_whole_trees_v6.json",
         "v6/authored/Coll.pair_shape_restored.json",
         "v6/authored/Coll.reference_store_ops.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/OR.item_by_item_context_v6.json"
       ],
@@ -19565,6 +19784,7 @@
     },
     "2:9" : {
       "families" : [
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/spec/Byte_methods_6.0_features.json"
       ],
       "name" : "Byte.bitwiseOr"
@@ -19593,8 +19813,11 @@
       "families" : [
         "v5/authored/Option.map.json",
         "v5/authored/Option.method_type_variable_names.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
-        "v6/authored/Option.method_type_variable_names_v6.json"
+        "v6/authored/Option.method_type_variable_names_v6.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json"
       ],
       "name" : "SOption.map"
     },
@@ -19651,6 +19874,7 @@
     },
     "3:9" : {
       "families" : [
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/spec/Short_6.0_methods.json"
       ],
       "name" : "Short.bitwiseOr"
@@ -19676,6 +19900,7 @@
     "4:12" : {
       "families" : [
         "v6/authored/MethodCall.argument_widening_v6.json",
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/spec/Int_6.0_methods.json"
       ],
       "name" : "Int.shiftLeft"
@@ -19718,6 +19943,7 @@
     },
     "4:9" : {
       "families" : [
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/spec/Int_6.0_methods.json"
       ],
       "name" : "Int.bitwiseOr"
@@ -19771,6 +19997,7 @@
     },
     "5:9" : {
       "families" : [
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/authored/MethodCall.numeric_receiver_width.json",
         "v6/spec/Long_6.0_methods.json"
       ],
@@ -19929,6 +20156,7 @@
         "v6/authored/Evaluation.stypeToRType_sites_v6.json",
         "v6/authored/MethodCall.argument_widening_v6.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/OR.item_by_item_context_v6.json"
       ],
       "name" : "Box.getReg"
@@ -20161,6 +20389,7 @@
         "v5/spec/Long_methods_equivalence.json",
         "v5/spec/Short_methods_equivalence.json",
         "v6/authored/ArithOp.division_overflow.json",
+        "v6/authored/BigInt.modulo_wide_operand.json",
         "v6/authored/BigInt.range_check_tree_version.json",
         "v6/authored/Exponentiate.static_type_v6.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
@@ -20392,6 +20621,7 @@
         "v5/spec/lazy_or_and_and_boolean_equivalence.json",
         "v6/authored/AND.item_by_item_v6.json",
         "v6/authored/ArithOp.division_overflow.json",
+        "v6/authored/BigInt.modulo_wide_operand.json",
         "v6/authored/BigInt.range_check_tree_version.json",
         "v6/authored/BinAnd.item_by_item_v6.json",
         "v6/authored/BinOr.item_by_item_v6.json",
@@ -20692,6 +20922,7 @@
         "v6/authored/OR.item_by_item_context_v6.json",
         "v6/authored/Tuple.non_pair_type_check.json",
         "v6/authored/Tuple.non_pair_value_gates.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/UnsignedBigInt.shiftLeft_past_256_bits.json",
         "v6/authored/Value.checkType_sites.json",
         "v6/authored/substConstants_declared_size_u32.json",
@@ -20964,6 +21195,7 @@
         "v6/authored/SubstConstants.coll_count_range_v6.json",
         "v6/authored/SubstConstants.length_limit_v6.json",
         "v6/authored/Tuple.non_pair_type_check.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/Value.checkType_sites.json",
         "v6/authored/XorOf.item_by_item_v6.json",
         "v6/captured/h111766-67eb9e994be2.json",
@@ -21053,6 +21285,7 @@
         "v6/authored/Global.serialize_small_tuple.json",
         "v6/authored/GroupElement.compressed_prefix.json",
         "v6/authored/MethodCall.argument_widening_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/OR.item_by_item_v6.json",
         "v6/authored/SigmaProp.methodcall_ids.json",
         "v6/authored/Tuple.non_pair_value_gates.json",
@@ -21649,6 +21882,7 @@
         "v6/authored/AvlTree.method_call_charge_order_v6.json",
         "v6/authored/AvlTree.unsupported_eval_nodes_untaken_v6.json",
         "v6/authored/AvlTree.updateDigest_any_length_v6.json",
+        "v6/authored/BigInt.modulo_wide_operand.json",
         "v6/authored/BigInt.range_check_tree_version.json",
         "v6/authored/BigInt.shift_and_inverse_range_edges.json",
         "v6/authored/BinAnd.item_by_item_v6.json",
@@ -21706,6 +21940,7 @@
         "v6/authored/Filter.item_by_item_v6.json",
         "v6/authored/ForAll.item_by_item_v6.json",
         "v6/authored/Global.deserializeTo_Box_type_var_name_range.json",
+        "v6/authored/Global.deserializeTo_header_v1_pow_distance.json",
         "v6/authored/Global.serialize_coll_count_range.json",
         "v6/authored/Global.serialize_count_range_at_depth.json",
         "v6/authored/Global.serialize_length_limit_v6.json",
@@ -21735,9 +21970,12 @@
         "v6/authored/GroupElement.compressed_prefix.json",
         "v6/authored/GroupElement.exp_methodcall_wide_exponent.json",
         "v6/authored/MethodCall.argument_widening_v6.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/authored/MethodCall.numeric_receiver_width.json",
         "v6/authored/MethodCall.receiver_kind.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/MethodCall.v5_methods_dedicated_node_control.json",
         "v6/authored/MethodCall.v5_methods_missing_in_rust.json",
@@ -21775,6 +22013,7 @@
         "v6/authored/Tuple.non_pair_value_producers.json",
         "v6/authored/Tuple.non_pair_value_type_directed.json",
         "v6/authored/Tuple.small_tuples.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/Unevaluated.node_kinds.json",
         "v6/authored/Value.checkType_lazy_default.json",
         "v6/authored/Value.checkType_sites.json",
@@ -21990,6 +22229,7 @@
         "v6/authored/MethodCall.argument_widening_v6.json",
         "v6/authored/MethodCall.receiver_kind.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/OR.item_by_item_context_v6.json",
         "v6/authored/Self.node_form_tree_v1.json",
         "v6/authored/Self.node_form_tree_v2.json",
@@ -22160,6 +22400,8 @@
         "v6/authored/Global.serialize_small_tuple.json",
         "v6/authored/GroupElement.compressed_prefix.json",
         "v6/authored/MethodCall.argument_widening_v6.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
@@ -22949,7 +23191,9 @@
         "v6/authored/HOF_FunDef_type_var_body.json",
         "v6/authored/HOF_currying_Apply_of_Apply.json",
         "v6/authored/HOF_function_in_Coll_of_SFunc.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
         "v6/authored/OR.item_by_item_context_v6.json",
@@ -22963,6 +23207,7 @@
         "v6/authored/Tuple.non_pair_type_check.json",
         "v6/authored/Tuple.non_pair_value_gates.json",
         "v6/authored/Tuple.non_pair_value_ops.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/UnsignedBigInt.shiftLeft_past_256_bits.json",
         "v6/authored/Value.checkType_sites.json",
         "v6/authored/XorOf.item_by_item_v6.json",
@@ -23439,6 +23684,7 @@
         "v6/authored/Global.deserializeTo_Box_token_window.json",
         "v6/authored/Global.deserializeTo_Box_type_var_name_range.json",
         "v6/authored/Global.deserializeTo_Header_id_basis.json",
+        "v6/authored/Global.deserializeTo_header_v1_pow_distance.json",
         "v6/authored/Global.none_pre_v3_dead_branch.json",
         "v6/authored/Global.powHit_feeding_Coll_HOF.json",
         "v6/authored/Global.powHit_require_boundary.json",
@@ -23478,8 +23724,10 @@
         "v6/authored/Global.some_none.json",
         "v6/authored/GroupElement.compressed_prefix.json",
         "v6/authored/MethodCall.argument_widening_v6.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
         "v6/authored/MethodCall.receiver_kind.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/MethodCall.v5_methods_missing_in_rust.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
@@ -23494,6 +23742,7 @@
         "v6/authored/Tuple.binding_provenance_var.json",
         "v6/authored/Tuple.non_pair_value_producers.json",
         "v6/authored/Tuple.non_pair_value_type_directed.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/Xor.per_item_cost_base.json",
         "v6/authored/Xor.unequal_sides_v6.json",
         "v6/authored/XorOf.item_by_item_v6.json",
@@ -23677,7 +23926,10 @@
         "v6/authored/Global.serialize_shared_nested_bounded_E_serialize_long_is_nested_32768x32768.json",
         "v6/authored/Global.serialize_tuple_arm.json",
         "v6/authored/MethodCall.argument_widening_v6.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
         "v6/authored/Negation.mixed_width.json",
@@ -23690,6 +23942,7 @@
         "v6/authored/Self.node_form_tree_v4.json",
         "v6/authored/Self.node_form_tree_v5.json",
         "v6/authored/SubstConstants.lift_by_class_v6.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/Value.checkType_lazy_default.json",
         "v6/authored/Value.checkType_sites.json",
         "v6/captured/h111766-67eb9e994be2.json",
@@ -23929,6 +24182,7 @@
       "families" : [
         "v5/spec/LogicalNot_equivalence.json",
         "v5/spec/lazy_or_and_and_boolean_equivalence.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/captured/h111766-67eb9e994be2.json",
         "v6/captured/h92839-ef080dcdc493.json"
       ],
@@ -24176,6 +24430,7 @@
         "v6/authored/Global.deserializeTo_Box_token_window.json",
         "v6/authored/Global.deserializeTo_Box_type_var_name_range.json",
         "v6/authored/Global.deserializeTo_Header_id_basis.json",
+        "v6/authored/Global.deserializeTo_header_v1_pow_distance.json",
         "v6/authored/Global.none_pre_v3_dead_branch.json",
         "v6/authored/Global.powHit_feeding_Coll_HOF.json",
         "v6/authored/Global.powHit_require_boundary.json",
@@ -24219,9 +24474,12 @@
         "v6/authored/Header.property_accessors.json",
         "v6/authored/Header.version_unparsedbytes_gate.json",
         "v6/authored/MethodCall.argument_widening_v6.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
+        "v6/authored/MethodCall.int_owner_type_specialization.json",
         "v6/authored/MethodCall.numeric_receiver_width.json",
         "v6/authored/MethodCall.receiver_kind.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.unspecialised_call_names_v6.json",
         "v6/authored/MethodCall.v5_methods_missing_in_rust.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
@@ -24245,6 +24503,7 @@
         "v6/authored/Tuple.non_pair_value_ops.json",
         "v6/authored/Tuple.non_pair_value_producers.json",
         "v6/authored/Tuple.non_pair_value_type_directed.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/UnsignedBigInt.mod_toSigned.json",
         "v6/authored/UnsignedBigInt.mod_toSigned_domain_rejects.json",
         "v6/authored/UnsignedBigInt.shiftLeft_past_256_bits.json",
@@ -24615,6 +24874,7 @@
         "v6/authored/Header.property_accessors.json",
         "v6/authored/Header.version_unparsedbytes_gate.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.v5_methods_dedicated_node_control.json",
         "v6/authored/OR.item_by_item_context_v6.json",
         "v6/authored/Option.method_type_variable_names_v6.json",
@@ -24623,6 +24883,7 @@
         "v6/authored/Tuple.binding_provenance_register.json",
         "v6/authored/Tuple.binding_provenance_var.json",
         "v6/authored/Tuple.non_pair_value_producers.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/UnsignedBigInt.shiftLeft_past_256_bits.json",
         "v6/authored/XorOf.item_by_item_context_v6.json",
         "v6/authored/substConstants_declared_size_u32.json",
@@ -24731,6 +24992,7 @@
         "v6/authored/MethodCall.v5_methods_dedicated_node_control.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
         "v6/authored/OR.item_by_item_context_v6.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/Value.checkType_lazy_default.json",
         "v6/captured/h111814-51ad38443b00.json",
         "v6/captured/h111927-7b445b01f356.json",
@@ -24785,6 +25047,7 @@
         "v6/authored/Global.deserializeTo_Box_type_var_name_range.json",
         "v6/authored/Global.some_none.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
+        "v6/authored/MethodCall.type_var_in_explicit_arg.json",
         "v6/authored/MethodCall.v5_methods_dedicated_node_control.json",
         "v6/authored/MethodCall.v5_methods_missing_in_rust.json",
         "v6/authored/Self.node_form_tree_v1.json",
@@ -25337,6 +25600,7 @@
         "v6/authored/Global.serialize_shared_nested_bounded_G_size_serialize_32768x32768.json",
         "v6/authored/Global.serialize_shared_nested_bounded_G_size_serialize_32768x4096.json",
         "v6/authored/Global.serialize_shared_nested_bounded_G_size_serialize_32768x8192.json",
+        "v6/authored/MethodCall.flatmap_option_map_body_type.json",
         "v6/authored/MethodCall.static_type_substitution_v6.json",
         "v6/authored/MultiplyGroup.static_type_v6.json",
         "v6/authored/OR.item_by_item_v6.json",
@@ -25608,6 +25872,7 @@
         "v6/authored/Tuple.non_pair_value_gates.json",
         "v6/authored/Tuple.non_pair_value_producers.json",
         "v6/authored/Tuple.small_tuples.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/Value.checkType_sites.json",
         "v6/captured/h111814-51ad38443b00.json",
         "v6/captured/h112291-84ecb7431b61.json",
@@ -25806,6 +26071,7 @@
         "v6/authored/SubstConstants.coll_count_range_v6.json",
         "v6/authored/SubstConstants.length_limit_v6.json",
         "v6/authored/Tuple.non_pair_type_check.json",
+        "v6/authored/TypeCheck.stypevar_unknown_type.json",
         "v6/authored/Value.checkType_sites.json",
         "v6/authored/XorOf.item_by_item_v6.json",
         "v6/captured/h111766-67eb9e994be2.json",
@@ -26255,12 +26521,12 @@
   "schema" : "santa-coverage/v1",
   "tier" : "eval",
   "totals" : {
-    "accepts" : 22409,
+    "accepts" : 22458,
     "distinct_methods" : 162,
     "distinct_ops" : 90,
-    "entries" : 50041,
-    "files" : 490,
-    "rejects" : 27632,
-    "unwalked" : 2557
+    "entries" : 50136,
+    "files" : 496,
+    "rejects" : 27678,
+    "unwalked" : 2562
   }
 }

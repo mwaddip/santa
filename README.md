@@ -56,7 +56,7 @@ Vectors live at `vectors/<tier>/<version>/<provenance>/<op>.json`:
 | block | a block with its ADProofs, the parent state digest, headers and parameters → valid, the post-state digest, the cost | 15 | [block](docs/contract/runner-contract-block.md) |
 | chain | difficulty retargeting, parameter voting, the soft-fork vote gate, header votes | 73 | [chain](docs/contract/runner-contract-chain.md) |
 | authds | the AVL+ prover (its proof bytes) and verifier (accepted, the per-operation results, the digest) | 47 | [authds](docs/contract/runner-contract-authds.md) |
-| nipopow | interlinks and NiPoPoW proofs over a chain of real headers | 10 | [nipopow](docs/contract/runner-contract-nipopow.md) |
+| nipopow | interlinks and NiPoPoW proofs over a chain of real headers | 12 | [nipopow](docs/contract/runner-contract-nipopow.md) |
 
 The transaction and block tiers need no node and no UTXO database: everything an entry needs travels with it.
 

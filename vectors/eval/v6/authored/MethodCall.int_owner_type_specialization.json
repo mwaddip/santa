@@ -1,0 +1,320 @@
+{
+  "schema" : "santa-eval/v2",
+  "op" : "MethodCall.int_owner_type_specialization",
+  "blessed_by" : "jvm:sigma-state-6.0.7",
+  "source" : "santa:authored-numeric-owner-type-specialization",
+  "entries" : [
+    {
+      "name" : "dead_int_bitwiseOr_int_long_eq_int-accept#0",
+      "script" : "[A1] if (true) true else (Int.bitwiseOr(1, 1L) == 1): SIntMethods.bitwiseOr keeps concrete SInt range when arg width mismatches, so EQ(SInt, SInt) parses and returns true @20. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc040904020105020402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Boolean",
+          "value" : true
+        },
+        "cost" : 20,
+        "error" : null
+      }
+    },
+    {
+      "name" : "dead_int_shiftLeft_int_long_eq_int-accept#1",
+      "script" : "[A2] if (true) true else (Int.shiftLeft(1, 1L) == 1): SIntMethods.shiftLeft keeps concrete SInt range, so EQ(SInt, SInt) parses and returns true @20. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc040c04020105020402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Boolean",
+          "value" : true
+        },
+        "cost" : 20,
+        "error" : null
+      }
+    },
+    {
+      "name" : "dead_int_bitwiseOr_long_long_eq_int-accept#2",
+      "script" : "[A3] if (true) true else (Int.bitwiseOr(1L, 1L) == 1): even when both receiver and arg are Long, SIntMethods.bitwiseOr keeps concrete owner type SInt, so EQ(SInt, SInt) parses and returns true @20. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc040905020105020402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Boolean",
+          "value" : true
+        },
+        "cost" : 20,
+        "error" : null
+      }
+    },
+    {
+      "name" : "dead_int_bitwiseOr_int_long_eq_long-errored#3",
+      "script" : "[A4] if (true) true else (Int.bitwiseOr(1, 1L) == 1L): SIntMethods.bitwiseOr has static type SInt, so EQ(SInt, SLong) fails SameType2 constraint at parse time even in an untaken branch. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc040904020105020502",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "dead_int_bitwiseOr_long_long_eq_long-errored#4",
+      "script" : "[A5] if (true) true else (Int.bitwiseOr(1L, 1L) == 1L): SIntMethods.bitwiseOr has static type SInt (owner type, not receiver type), so EQ(SInt, SLong) rejects at parse time. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc040905020105020502",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "live_int_bitwiseOr_int_long-errored#5",
+      "script" : "[B1] Int.bitwiseOr(1, 1L) evaluated live: throws ClassCastException (Long cannot be cast to Integer). SEPARATING.",
+      "tree_bytes_hex" : "0b08dc04090402010502",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "live_int_shiftLeft_int_long-errored#6",
+      "script" : "[B2] Int.shiftLeft(1, 1L) evaluated live: throws ClassCastException (Long cannot be cast to Integer). SEPARATING.",
+      "tree_bytes_hex" : "0b08dc040c0402010502",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "live_int_bitwiseOr_long_long-errored#7",
+      "script" : "[B3] Int.bitwiseOr(1L, 1L) evaluated live: throws ClassCastException on Long receiver. SEPARATING.",
+      "tree_bytes_hex" : "0b08dc04090502010502",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "live_int_bitwiseOr_int_int_control-accept#8",
+      "script" : "[B4] Int.bitwiseOr(1, 1) evaluated live: returns Int(1) @19. CONTROL.",
+      "tree_bytes_hex" : "0b08dc04090402010402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Int",
+          "value" : 1
+        },
+        "cost" : 19,
+        "error" : null
+      }
+    },
+    {
+      "name" : "live_int_shiftLeft_int_int_control-accept#9",
+      "script" : "[B5] Int.shiftLeft(1, 1) evaluated live: returns Int(2) @19. CONTROL.",
+      "tree_bytes_hex" : "0b08dc040c0402010402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Int",
+          "value" : 2
+        },
+        "cost" : 19,
+        "error" : null
+      }
+    },
+    {
+      "name" : "dead_byte_bitwiseOr_byte_int_eq_byte-accept#10",
+      "script" : "[C1] if (true) true else (Byte.bitwiseOr(1.toByte, 1) == 1.toByte): SByte owner type parses. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc020902010104020201",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Boolean",
+          "value" : true
+        },
+        "cost" : 20,
+        "error" : null
+      }
+    },
+    {
+      "name" : "dead_byte_bitwiseOr_byte_int_eq_int-errored#11",
+      "script" : "[C2] if (true) true else (Byte.bitwiseOr(1.toByte, 1) == 1): EQ(SByte, SInt) rejects at parse. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc020902010104020402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "dead_short_bitwiseOr_short_int_eq_short-accept#12",
+      "script" : "[C3] if (true) true else (Short.bitwiseOr(1.toShort, 1) == 1.toShort): SShort owner type parses. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc030903020104020302",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Boolean",
+          "value" : true
+        },
+        "cost" : 20,
+        "error" : null
+      }
+    },
+    {
+      "name" : "dead_short_bitwiseOr_short_int_eq_int-errored#13",
+      "script" : "[C4] if (true) true else (Short.bitwiseOr(1.toShort, 1) == 1): EQ(SShort, SInt) rejects at parse. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc030903020104020402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "dead_long_bitwiseOr_long_int_eq_long-accept#14",
+      "script" : "[C5] if (true) true else (Long.bitwiseOr(1L, 1) == 1L): SLong owner type parses. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc050905020104020502",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Boolean",
+          "value" : true
+        },
+        "cost" : 20,
+        "error" : null
+      }
+    },
+    {
+      "name" : "dead_long_bitwiseOr_long_int_eq_int-errored#15",
+      "script" : "[C6] if (true) true else (Long.bitwiseOr(1L, 1) == 1): EQ(SLong, SInt) rejects at parse. SEPARATING.",
+      "tree_bytes_hex" : "0b10950101010193dc050905020104020402",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    }
+  ]
+}

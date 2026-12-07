@@ -6,7 +6,7 @@
   "entries" : [
     {
       "name" : "static_coll_byte_runtime_coll_int_empty-errored#0",
-      "script" : "[A] `Global.serialize(if (false) Coll[Byte]() else Coll[Int]())` — an empty collection of the wrong runtime class. STATIC TYPE: `Coll[Byte]`; RUNTIME VALUE: `Coll[Int]()` (empty). REFUSED (`ClassCastException: class [I cannot be cast to class [B`). THE FINDING: ergots accepts and returns `Coll(0)` at cost 45 because the element-kind checks pass vacuously on an empty collection. The JVM's cast of the backing array to the static element type's array class fires regardless of item count. **SEPARATING: empty wrong-class collection.**",
+      "script" : "[A] `Global.serialize(if (false) Coll[Byte]() else Coll[Int]())` - an empty collection of the wrong runtime class. STATIC TYPE: `Coll[Byte]`; RUNTIME VALUE: `Coll[Int]()` (empty). REFUSED (`ClassCastException: class [I cannot be cast to class [B`). The JVM casts the backing array to `Array[Byte]` regardless of item count, catching implementations whose element-kind checks pass vacuously on an empty collection. **SEPARATING: empty wrong-class collection.**",
       "tree_bytes_hex" : "0b0cdc6a03dd019501000e001000",
       "input" : {
         "kind" : "Int",
@@ -24,7 +24,7 @@
     },
     {
       "name" : "static_coll_boolean_runtime_coll_int_empty-errored#1",
-      "script" : "[B] `Global.serialize(if (false) Coll[Boolean]() else Coll[Int]())` — same shape, Boolean static type. STATIC TYPE: `Coll[Boolean]`; RUNTIME VALUE: `Coll[Int]()` (empty). REFUSED (`ClassCastException: class [I cannot be cast to class [Z`). Same root cause as A: the JVM casts the backing array regardless of item count. **SEPARATING: empty wrong-class collection at Boolean element type.**",
+      "script" : "[B] `Global.serialize(if (false) Coll[Boolean]() else Coll[Int]())` - same shape, Boolean static type. STATIC TYPE: `Coll[Boolean]`; RUNTIME VALUE: `Coll[Int]()` (empty). REFUSED (`ClassCastException: class [I cannot be cast to class [Z`). Same root cause as A: the JVM casts the backing array to `Array[Boolean]` regardless of item count. **SEPARATING: empty wrong-class collection at Boolean element type.**",
       "tree_bytes_hex" : "0b0cdc6a03dd019501000d001000",
       "input" : {
         "kind" : "Int",
@@ -42,7 +42,7 @@
     },
     {
       "name" : "static_coll_byte_runtime_coll_int_nonempty-errored#2",
-      "script" : "[C] `Global.serialize(if (false) Coll[Byte]() else Coll[Int](1, 2, 3))` — non-empty runtime value. STATIC TYPE: `Coll[Byte]`; RUNTIME VALUE: `Coll[Int](1, 2, 3)`. REFUSED: both the JVM and ergots error here (the cast is reached during item writing). CONTROL: confirms the divergence is specific to empty collections, not all wrong-class cases.",
+      "script" : "[C] `Global.serialize(if (false) Coll[Byte]() else Coll[Int](1, 2, 3))` - non-empty runtime value. STATIC TYPE: `Coll[Byte]`; RUNTIME VALUE: `Coll[Int](1, 2, 3)`. REFUSED: wrong-class cast during serialization. CONTROL: non-empty companion to A.",
       "tree_bytes_hex" : "0b0edc6a03dd019501000e001003020406",
       "input" : {
         "kind" : "Int",
@@ -56,6 +56,64 @@
         "value" : null,
         "cost" : null,
         "error" : "errored"
+      }
+    },
+    {
+      "name" : "static_coll_int_runtime_coll_long_empty-accept#3",
+      "script" : "[D] `Global.serialize(if (false) Coll[Int]() else Coll[Long]())` - empty wrong-class collection under static Coll[Int] (non-Byte, non-Boolean). Unlike SByte/SBoolean, CoreDataSerializer.serialize (CoreDataSerializer.scala:63-68) reads `coll.toArray` and iterates its length without casting to `Array[Byte]` or `Array[Boolean]`, so an empty Coll[Long]() serializes as Coll(0) @42. CONTROL: catches implementations that reject all empty wrong-class collections instead of only Coll[Byte]/Coll[Boolean].",
+      "tree_bytes_hex" : "0b0cdc6a03dd0195010010001100",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Coll",
+          "elem" : {
+            "tag" : "SByte"
+          },
+          "items" : [
+            {
+              "kind" : "Byte",
+              "value" : 0
+            }
+          ]
+        },
+        "cost" : 42,
+        "error" : null
+      }
+    },
+    {
+      "name" : "static_coll_int_runtime_coll_byte_empty-accept#4",
+      "script" : "[E] `Global.serialize(if (false) Coll[Int]() else Coll[Byte]())` - empty Coll[Byte]() under static Coll[Int]. Serializes as Coll(0) @42 because the non-Byte/non-Boolean SColl branch does not cast the backing array. CONTROL: symmetric companion to A.",
+      "tree_bytes_hex" : "0b0cdc6a03dd0195010010000e00",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "Coll",
+          "elem" : {
+            "tag" : "SByte"
+          },
+          "items" : [
+            {
+              "kind" : "Byte",
+              "value" : 0
+            }
+          ]
+        },
+        "cost" : 42,
+        "error" : null
       }
     }
   ]

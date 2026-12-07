@@ -2,11 +2,12 @@ package santa
 
 import io.circe.Json
 
-/** Anchors the `Global.serialize_runtime_class_empty_wrong_elem` family. Three rows:
-  * A (Coll[Byte] static / Coll[Int] runtime, empty), B (Coll[Boolean] static / Coll[Int] runtime,
-  * empty) — both errored, ergots accepts; C (non-empty, both sides error) — control.
-  * If A or B ever land on the same verdict as C, the family has stopped demonstrating that the
-  * JVM's cast fires regardless of item count while ergots' vacuous checks accept empty wrong-class. */
+/** Anchors the `Global.serialize_runtime_class_empty_wrong_elem` family. Five rows:
+  * A (Coll[Byte] static / Coll[Int] runtime, empty) and B (Coll[Boolean] static / Coll[Int]
+  * runtime, empty) reject because the JVM casts the backing array regardless of item count;
+  * C (non-empty wrong-class) is the non-empty control; D and E (Coll[Int] static / empty
+  * Coll[Long] or Coll[Byte] runtime) accept because CoreDataSerializer only casts SByte/SBoolean
+  * backing arrays. */
 class AuthoredEvalSerializeRuntimeClassEmptyWrongElemTest extends munit.FunSuite {
   private val B = AuthoredEvalSerializeRuntimeClassEmptyWrongElem
   private lazy val v = B.extract()
@@ -20,13 +21,14 @@ class AuthoredEvalSerializeRuntimeClassEmptyWrongElemTest extends munit.FunSuite
     case other   => fail(s"want one row [$id], got ${other.map(str(_, "name"))}")
   }
 
-  test("3 rows: 2 errored (A B), 1 control (C both error)") {
-    assertEquals(entries.size, 3)
+  test("5 rows: 3 errored (A B C) and 2 accepting controls (D E)") {
+    assertEquals(entries.size, 5)
     assertEquals(entries.count(errored), 3)
     Seq("A", "B", "C").foreach(id => assert(errored(row(id)), id))
+    Seq("D", "E").foreach(id => assert(!errored(row(id)), id))
   }
 
-  test("A and B: empty wrong-class collections are refused by JVM but accepted by ergots") {
+  test("A and B: empty wrong-class collections under Coll[Byte]/Coll[Boolean] are refused by JVM") {
     assert(errored(row("A")), "A: Coll[Byte] static / Coll[Int] runtime (empty) is errored")
     assert(errored(row("B")), "B: Coll[Boolean] static / Coll[Int] runtime (empty) is errored")
     assert(str(row("A"), "script").contains("SEPARATING: empty wrong-class collection"),
@@ -35,10 +37,10 @@ class AuthoredEvalSerializeRuntimeClassEmptyWrongElemTest extends munit.FunSuite
       "B must say it separates on empty wrong-class")
   }
 
-  test("C: non-empty wrong-class — both sides error (control)") {
+  test("C: non-empty wrong-class control") {
     assert(errored(row("C")), "C: non-empty wrong-class is errored")
     assert(str(row("C"), "script").contains("CONTROL"),
-      "C must be labeled as the control confirming divergence is empty-only")
+      "C must be labeled as the non-empty control")
   }
 
   test("every errored row says it SEPARATES or is CONTROL") {
