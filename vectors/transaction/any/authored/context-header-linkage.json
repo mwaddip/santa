@@ -1,0 +1,722 @@
+{
+  "schema" : "santa-transaction/v1",
+  "op" : "tx:authored:context-header-linkage",
+  "blessed_by" : "jvm:ergo-core-6.0.8-validateStateful",
+  "entries" : [
+    {
+      "name" : "linked-v4-pair-accept",
+      "source" : "santa:authored-tx-context-header-linkage:linked-v4-pair-accept",
+      "description" : "Control: two newest-first parent-linked v4 headers with preHeader.parentId == headers(0).id. Satisfies ErgoLikeContext.scala:86-89; plain sigmaProp(true) spend accepts at cost 12105.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "04c1caac521fe75f5af2aeda4f5acd787293f23209b465bed62d1851d2d4994a784d41efc816f855d9d6e3cab68be6453b1d7c9a5a815016bcecd68f05509dc194a36723709ba917c6d25a3d9affd01f6caabbee498db075fc83e3ab4ccc4137554594ba1b326d52cb4016a5920da9beffc00aa7048e145ac6cbac616c18de7d7e00c0fda7df97317fee7f826c9c972c1988ec589ae8a994a1c5dc3dbf2d5d473a586cf0ec631c3f07000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817989225fc410e1f522e",
+        "04fba7b5a3a9329c9b5004565d39d389a92728234a7b3dd57787e952216313211657e97c8d17edd231cd3615ab90e5f8dda56dfe980b3d04760f91b8795b7038f2caf1db5a8dab61a6a4527e0d6c86de887cba6ab6682ae1cb210ca8e6c547b6a29ac538923511ab00321d46b9340194aa0f2c802f1f2ac15edd6e3fb414ae95620080d4a0df9731525db7fb27f763c83d3010f310b818c0c2ee0f0d0c4172b6edc7f4008990208e07000000be9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b5c965dbe72a3e11"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "11d13a2450fd4a5eed3efd0d319afa093bd943a1f4e43c56bcdcb083dc3b0e0e",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : true,
+        "cost" : 12105,
+        "reason" : null
+      }
+    },
+    {
+      "name" : "empty-headers-genesis-parent-accept",
+      "source" : "santa:authored-tx-context-header-linkage:empty-headers-genesis-parent-accept",
+      "description" : "Control: empty headers_hex with preHeader.parentId == Header.GenesisParentId (32 zero bytes). The headers.isEmpty guards at ErgoLikeContext.scala:85,89 short-circuit and the chain loop at ErgoLikeContext.scala:86-88 performs zero iterations; plain spend accepts at cost 12105.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "0000000000000000000000000000000000000000000000000000000000000000",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : true,
+        "cost" : 12105,
+        "reason" : null
+      }
+    },
+    {
+      "name" : "v1-d1-head-accept",
+      "source" : "santa:authored-tx-context-header-linkage:v1-d1-head-accept",
+      "description" : "Control: single v1 header with powDistance d = 1 (wire tail 01 01). Node HeaderSerializer and Header.toSigma produce identical IDs, so preHeader.parentId == headers(0).id holds; accepts at cost 12105.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "0142deea24a2725d26d9d3637ae8df715dc856bde39895ebfc7f382c64742eb5a6c3706fe83dedcd64fa009684a477af50396d2d34dbd8fc1d691fea1be46758f8ef98d8c2676c044596f4384d2b31731cdd8e704d4df70b9c7bc885033556b30c3e7889b3b25c1b9a67af2e553795034420d8d352320ff1dbb12433474f339dee00c0fda7df9731320346ae8eef7c31a2ba46d9a81f2b3097e0bb49960df5a0df35f974a05519fd07000000bf94400000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817988e4eb517a00c99670101"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "327228c33a0df24509f64d36a7219f661ed89469eef88900f059f2be9bc976c9",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : true,
+        "cost" : 12105,
+        "reason" : null
+      }
+    },
+    {
+      "name" : "v1-d2p255-wide-head-accept",
+      "source" : "santa:authored-tx-context-header-linkage:v1-d2p255-wide-head-accept",
+      "description" : "Single v1 header with powDistance d = 2^255 (32 unsigned bytes 80 00..00). Node HeaderSerializer parses d = 2^255 without the signed-256 cap, and Header.toSigma serializes the same 32 unsigned bytes, so nodeId == sigmaId and the spend accepts at cost 12105. A runner that parses headers_hex with sigma-state HeaderSerializer rejects the header before reaching a verdict.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "0142deea24a2725d26d9d3637ae8df715dc856bde39895ebfc7f382c64742eb5a64c9a2bb82a91f9bd91bf4eda79b0293c912ae441566dbf938f9b7fd5d723b68181e722680c4dec0202a940764f2afd1362a4e6df88ef123d81a199f0d7132bb594c8d8707f5be9a404f79ac93a7ae742031b465ca3b4475a13fd2287f25ab54b00c0fda7df9731ad95bb292dc5be0061530263b4a0e57339a79668c465c01850fe28c03709f98a07000000bf94400000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798210cfb08e47dc5fe208000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "751eb5e8002001c6833f561b68eaf5311d6a5d7a9c1c6314bc48e1497fedca5e",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : true,
+        "cost" : 12105,
+        "reason" : null
+      }
+    },
+    {
+      "name" : "broken-header-chain-reversed-reject",
+      "source" : "santa:authored-tx-context-header-linkage:broken-header-chain-reversed-reject",
+      "description" : "Two valid v4 headers in reversed oldest-first order [h1, h0] where headers(0).parentId != headers(1).id. ErgoLikeContext.scala:87 rejects with 'Incorrect chain:'.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "04fba7b5a3a9329c9b5004565d39d389a92728234a7b3dd57787e952216313211657e97c8d17edd231cd3615ab90e5f8dda56dfe980b3d04760f91b8795b7038f2caf1db5a8dab61a6a4527e0d6c86de887cba6ab6682ae1cb210ca8e6c547b6a29ac538923511ab00321d46b9340194aa0f2c802f1f2ac15edd6e3fb414ae95620080d4a0df9731525db7fb27f763c83d3010f310b818c0c2ee0f0d0c4172b6edc7f4008990208e07000000be9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b5c965dbe72a3e11",
+        "04c1caac521fe75f5af2aeda4f5acd787293f23209b465bed62d1851d2d4994a784d41efc816f855d9d6e3cab68be6453b1d7c9a5a815016bcecd68f05509dc194a36723709ba917c6d25a3d9affd01f6caabbee498db075fc83e3ab4ccc4137554594ba1b326d52cb4016a5920da9beffc00aa7048e145ac6cbac616c18de7d7e00c0fda7df97317fee7f826c9c972c1988ec589ae8a994a1c5dc3dbf2d5d473a586cf0ec631c3f07000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817989225fc410e1f522e"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "c1caac521fe75f5af2aeda4f5acd787293f23209b465bed62d1851d2d4994a78",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: Incorrect chain: Coll(-5,-89,-75,-93,-87,50,-100,-101,80,4,86,93,57,-45,-119,-87,39,40,35,74,123,61,-43,119,-121,-23,82,33,99,19,33,22),Coll(17,-47,58,36,80,-3,74,94,-19,62,-3,13,49,-102,-6,9,59,-39,67,-95,-12,-28,60,86,-68,-36,-80,-125,-36,59,14,14)"
+      }
+    },
+    {
+      "name" : "broken-header-chain-skipped-reject",
+      "source" : "santa:authored-tx-context-header-linkage:broken-header-chain-skipped-reject",
+      "description" : "Two valid v4 headers with a skipped block [h0, h2] where headers(0).parentId == h1.id != h2.id. ErgoLikeContext.scala:87 rejects with 'Incorrect chain:'.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "04c1caac521fe75f5af2aeda4f5acd787293f23209b465bed62d1851d2d4994a784d41efc816f855d9d6e3cab68be6453b1d7c9a5a815016bcecd68f05509dc194a36723709ba917c6d25a3d9affd01f6caabbee498db075fc83e3ab4ccc4137554594ba1b326d52cb4016a5920da9beffc00aa7048e145ac6cbac616c18de7d7e00c0fda7df97317fee7f826c9c972c1988ec589ae8a994a1c5dc3dbf2d5d473a586cf0ec631c3f07000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817989225fc410e1f522e",
+        "04d71dbbd6aaa111efd1314b2ead5af0db3c738605cc089548e9ce918eb2065901dff9fdef3f61dd893b676271eb3661558f128927f85a4a70288851cc01149523e6ee2d8927d125d07bf5f9d2f3627b9c916c0149f548f3750d0a94fffbfe1604fa61657937ba46b47ccb752740c8725df666a0b1fab1cdd878037140df797abe00c0aa99df9731b5aebfa58e19cb68652782616fbc65ee1f20ddfc5aa2d678049a0609097c463507000000bd9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b3683ebd96f50b61"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "11d13a2450fd4a5eed3efd0d319afa093bd943a1f4e43c56bcdcb083dc3b0e0e",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: Incorrect chain: Coll(-63,-54,-84,82,31,-25,95,90,-14,-82,-38,79,90,-51,120,114,-109,-14,50,9,-76,101,-66,-42,45,24,81,-46,-44,-103,74,120),Coll(-5,-89,-75,-93,-87,50,-100,-101,80,4,86,93,57,-45,-119,-87,39,40,35,74,123,61,-43,119,-121,-23,82,33,99,19,33,22)"
+      }
+    },
+    {
+      "name" : "v1-d0-canonical-node-parent-mismatch-reject",
+      "source" : "santa:authored-tx-context-header-linkage:v1-d0-canonical-node-parent-mismatch-reject",
+      "description" : "Single v1 header with powDistance d = 0 encoded in canonical node form (wire tail 01 00). HeaderSerializer sets preHeader.parentId to nodeId (hashed over 01 00 via bcprov 1.85.1), while Header.toSigma constructs CHeader with _bytes = null so CONTEXT.HEADERS(0).id is sigmaId (hashed over empty bytes 00). ErgoLikeContext.scala:89 rejects with 'preHeader.parentId should be id of the best header'.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "0142deea24a2725d26d9d3637ae8df715dc856bde39895ebfc7f382c64742eb5a698eba995340475776566a5010625bd9bc997638fde063a518a179aeac1e91cb399eea5b8c94ed94e1ef53e82e98103296f651865411c21690ea0e720082719597a66db711d198edafa0445706f7daec5a9fbf973080d530bbad6cff44165acf200c0fda7df97312c72986cf940c893e7026fbe57bbe52635e833793f6aa203c5958c8bc230d48107000000bf94400000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817988b77d325cdc4427d0100"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "f50f35ecf525a52c8cc907848a2a5da27bc8b39758e2b4aa9051e2fd61040225",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: preHeader.parentId should be id of the best header"
+      }
+    },
+    {
+      "name" : "v1-d0-noncanon-sigma-parent-mismatch-reject",
+      "source" : "santa:authored-tx-context-header-linkage:v1-d0-noncanon-sigma-parent-mismatch-reject",
+      "description" : "Single v1 header with powDistance d = 0 encoded in non-canonical node / sigma form (wire tail 00). HeaderSerializer parses d = 0 and computes canonical nodeId over 01 00 for preHeader.parentId, while Header.toSigma derives sigmaId over 00. ErgoLikeContext.scala:89 still rejects with 'preHeader.parentId should be id of the best header'.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "0142deea24a2725d26d9d3637ae8df715dc856bde39895ebfc7f382c64742eb5a6c8504b7c686f142a4b29b6be86519a4a75b93a8ab15497d630b2cf178c8a0dc1744dd7da83cc6ea5cc2b04c275273d3e3888d876e8f60a2fac838a427bf830aa1943689c62ec515973b04312f8cf31b6155568a3ff43c2fa1e383f6d142adfa600c0fda7df97316e1efe60032403d53cabcdce1484a294e521af67458aeb199a8112a1be69dd0007000000bf94400000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179837252b4f4c0a0e9c00"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "3390e7b6f5c2954c65771e5312a789c4b754da46db53e5fb2aa73a9103f22ede",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: preHeader.parentId should be id of the best header"
+      }
+    },
+    {
+      "name" : "v1-d0-nonhead-node-link-reject",
+      "source" : "santa:authored-tx-context-header-linkage:v1-d0-nonhead-node-link-reject",
+      "description" : "Two headers [v4Child, v1D0] where v4Child.parentId equals v1D0's canonical nodeId (hashed over 01 00) and preHeader.parentId == v4Child.id. Because Header.toSigma projects every header in sigmaLastHeaders, headers(1).id is v1D0's sigmaId (hashed over 00) != v4Child.parentId. ErgoLikeContext.scala:87 rejects with 'Incorrect chain:'.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "040012f1883c9fa80f80d1ead7b9725a5c2916a368965796be17e60be5b79b4e29e1a9e7c0420a16751ef44c9bc8ce5e44aeb3e31b33ae97345ec0f1abc0345fe4810c71434d494853535029b69f09d1502fb7e9f8dc63fe7f7065d05bc9255bb4c1d8299934c0c2dcbcee58d7bbcc94622e7fe5cc0d82ead5e7d1584c7585c3b700c0fda7df9731c4cbbcc97198153d011e12fc7f9e7128f5346709a7d3c0f63737ae7b649ee45707000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817987c6f381f80668ef0",
+        "0142deea24a2725d26d9d3637ae8df715dc856bde39895ebfc7f382c64742eb5a621ca73fab607e9cc5e304e606ba88935086b233dd3f9f18c5dc6b0e44484bcc717609df94c72d4c6761745596d5f7043a8cb8b0762fd1ae087a1eace6172e3e4f3c6319819afe5157a6ef889703d33e74f399628cf9d6483a4e04f29a58979760080d4a0df9731169c2f888b931dc470707f3ce483a569d61a8eb05ac794f5ed5db3038053d10c07000000be94400000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798a67ed29334335f090100"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "4b8632621735429cadf0c591d9cc8559d6ba609c652878c5f87bfba253f6eefe",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: Incorrect chain: Coll(0,18,-15,-120,60,-97,-88,15,-128,-47,-22,-41,-71,114,90,92,41,22,-93,104,-106,87,-106,-66,23,-26,11,-27,-73,-101,78,41),Coll(-57,-105,-112,-40,85,30,-51,40,-21,70,-27,13,-105,-12,83,-32,-101,70,16,-127,77,31,-28,52,107,67,-15,-126,76,16,104,90)"
+      }
+    },
+    {
+      "name" : "v1-d0-nonhead-sigma-link-accept",
+      "source" : "santa:authored-tx-context-header-linkage:v1-d0-nonhead-sigma-link-accept",
+      "description" : "Twin of v1-d0-nonhead-node-link-reject: [v4Child, v1D0] where v4Child.parentId equals v1D0's sigmaId (hashed over 00) and preHeader.parentId == v4Child.id. headers(0).parentId == Header.toSigma(headers(1)).id holds, so ErgoLikeContext accepts at cost 12105.",
+      "tx_bytes_hex" : "01f240311b7308439c6a50d770c5ee016cf0e781ec8353b99b0eff2be592886d4300000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030008d30100003307db0ea80fd4cee33ae7afa561f1494d6c3a2fbb26aef15fc9765c2a0141b000"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "04c79790d8551ecd28eb46e50d97f453e09b4610814d1fe4346b43f1824c10685a0b72575db2ad9a2be8282f978c46f15e53a208d86c09a3a9038f03f757899e84b5a008a4ca708231685a04a3484a2d06f8ef2f00cc7a9297f4792d721e187eca5014ddf92b0fdf9a9765c322a89afec397b1175c9eafb1724c916b599b7644fc00c0fda7df973149e1823091d688ffb3998bfc098e447c9249da6d389dcbb406ad4a23340f422e07000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ec48bbc77680f708",
+        "0142deea24a2725d26d9d3637ae8df715dc856bde39895ebfc7f382c64742eb5a621ca73fab607e9cc5e304e606ba88935086b233dd3f9f18c5dc6b0e44484bcc717609df94c72d4c6761745596d5f7043a8cb8b0762fd1ae087a1eace6172e3e4f3c6319819afe5157a6ef889703d33e74f399628cf9d6483a4e04f29a58979760080d4a0df9731169c2f888b931dc470707f3ce483a569d61a8eb05ac794f5ed5db3038053d10c07000000be94400000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798a67ed29334335f090100"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "105f13aa85165c64afab708a0a4cb961592055948525b32d4749809cf6f298bb",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : true,
+        "cost" : 12105,
+        "reason" : null
+      }
+    },
+    {
+      "name" : "storage-rent-linked-control-accept",
+      "source" : "santa:authored-tx-context-header-linkage:storage-rent-linked-control-accept",
+      "description" : "Control: expired sigmaProp(false) dust box (value == storage fee, creationHeight 0, height StoragePeriod, empty proof, var 127 = Short(0)) under two linked v4 headers. Storage rent succeeds at cost 12150.",
+      "tx_bytes_hex" : "013d4b22cf456ae71d0b2860bcac4966beae3e5f274989b1782104c5a6621f3f6d00017f0300000001f0d1d0190008d3c094400000",
+      "input_boxes_hex" : [
+        "f0d1d0190008d200000048e1e7dd125e6fbe166853aede2189957d931a40cfbcf88d094261c955fbcb6d00"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "04c1caac521fe75f5af2aeda4f5acd787293f23209b465bed62d1851d2d4994a784d41efc816f855d9d6e3cab68be6453b1d7c9a5a815016bcecd68f05509dc194a36723709ba917c6d25a3d9affd01f6caabbee498db075fc83e3ab4ccc4137554594ba1b326d52cb4016a5920da9beffc00aa7048e145ac6cbac616c18de7d7e00c0fda7df97317fee7f826c9c972c1988ec589ae8a994a1c5dc3dbf2d5d473a586cf0ec631c3f07000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817989225fc410e1f522e",
+        "04fba7b5a3a9329c9b5004565d39d389a92728234a7b3dd57787e952216313211657e97c8d17edd231cd3615ab90e5f8dda56dfe980b3d04760f91b8795b7038f2caf1db5a8dab61a6a4527e0d6c86de887cba6ab6682ae1cb210ca8e6c547b6a29ac538923511ab00321d46b9340194aa0f2c802f1f2ac15edd6e3fb414ae95620080d4a0df9731525db7fb27f763c83d3010f310b818c0c2ee0f0d0c4172b6edc7f4008990208e07000000be9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b5c965dbe72a3e11"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "11d13a2450fd4a5eed3efd0d319afa093bd943a1f4e43c56bcdcb083dc3b0e0e",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : true,
+        "cost" : 12150,
+        "reason" : null
+      }
+    },
+    {
+      "name" : "storage-rent-broken-chain-reject",
+      "source" : "santa:authored-tx-context-header-linkage:storage-rent-broken-chain-reject",
+      "description" : "Same expired sigmaProp(false) storage-rent tx under skipped headers [h0, h2]. ErgoTransaction.verifyInput constructs ErgoContext before calling ErgoInterpreter.verify (ErgoTransaction.scala:133-138), so ErgoLikeContext.scala:87 rejects with 'Incorrect chain:' before the storage-rent branch runs.",
+      "tx_bytes_hex" : "013d4b22cf456ae71d0b2860bcac4966beae3e5f274989b1782104c5a6621f3f6d00017f0300000001f0d1d0190008d3c094400000",
+      "input_boxes_hex" : [
+        "f0d1d0190008d200000048e1e7dd125e6fbe166853aede2189957d931a40cfbcf88d094261c955fbcb6d00"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "04c1caac521fe75f5af2aeda4f5acd787293f23209b465bed62d1851d2d4994a784d41efc816f855d9d6e3cab68be6453b1d7c9a5a815016bcecd68f05509dc194a36723709ba917c6d25a3d9affd01f6caabbee498db075fc83e3ab4ccc4137554594ba1b326d52cb4016a5920da9beffc00aa7048e145ac6cbac616c18de7d7e00c0fda7df97317fee7f826c9c972c1988ec589ae8a994a1c5dc3dbf2d5d473a586cf0ec631c3f07000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817989225fc410e1f522e",
+        "04d71dbbd6aaa111efd1314b2ead5af0db3c738605cc089548e9ce918eb2065901dff9fdef3f61dd893b676271eb3661558f128927f85a4a70288851cc01149523e6ee2d8927d125d07bf5f9d2f3627b9c916c0149f548f3750d0a94fffbfe1604fa61657937ba46b47ccb752740c8725df666a0b1fab1cdd878037140df797abe00c0aa99df9731b5aebfa58e19cb68652782616fbc65ee1f20ddfc5aa2d678049a0609097c463507000000bd9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b3683ebd96f50b61"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "11d13a2450fd4a5eed3efd0d319afa093bd943a1f4e43c56bcdcb083dc3b0e0e",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: Incorrect chain: Coll(-63,-54,-84,82,31,-25,95,90,-14,-82,-38,79,90,-51,120,114,-109,-14,50,9,-76,101,-66,-42,45,24,81,-46,-44,-103,74,120),Coll(-5,-89,-75,-93,-87,50,-100,-101,80,4,86,93,57,-45,-119,-87,39,40,35,74,123,61,-43,119,-121,-23,82,33,99,19,33,22)"
+      }
+    },
+    {
+      "name" : "storage-rent-v1-d0-parent-mismatch-reject",
+      "source" : "santa:authored-tx-context-header-linkage:storage-rent-v1-d0-parent-mismatch-reject",
+      "description" : "Same expired sigmaProp(false) storage-rent tx under a single canonical v1 d = 0 head header (01 00). ErgoLikeContext.scala:89 rejects with 'preHeader.parentId should be id of the best header' before the storage-rent branch runs.",
+      "tx_bytes_hex" : "013d4b22cf456ae71d0b2860bcac4966beae3e5f274989b1782104c5a6621f3f6d00017f0300000001f0d1d0190008d3c094400000",
+      "input_boxes_hex" : [
+        "f0d1d0190008d200000048e1e7dd125e6fbe166853aede2189957d931a40cfbcf88d094261c955fbcb6d00"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "0142deea24a2725d26d9d3637ae8df715dc856bde39895ebfc7f382c64742eb5a698eba995340475776566a5010625bd9bc997638fde063a518a179aeac1e91cb399eea5b8c94ed94e1ef53e82e98103296f651865411c21690ea0e720082719597a66db711d198edafa0445706f7daec5a9fbf973080d530bbad6cff44165acf200c0fda7df97312c72986cf940c893e7026fbe57bbe52635e833793f6aa203c5958c8bc230d48107000000bf94400000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817988b77d325cdc4427d0100"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "f50f35ecf525a52c8cc907848a2a5da27bc8b39758e2b4aa9051e2fd61040225",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: preHeader.parentId should be id of the best header"
+      }
+    },
+    {
+      "name" : "unverified-softfork-linked-control-accept",
+      "source" : "santa:authored-tx-context-header-linkage:unverified-softfork-linked-control-accept",
+      "description" : "Control: v4 sized sigmaProp(false) tree (0c 02 08 d2) spent at parameters.blockVersion = 5 (activated 4 > max supported 3) under two linked v4 headers. Accepted unverified at initial cost 12100.",
+      "tx_bytes_hex" : "0191504cc8160ec287c0ac349b17f86088032e017c354324eeec4c3b9b3787a00800000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030c0208d2010000a05731b69c429a9205aadc9b582cacb148d828ba43d3d5720cc12e2393371e3800"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "04c1caac521fe75f5af2aeda4f5acd787293f23209b465bed62d1851d2d4994a784d41efc816f855d9d6e3cab68be6453b1d7c9a5a815016bcecd68f05509dc194a36723709ba917c6d25a3d9affd01f6caabbee498db075fc83e3ab4ccc4137554594ba1b326d52cb4016a5920da9beffc00aa7048e145ac6cbac616c18de7d7e00c0fda7df97317fee7f826c9c972c1988ec589ae8a994a1c5dc3dbf2d5d473a586cf0ec631c3f07000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817989225fc410e1f522e",
+        "04fba7b5a3a9329c9b5004565d39d389a92728234a7b3dd57787e952216313211657e97c8d17edd231cd3615ab90e5f8dda56dfe980b3d04760f91b8795b7038f2caf1db5a8dab61a6a4527e0d6c86de887cba6ab6682ae1cb210ca8e6c547b6a29ac538923511ab00321d46b9340194aa0f2c802f1f2ac15edd6e3fb414ae95620080d4a0df9731525db7fb27f763c83d3010f310b818c0c2ee0f0d0c4172b6edc7f4008990208e07000000be9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b5c965dbe72a3e11"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "11d13a2450fd4a5eed3efd0d319afa093bd943a1f4e43c56bcdcb083dc3b0e0e",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100,
+        "blockVersion" : 5
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 4,
+        "ergoTree" : 4
+      },
+      "expected" : {
+        "valid" : true,
+        "cost" : 12100,
+        "reason" : null
+      }
+    },
+    {
+      "name" : "unverified-softfork-broken-chain-reject",
+      "source" : "santa:authored-tx-context-header-linkage:unverified-softfork-broken-chain-reject",
+      "description" : "Same v4 sigmaProp(false) unverified soft-fork tx (parameters.blockVersion = 5, activated 4) under skipped headers [h0, h2]. ErgoContext is constructed before checkSoftForkCondition (ErgoTransaction.scala:133-138), so ErgoLikeContext.scala:87 rejects with 'Incorrect chain:'.",
+      "tx_bytes_hex" : "0191504cc8160ec287c0ac349b17f86088032e017c354324eeec4c3b9b3787a00800000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030c0208d2010000a05731b69c429a9205aadc9b582cacb148d828ba43d3d5720cc12e2393371e3800"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "04c1caac521fe75f5af2aeda4f5acd787293f23209b465bed62d1851d2d4994a784d41efc816f855d9d6e3cab68be6453b1d7c9a5a815016bcecd68f05509dc194a36723709ba917c6d25a3d9affd01f6caabbee498db075fc83e3ab4ccc4137554594ba1b326d52cb4016a5920da9beffc00aa7048e145ac6cbac616c18de7d7e00c0fda7df97317fee7f826c9c972c1988ec589ae8a994a1c5dc3dbf2d5d473a586cf0ec631c3f07000000bf9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817989225fc410e1f522e",
+        "04d71dbbd6aaa111efd1314b2ead5af0db3c738605cc089548e9ce918eb2065901dff9fdef3f61dd893b676271eb3661558f128927f85a4a70288851cc01149523e6ee2d8927d125d07bf5f9d2f3627b9c916c0149f548f3750d0a94fffbfe1604fa61657937ba46b47ccb752740c8725df666a0b1fab1cdd878037140df797abe00c0aa99df9731b5aebfa58e19cb68652782616fbc65ee1f20ddfc5aa2d678049a0609097c463507000000bd9440000000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b3683ebd96f50b61"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "11d13a2450fd4a5eed3efd0d319afa093bd943a1f4e43c56bcdcb083dc3b0e0e",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100,
+        "blockVersion" : 5
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 4,
+        "ergoTree" : 4
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: Incorrect chain: Coll(-63,-54,-84,82,31,-25,95,90,-14,-82,-38,79,90,-51,120,114,-109,-14,50,9,-76,101,-66,-42,45,24,81,-46,-44,-103,74,120),Coll(-5,-89,-75,-93,-87,50,-100,-101,80,4,86,93,57,-45,-119,-87,39,40,35,74,123,61,-43,119,-121,-23,82,33,99,19,33,22)"
+      }
+    },
+    {
+      "name" : "unverified-softfork-v1-d0-parent-mismatch-reject",
+      "source" : "santa:authored-tx-context-header-linkage:unverified-softfork-v1-d0-parent-mismatch-reject",
+      "description" : "Same v4 sigmaProp(false) unverified soft-fork tx (parameters.blockVersion = 5, activated 4) under a single canonical v1 d = 0 head header (01 00). ErgoLikeContext.scala:89 rejects with 'preHeader.parentId should be id of the best header' before checkSoftForkCondition.",
+      "tx_bytes_hex" : "0191504cc8160ec287c0ac349b17f86088032e017c354324eeec4c3b9b3787a00800000000018094ebdc030008d3010000",
+      "input_boxes_hex" : [
+        "8094ebdc030c0208d2010000a05731b69c429a9205aadc9b582cacb148d828ba43d3d5720cc12e2393371e3800"
+      ],
+      "data_input_boxes_hex" : [
+      ],
+      "headers_hex" : [
+        "0142deea24a2725d26d9d3637ae8df715dc856bde39895ebfc7f382c64742eb5a698eba995340475776566a5010625bd9bc997638fde063a518a179aeac1e91cb399eea5b8c94ed94e1ef53e82e98103296f651865411c21690ea0e720082719597a66db711d198edafa0445706f7daec5a9fbf973080d530bbad6cff44165acf200c0fda7df97312c72986cf940c893e7026fbe57bbe52635e833793f6aa203c5958c8bc230d48107000000bf94400000000279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817988b77d325cdc4427d0100"
+      ],
+      "preHeader" : {
+        "version" : 4,
+        "parentId" : "f50f35ecf525a52c8cc907848a2a5da27bc8b39758e2b4aa9051e2fd61040225",
+        "timestamp" : "1690001200000",
+        "nBits" : 117440512,
+        "height" : 1051200,
+        "minerPk" : "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "votes" : "000000"
+      },
+      "parameters" : {
+        "maxBlockCost" : 1000000,
+        "storageFeeFactor" : 1250000,
+        "minValuePerByte" : 360,
+        "inputCost" : 2000,
+        "dataInputCost" : 100,
+        "outputCost" : 100,
+        "tokenAccessCost" : 100,
+        "blockVersion" : 5
+      },
+      "context" : {
+        "height" : 1051200
+      },
+      "version" : {
+        "activated" : 4,
+        "ergoTree" : 4
+      },
+      "expected" : {
+        "valid" : false,
+        "cost" : null,
+        "reason" : "java.lang.IllegalArgumentException: requirement failed: preHeader.parentId should be id of the best header"
+      }
+    }
+  ]
+}

@@ -81,7 +81,7 @@ object CoverageManifest {
     var tEntries, tAccepts, tRejects, tUnwalked = 0
 
     files.foreach { path =>
-      val rel   = vectorsDir.relativize(path).toString
+      val rel   = vectorsDir.relativize(path).toString.replace('\\', '/')
       val parts = rel.split('/')
       require(parts.length == 3, s"unexpected vector path shape: $rel")
       val versionDir = parts(0)

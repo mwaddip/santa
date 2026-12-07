@@ -1,0 +1,167 @@
+{
+  "schema" : "santa-eval/v2",
+  "op" : "BigInt.modulo_wide_operand",
+  "blessed_by" : "jvm:sigma-state-6.0.7",
+  "source" : "santa:authored-eval-bigint-modulo-wide-operand",
+  "entries" : [
+    {
+      "name" : "wide_dividend_mod_7_v0-accept#0",
+      "script" : "[M1] (BigInt.MIN / -1) % 7 at tree v0: wide dividend 2^255 is accepted below v3 and reduces to 1 (2^255 mod 7 = 1). SEPARATING: catches evaluators that reject wide BigInt operands at v0.",
+      "tree_bytes_hex" : "009e9d062080000000000000000000000000000000000000000000000000000000000000000601ff060107",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "BigInt",
+          "value" : "1"
+        },
+        "cost" : 65,
+        "error" : null
+      }
+    },
+    {
+      "name" : "wide_dividend_mod_7_v3-errored#1",
+      "script" : "[M1v3] (BigInt.MIN / -1) % 7 at tree v3: throws ArithmeticException (Too big bigint value) when constructing 2^255 before Modulo runs. SEPARATING: v3 gate companion to M1.",
+      "tree_bytes_hex" : "0b2a9e9d062080000000000000000000000000000000000000000000000000000000000000000601ff060107",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "minus_one_mod_wide_modulus_v0-accept#2",
+      "script" : "[M2] BigInt(-1) % (BigInt.MIN / -1) at tree v0: wide modulus 2^255 produces BigInt.MAX (2^255 - 1), the largest BigInt.mod result reachable from arithmetic BigInt operands below v3. SEPARATING.",
+      "tree_bytes_hex" : "009e0601ff9d062080000000000000000000000000000000000000000000000000000000000000000601ff",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "BigInt",
+          "value" : "57896044618658097711785492504343953926634992332820282019728792003956564819967"
+        },
+        "cost" : 65,
+        "error" : null
+      }
+    },
+    {
+      "name" : "minus_one_mod_wide_modulus_v3-errored#3",
+      "script" : "[M2v3] BigInt(-1) % (BigInt.MIN / -1) at tree v3: throws ArithmeticException when constructing modulus 2^255. SEPARATING: v3 gate companion to M2.",
+      "tree_bytes_hex" : "0b2a9e0601ff9d062080000000000000000000000000000000000000000000000000000000000000000601ff",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "wide_dividend_mod_wide_modulus_v0-accept#4",
+      "script" : "[M3] (BigInt.MIN / -1) % (BigInt.MIN / -1) at tree v0: both dividend and modulus are 2^255; returns 0. SEPARATING.",
+      "tree_bytes_hex" : "009e9d062080000000000000000000000000000000000000000000000000000000000000000601ff9d062080000000000000000000000000000000000000000000000000000000000000000601ff",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "BigInt",
+          "value" : "0"
+        },
+        "cost" : 95,
+        "error" : null
+      }
+    },
+    {
+      "name" : "wide_dividend_mod_wide_modulus_v3-errored#5",
+      "script" : "[M3v3] (BigInt.MIN / -1) % (BigInt.MIN / -1) at tree v3: throws ArithmeticException at dividend 2^255. SEPARATING: v3 gate companion to M3.",
+      "tree_bytes_hex" : "0b4d9e9d062080000000000000000000000000000000000000000000000000000000000000000601ff9d062080000000000000000000000000000000000000000000000000000000000000000601ff",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : null,
+        "cost" : null,
+        "error" : "errored"
+      }
+    },
+    {
+      "name" : "minus_one_mod_max_v0_control-accept#6",
+      "script" : "[M4] BigInt(-1) % BigInt.MAX at tree v0: in-range baseline returning 2^255 - 2. CONTROL.",
+      "tree_bytes_hex" : "009e0601ff06207fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "BigInt",
+          "value" : "57896044618658097711785492504343953926634992332820282019728792003956564819966"
+        },
+        "cost" : 35,
+        "error" : null
+      }
+    },
+    {
+      "name" : "min_mod_max_v3_control-accept#7",
+      "script" : "[M5] BigInt.MIN % BigInt.MAX at tree v3: in-range negative edge returning 2^255 - 2. CONTROL.",
+      "tree_bytes_hex" : "0b459e0620800000000000000000000000000000000000000000000000000000000000000006207fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "input" : {
+        "kind" : "Int",
+        "value" : 0
+      },
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      },
+      "expected" : {
+        "value" : {
+          "kind" : "BigInt",
+          "value" : "57896044618658097711785492504343953926634992332820282019728792003956564819966"
+        },
+        "cost" : 35,
+        "error" : null
+      }
+    }
+  ]
+}

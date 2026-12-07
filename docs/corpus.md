@@ -15,11 +15,11 @@ given, it is the size when this page was written; `./validate` prints the curren
 
 ## Eval
 
-About 50,000 entries in 490 files, each `ErgoTree bytes (+ its inputs) → typed value + raw JIT cost`, committed with
+About 50,100 entries in 496 files, each `ErgoTree bytes (+ its inputs) → typed value + raw JIT cost`, committed with
 the `(activated, ergoTree)` version it was blessed under.
 
 - **By provenance:** 2,026 produced by the reference interpreter (`sigma-state`) from its own language
-  specification; 47,953 authored (blessed by the reference, never copied from a specification); 62 captured from
+  specification; 48,048 authored (blessed by the reference, never copied from a specification); 62 captured from
   testnet spends.
 - **By version:**
   - **v4**, 18 entries, below the JIT activation (activated 0 or 1). These pin the one 4.x behaviour mainnet history
@@ -45,19 +45,27 @@ the `(activated, ergoTree)` version it was blessed under.
   value, id, bytes, script, registers, creation info, `INPUTS(0) == SELF`, `selfBoxIndex`) run in every envelope, on
   a tree the writer refuses and on its writable twin, and SELF's bytes follow the size field when it lies or bytes
   follow the tree.
+- **MethodCall, type-check, and BigInt edge families** (`MethodCall.type_var_in_explicit_arg`,
+  `MethodCall.int_owner_type_specialization`, `MethodCall.flatmap_option_map_body_type`,
+  `TypeCheck.stypevar_unknown_type`, `BigInt.modulo_wide_operand`,
+  `Global.deserializeTo_header_v1_pow_distance`): pin explicit type-variable specialization across all six
+  explicit-type-arg methods (including `Global.some[Q](1)` argument unification), numeric owner-type
+  specialization under mismatched widths, `SCollection.flatMap` vs `SOption.map` static-type handling,
+  live `SType.isValueOfType(_, STypeVar)` rejection in `ValDef`/`BlockValue`/`If`/`Tuple`/`FuncValue`/`OptionGetOrElse`, wide pre-v3 `BigInt`
+  operands in `Modulo`, and `ErgoHeader.sigmaSerializer` v1 `powDistance` bounds.
 - **Coverage:** [`docs/coverage/`](coverage/README.md) maps every op, `MethodCall` and tree shape the eval corpus
   exercises, read off each entry's deserialized tree.
 
 ## Wire
 
-1,547 entries, each `bytes → the reference's re-serialization`, or a refusal. By kind:
+1,561 entries, each `bytes → the reference's re-serialization`, or a refusal. By kind:
 
 | Kind | Entries |
 |---|---|
 | Transaction | 535 |
 | Box | 419 |
-| ErgoTree | 352 |
-| Constant | 194 |
+| ErgoTree | 359 |
+| Constant | 201 |
 | SigmaBoolean | 22 |
 | BlockTransactions (a block's transactions section) | 25 |
 
@@ -71,7 +79,10 @@ the `(activated, ergoTree)` version it was blessed under.
 The reject arm (`wire/v6/authored/`) pins bytes the reference refuses at parse, each with an accept twin on the
 other side of the bound:
 
-- soft-fork SHeader constants;
+- soft-fork SHeader constants, and **v1 SHeader `powDistance` bounds and zero encoding**
+  (`{Constant,ErgoTree}.sheader_v1_pow_distance`): `ErgoHeader.sigmaSerializer` accepts `d < 2^255`,
+  rejects `2^255` and `2^256` with `ArithmeticException` (not degraded by the size bit), strips leading
+  zeros, and canonicalizes `d = 0` (`[0x00]`) to empty bytes (`dLen = 0`);
 - **a group element's first byte:** the reference reads a 33-byte point with a first byte of 0x00 (the identity),
   0x02 or 0x03, and nothing else. `05 ‖ X` over a valid X (the `sec1` crate's Compact tag, x alone; not a SEC 1
   encoding) rejects in a GroupElement, SigmaProp(ProveDlog) and SigmaProp(ProveDHTuple) constant, a ProveDlog
@@ -157,7 +168,7 @@ Two more non-identity round-trips are pinned:
 
 ## Transaction
 
-About 3,520 entries in 81 files, each a signed transaction as bytes, with its input and data-input boxes, the nine
+About 3,535 entries in 83 files, each a signed transaction as bytes, with its input and data-input boxes, the nine
 headers a script sees, the pre-header and the parameters → `valid`, and the cost of an accepted spend.
 
 - **Captured** (`transaction/*/captured/`): real spends from testnet and mainnet. They include:
@@ -247,6 +258,13 @@ headers a script sees, the pre-header and the parameters → `valid`, and the co
     its bytes, so an output may carry one that holds a 0- or 1-item tuple type, and the transaction is valid.
   - **Which block version activates scripts** (`block-version-source`): the voted parameters' block version, not the
     header's. The header's version only feeds PoW, serialization and `CONTEXT.preHeader`.
+  - **Context header linkage and node-to-sigma header projection** (`context-header-linkage`, `transaction/any/`):
+    `ErgoLikeContext` checks newest-first header parent linkage (`headers(i - 1).parentId == headers(i).id`) and
+    `headers(0).id == preHeader.parentId` before storage rent and before `checkSoftForkCondition`. `TxEngine` parses
+    `headers_hex` via node `HeaderSerializer` (accepting v1 `d = 2^255` and hashing v1 `d = 0` over `01 00` for
+    `preHeader.parentId`) and passes those headers into `UpcomingStateContext`, whose `sigmaLastHeaders` projects every
+    header through `Header.toSigma` (`ErgoHeader.sigmaSerializer`, hashing v1 `d = 0` over empty bytes `00`), pinning
+    both the head `preHeader.parentId` mismatch and non-head parent linkage.
 
 ## Block
 
@@ -297,7 +315,10 @@ mismatched, truncated or swapped-digest proof) and one padded with extra nodes s
 
 ## NiPoPoW
 
-10 entries in 2 files, each over a chain of real headers from the reference node (32 and 64 headers):
+12 entries in 3 files: two over chains of headers from the reference node (32 and 64 headers) and one
+(`NipopowProve.v1_pow_distance.json`) over a 6-header v1 chain pinning `ergo-core`'s node `HeaderSerializer`
+on v1 `powDistance` (`d = 2^255` and `d = 2^256` accepted at parse, leading-zero canonicalization, and `d = 0`
+canonicalized to `01 00` via `bcprov 1.85.1` in contrast to `sigma-state`'s `00`):
 
 - **interlinks:** the interlink vector reconstructed for every header;
 - **prove:** a NiPoPoW proof for given `m` and `k`, at the tip or at a given header.
