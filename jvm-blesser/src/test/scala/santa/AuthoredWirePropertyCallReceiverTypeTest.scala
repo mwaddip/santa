@@ -1,12 +1,17 @@
 package santa
 
 import io.circe.Json
+import scorex.util.encode.Base16
+import sigma.VersionContext
+import sigma.ast._
+import sigma.serialization.ErgoTreeSerializer
 
 /** Anchors the PropertyCall receiver-type wire vectors. `extract()` already re-derives every
   * verdict through WireCanonicalize (an accept must round-trip to itself; the control must throw
   * the receiver-type CAST). This pins the three encodings byte-exactly — they are the sigma-rust
-  * session's, not the blesser's — and pins each one against the AST the JVM actually builds, so a
-  * serializer change fails here instead of leaving an entry that no longer means its description.
+  * session's, less a stray `01` in the control. It also pins the accepting trees against the ASTs
+  * the JVM actually builds, and the control against the tree the JVM writes, so a serializer change
+  * fails here instead of leaving an entry that no longer means its description.
   */
 class AuthoredWirePropertyCallReceiverTypeTest extends munit.FunSuite {
   private val B = AuthoredWirePropertyCallReceiverType
@@ -30,13 +35,13 @@ class AuthoredWirePropertyCallReceiverTypeTest extends munit.FunSuite {
     }
   }
 
-  /** The probe's encodings. `0b` is a v3 size-flagged header with no constant segregation;
-    * `e6` is PropertyCall. 1 and 3 share the receiver `b50402d9010104010104…` —
+  /** The three encodings. `0b` is a v3 size-flagged header with no constant segregation;
+    * `db` is PropertyCall. 1 and 3 share the receiver `b50402d90101040101` —
     * Filter(IntConstant(1), (x: Int) => true) — and differ only in the call over it. */
   private val ExpectedTrees = List(
     "0b0fd1e6db6a0ab50402d9010104010104",       // none: e6 db 6a 0a <receiver> |04
     "0b07d1e6db6313a704",                       // getReg: e6 db 63 13 a7(SELF) |04
-    "0b11d193b1db0c0eb50402d90101040101010400") // indices: e6 db 0c 0e <receiver>, no type byte
+    "0b11d193b1db0c0eb50402d901010401010400")   // indices: b1 db 0c 0e <receiver>, no type byte
 
   test("the three trees are byte-exact") {
     entries(B.OpErgoTree).map(str(_, "bytes_hex")).zip(ExpectedTrees).zip(Slugs).foreach {
@@ -56,6 +61,21 @@ class AuthoredWirePropertyCallReceiverTypeTest extends munit.FunSuite {
     // Neither degrades: a degrade would mean the tree never parsed, and the accept arms would be
     // green for the wrong reason (an echo of the input bytes).
     assert(!none.startsWith("DEGRADED") && !getReg.startsWith("DEGRADED"), "an accept arm degraded")
+  }
+
+  // The JVM throws at the control's receiver, so no parse checks the declared size or the bytes
+  // after the receiver.
+  test("the control is the tree the JVM writes for its expression") {
+    val receiver = Filter(IntConstant(1).asInstanceOf[Value[SCollection[SInt.type]]],
+      FuncValue(Array((1, SInt: SType)), TrueLeaf).asInstanceOf[Value[SFunc]])
+    val indices = MethodCall(receiver, SCollectionMethods.IndicesMethod, IndexedSeq.empty, Map.empty)
+      .asInstanceOf[Value[SCollection[SType]]]
+    val written = VersionContext.withVersions(B.V3, B.V3) {
+      val header = ErgoTree.setSizeBit(ErgoTree.headerWithVersion(ErgoTree.ZeroHeader, B.V3))
+      Base16.encode(ErgoTreeSerializer.DefaultSerializer.serializeErgoTree(
+        ErgoTree.withoutSegregation(header, BoolToSigmaProp(EQ(SizeOf(indices), IntConstant(0))))))
+    }
+    assertEquals(ExpectedTrees(2), written)
   }
 
   test("the control throws the receiver-type cast, not a validation rule") {

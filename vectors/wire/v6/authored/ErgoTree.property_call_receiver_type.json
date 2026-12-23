@@ -30,7 +30,7 @@
       "kind" : "ErgoTree",
       "source" : "santa:authored-property-call-receiver-type",
       "description" : "CONTROL sigmaProp(Filter(1, (x: Int) => true).indices.size == 0) — `SCollection.indices` (method 14) as a PropertyCall with NO explicit type arguments, over the SAME receiver as the first entry. Parse takes the other branch, `specializeFor(obj.tpe, …)` READS the receiver's type, and `Filter.tpe` casts SInt to SCollection: a ClassCastException, not a ValidationException, so the size bit does NOT degrade it. REJECTED outright. Both sides should agree here — it is what separates the two branches. The tree alone: the wire tier cannot tell a parse from a degrade (both echo the input bytes), so this arm carries only accept-versus-reject; the degrade question is answered by the cast's exception CLASS, in the blesser.",
-      "bytes_hex" : "0b11d193b1db0c0eb50402d90101040101010400",
+      "bytes_hex" : "0b11d193b1db0c0eb50402d901010401010400",
       "error" : "errored",
       "version" : {
         "activated" : 3,
