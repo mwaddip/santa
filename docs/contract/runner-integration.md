@@ -45,11 +45,12 @@ side.
 }
 ```
 
-A wire runner may also declare (both optional; comet, the Fleet SDK runner, does):
+A wire runner may also declare (all optional; comet, the Fleet SDK runner, does):
 
 ```jsonc
   "kinds":      ["Constant", "Box", "Transaction"],  // the wire kinds it implements; omitted = every kind
-  "activation": false                                // applies rules tied to the activated script version? default true
+  "activation": false,                               // applies rules tied to the activated script version? default true
+  "scripts":    false                                // parses the scripts inside an object? default true
 ```
 
 - **`version`** — one per runner, the max protocol version it supports; **cumulative** (v6 ⊃ v5 ⊃ v4, soft-fork).
@@ -68,18 +69,21 @@ A wire runner may also declare (both optional; comet, the Fleet SDK runner, does
 - **`activation`** (optional, default `true`) — whether the runner applies consensus rules tied to the activated
   script version. A wire file whose envelope says `activation_rule: true` (runner-contract-wire §1) is not selected
   for a runner that declares `false`.
-- **What a scope declaration may say.** `version`, `tiers`, `cost`, `kinds` and `activation` are DECLARED SCOPE,
-  not abstention, and they stay coarse: a whole tier, kind or class of rule, never a family, an entry or a failure.
-  Each needs a reason the implementation's own API gives (it has no entry point for that kind; it has no notion of
-  the activated version), stated in the runner's README. A failure inside an API the implementation does offer
-  stays coal: a gap there is a feature to build, not something to declare away. Likewise a kind or rule the
-  implementation means to support but has not built yet is no reason: it stays declared, and its
-  `not-implemented` is the readiness map (e.g. ergots' missing transaction serializer). Out-of-scope files are not
-  selected and not tallied, as a higher version or an undeclared tier; `conform`'s header line, `.santa/results.json`
-  and the scoreboard show the declared scope.
+- **`scripts`** (optional, default `true`): whether the runner parses the scripts inside an object, such as a box's
+  tree. `false` = it copies them as bytes, as a wallet's serializer may, so it cannot refuse an object for its script.
+  A wire file whose envelope says `script_rule: true` (runner-contract-wire §1) is not selected for it.
+- **What a scope declaration may say.** `version`, `tiers`, `cost`, `kinds`, `activation` and `scripts` are DECLARED
+  SCOPE, not abstention, and they stay coarse: a whole tier, kind or class of rule, never a family, an entry or a
+  failure. Each needs a reason the implementation's own API gives (it has no entry point for that kind; it has no
+  notion of the activated version; it holds a script as bytes), stated in the runner's README. A failure inside an
+  API the implementation does offer stays coal: a gap there is a feature to build, not something to declare away.
+  Likewise a kind or rule the implementation means to support but has not built yet is no reason: it stays declared,
+  and its `not-implemented` is the readiness map (e.g. ergots' missing transaction serializer). Out-of-scope files
+  are not selected and not tallied, as a higher version or an undeclared tier; `conform`'s header line,
+  `.santa/results.json` and the scoreboard show the declared scope.
 - **`impl`** — unchanged (`<url>#<ref>` or `null`).
 - `conform` refuses a key outside these and `runner` (a misspelt `kind` / `activations` would silently fall back to
-  a default and change the scope) and a `cost` / `activation` / `control` that is not a JSON boolean.
+  a default and change the scope) and a `cost` / `activation` / `scripts` / `control` that is not a JSON boolean.
 - **`control`** (optional, default `false`) — the oracle's own runner (rudolph). A grid in which a control could not
   build or run is not anchored to the oracle, so `conform` exits non-zero (after writing `.santa/results.json`), and the CI
   run fails before it publishes a scoreboard. The same holds for a control that exceeds or crashes on a bounded
@@ -100,8 +104,8 @@ A wire runner may also declare (both optional; comet, the Fleet SDK runner, does
 ```
 
 - **Each side sets only its own keys.** SANTA's entry holds `name`, `label`, `impl`, `control` and `runner`; the
-  implementation's `runner.json` holds the scope keys (`version`, `tiers`, `cost`, `kinds`, `activation`) and
-  nothing else. `conform` refuses a scope key beside `runner` (it would grade the implementation at SANTA's claim
+  implementation's `runner.json` holds the scope keys (`version`, `tiers`, `cost`, `kinds`, `activation`, `scripts`)
+  and nothing else. `conform` refuses a scope key beside `runner` (it would grade the implementation at SANTA's claim
   instead of its own), and any other key in the implementation's file (it cannot name itself, point elsewhere, or
   make itself the control). `runner` needs an `impl`.
 - **The scope is the checked-out commit's.** `conform` checks the impl out first, then reads the implementation's
@@ -303,19 +307,19 @@ The runner selects from `<santa-dir>/vectors/`:
 - **Selected:** a file whose tier is in `tiers`, and whose version slot is `any` or at or below `version` in the order
   `v4 < v5 < v6`;
 - and, for a wire file, also: its one kind (every entry's `kind`; a wire file holds one) is in `kinds` when `kinds`
-  is declared, and, when `activation` is `false`, its envelope does not say `"activation_rule": true` (absent counts
-  as `false`).
+  is declared, and its envelope says neither `"activation_rule": true` when `activation` is `false`, nor
+  `"script_rule": true` when `scripts` is `false` (absent counts as `false`).
 - `cost` plays no part in selection; it decides whether the cost dimension is graded (§4.2).
 
 **The selection oracle**, [`oracle/selection.json`](../../oracle/selection.json) (`santa-oracle-selection/v1`),
 proves it. `files` lists a synthetic `vectors/` tree, each `{"path"}` relative to `vectors/`, a wire file with its
-`kind` and, when set, its `activation_rule`; each case gives a `scope` (a `runner.json` scope) and the sorted paths it
-`selects`. Before it grades anything, the runner checks that its selection reproduces every case and refuses
-otherwise: by feeding its selection the listed facts, or by building the tree — a wire file `{"entries": [{"kind":
-<kind>}]}` with `"activation_rule"` when the file gives one, any other `.json` file `{"entries": []}`, `grading.json`
-`{}`, a non-JSON file any text. An oracle file of a schema the runner does not know (a `santa-oracle-selection/v2`)
-is refused, as an unknown grading schema is. conform's own selection is proven against
-it by `tools/conform`'s tests. It guards the paths where no canary runs (a pull request check, a maintainer's
+`kind` and, when set, its `activation_rule` and `script_rule`; each case gives a `scope` (a `runner.json` scope) and
+the sorted paths it `selects`. Before it grades anything, the runner checks that its selection reproduces every case
+and refuses otherwise: by feeding its selection the listed facts, or by building the tree (a wire file `{"entries":
+[{"kind": <kind>}]}` with the `"activation_rule"` and `"script_rule"` the file gives, any other `.json` file
+`{"entries": []}`, `grading.json` `{}`, a non-JSON file any text). An oracle file of a schema the runner does not know
+(a `santa-oracle-selection/v2`) is refused, as an unknown grading schema is. conform's own selection is proven
+against it by `tools/conform`'s tests. It guards the paths where no canary runs (a pull request check, a maintainer's
 machine) against a selection bug that would grade a smaller corpus and report no change.
 
 ### 4.2 Grading
@@ -343,8 +347,8 @@ that fails leaves no earlier run's results behind:
     `realpath`, `pwd -P`; conform passes its root by real path: inside another repository, `rev-parse HEAD` names that
     repository's commit); else `null`. Uncommitted changes are not represented: conform
     and the runner read the same tree;
-  - `scope`: the scope it graded at, its `runner.json` keys (`version`, `tiers`, `cost`, and `kinds` / `activation`
-    when declared);
+  - `scope`: the scope it graded at, its `runner.json` keys (`version`, `tiers`, `cost`, and `kinds` / `activation` /
+    `scripts` when declared);
   - `slices`, keyed `"<tier>/<version>/<provenance>"`, one per slice with a selected file, each with:
     - `files`: the vector files it graded, by path relative to `vectors/`;
     - `dims`: per graded dimension, `{"graded": n, "nice": n}` (a dimension an entry does not grade is not counted);

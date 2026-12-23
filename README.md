@@ -146,8 +146,9 @@ santa/
 - **`version`**: the highest version slot it supports (`v4`, `v5`, `v6`); every lower one comes with it.
 - **`tiers`**: the tiers it implements.
 - **`cost`**: whether it claims the cost dimension; `false` grades value only.
-- **`kinds`** and **`activation`** (optional, wire tier): the wire kinds it implements, and whether it applies the
-  rules tied to the activated script version.
+- **`kinds`**, **`activation`** and **`scripts`** (optional, wire tier): the wire kinds it implements, whether it
+  applies the rules tied to the activated script version, and whether it parses the scripts inside an object or copies
+  them as bytes.
 
 A scope is coarse (a whole tier, kind or class of rule) and needs a reason your API gives, stated in the runner's
 README. Something you mean to support but have not built yet stays in scope: its `not-implemented` entries are
