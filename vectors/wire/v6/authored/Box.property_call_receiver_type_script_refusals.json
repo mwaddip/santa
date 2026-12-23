@@ -9,7 +9,7 @@
       "kind" : "Box",
       "source" : "santa:authored-property-call-receiver-type",
       "description" : "CONTROL sigmaProp(Filter(1, (x: Int) => true).indices.size == 0) — `SCollection.indices` (method 14) as a PropertyCall with NO explicit type arguments, over the SAME receiver as the first entry. Parse takes the other branch, `specializeFor(obj.tpe, …)` READS the receiver's type, and `Filter.tpe` casts SInt to SCollection: a ClassCastException, not a ValidationException, so the size bit does NOT degrade it. REJECTED outright. Both sides should agree here — it is what separates the two branches. The same tree inside a full ErgoBox — the form block validation meets it in, and the form an implementation that reads the receiver's type on the explicit-type branch refuses.",
-      "bytes_hex" : "c0843d0b11d193b1db0c0eb50402d90101040101010400010000503809892e087dbcc19aa9197d3af34492477160c88fc699ec691a18a5c6f86200",
+      "bytes_hex" : "c0843d0b11d193b1db0c0eb50402d901010401010400010000503809892e087dbcc19aa9197d3af34492477160c88fc699ec691a18a5c6f86200",
       "error" : "errored",
       "version" : {
         "activated" : 3,

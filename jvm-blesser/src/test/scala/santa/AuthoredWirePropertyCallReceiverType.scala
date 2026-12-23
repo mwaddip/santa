@@ -24,8 +24,9 @@ package santa
 //
 // Measured on the JVM at activated 3 / tree version 3 by
 // `santa.spike.PropertyCallReceiverTypeProbe`; the three encodings are the sigma-rust session's
-// (prompts/santa-probe-property-call-receiver-type.md), checked here against the ASTs the JVM
-// actually builds, so a changed serializer fails this blesser instead of rotting.
+// (prompts/santa-probe-property-call-receiver-type.md), less a stray `01` in the control. The test
+// checks the accepting trees against the ASTs the JVM builds, and the control, which the JVM cannot
+// parse, against the tree the JVM writes, so a changed serializer fails there instead of rotting.
 //
 // extract() re-derives every verdict through WireCanonicalize — the path rudolph grades with.
 
@@ -71,7 +72,7 @@ object AuthoredWirePropertyCallReceiverType {
       "receiver's type, and `Filter.tpe` casts SInt to SCollection: a ClassCastException, not a " +
       "ValidationException, so the size bit does NOT degrade it. REJECTED outright. Both sides " +
       "should agree here — it is what separates the two branches.",
-      "0b11d193b1db0c0eb50402d90101040101010400", rejects = true))
+      "0b11d193b1db0c0eb50402d901010401010400", rejects = true))
 
   // ── carriers ─────────────────────────────────────────────────────────────────────────────────
   /** `sigmaProp(true)`'s bytes — the plain tree a carrier is built with, then spliced over. A
