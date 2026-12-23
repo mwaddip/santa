@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>blitzen-develop · eval/v6/authored/AvlTree.updateDigest_any_length_v6: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>blitzen-develop &middot; <code>eval/v6/authored/AvlTree.updateDigest_any_length_v6</code></h1>
+<p>4 red (value 4)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="sigmaProp(deserializeTo[AvlTree](serialize(T.updateDigest(34 x 0x33))).digest == d)  // the reader takes a 33-byte digest, so the tree it returns does not have d as its digest: false (the row checks the digest only)"><code>deserializeTo-34byte-false#1</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d2&quot;} @ cost 325</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="sigmaProp(T.updateDigest(34 x 0x33).contains(K1, Pf) == false)  // no verifier over a 34-byte digest: contains is false"><code>contains-34byte-false#2</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d3&quot;} @ cost 301</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="sigmaProp(T.updateDigest(Coll(1)).insert(Coll((K2, 0c)), Pf).isDefined)  // over T's own digest this insert succeeds; over 1 byte it fails, and at tree v3 the failed insert is None, so false"><code>insert-1byte-v3-none#3</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d2&quot;} @ cost 328</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="sigmaProp(T.updateDigest(Coll(1)).updateOperations(0).digest == Coll(1))  // the stored digest is kept"><code>updateOperations-1byte-true#5</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;SigmaProp&quot;,&quot;raw_hex&quot;:&quot;d3&quot;} @ cost 165</code></td><td><code>errored</code></td><td class="note"></td></tr>
+</table>
+</body></html>

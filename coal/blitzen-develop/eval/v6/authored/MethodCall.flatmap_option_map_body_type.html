@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>blitzen-develop · eval/v6/authored/MethodCall.flatmap_option_map_body_type: coal</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
+ table { border-collapse: collapse; margin-top: 1rem; }
+ th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+ th { background: #f4f4f4; }
+ code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+ .dim { color: #666; font-size: .85em; }
+ td.note { color: #555; font-size: .9em; }
+</style></head><body>
+<p><a href="../../../../../index.html">&larr; the scoreboard</a></p>
+<h1>blitzen-develop &middot; <code>eval/v6/authored/MethodCall.flatmap_option_map_body_type</code></h1>
+<p>7 red (value 7)</p>
+<table>
+<tr><th>entry</th><th>expected</th><th>result</th><th>message</th></tr>
+<tr><td title="[F4] Coll[Int](1).flatMap((x: Int) =&gt; If(false, Coll[Byte](), Coll[Int]())): mc.tpe is Coll[Byte] and runtime body returns empty Coll[Int](), which passes checkType and yields Coll[Byte]() @109. SEPARATING."><code>flatmap_nonempty_if_body_empty_wrong_elem-accept#3</code> <span class="dim">[value]</span></td><td><code>{&quot;elem&quot;:{&quot;tag&quot;:&quot;SByte&quot;},&quot;items&quot;:[],&quot;kind&quot;:&quot;Coll&quot;} @ cost 109</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[F5] Global.serialize(Coll[Int](1).flatMap((x: Int) =&gt; If(false, Coll[Byte](), Coll[Int]()))): serializes empty Coll[Byte]() as Coll(0.toByte) @134. SEPARATING."><code>serialize_flatmap_nonempty_if_body_empty_wrong_elem-accept#4</code> <span class="dim">[value]</span></td><td><code>{&quot;elem&quot;:{&quot;tag&quot;:&quot;SByte&quot;},&quot;items&quot;:[{&quot;kind&quot;:&quot;Byte&quot;,&quot;value&quot;:0}],&quot;kind&quot;:&quot;Coll&quot;} @ cost 134</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[F7] if (true) true else Coll[Int]().flatMap((x: Long) =&gt; Coll[Int](1)).size == 0: parses cleanly and returns true. CONTROL: proves F1 refusal is at eval, not parse."><code>flatmap_empty_coll_param_mismatch_dead_branch-accept#6</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Boolean&quot;,&quot;value&quot;:true} @ cost 20</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[O1] Global.none[Int].map((x: Long) =&gt; 1): unification fails leaving mc.tpe = Option[R], but SOption.map does not invoke stypeToRType(mc.tpe), returning None @43. SEPARATING."><code>option_map_none_param_mismatch-accept#8</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:null} @ cost 43</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[O2] Global.serialize(Global.none[Int].map((x: Long) =&gt; 1)): DataSerializer writes 0x00 for None without inspecting Option[R]'s element type, returning Coll(0.toByte) @63. SEPARATING."><code>serialize_option_map_none_param_mismatch-accept#9</code> <span class="dim">[value]</span></td><td><code>{&quot;elem&quot;:{&quot;tag&quot;:&quot;SByte&quot;},&quot;items&quot;:[{&quot;kind&quot;:&quot;Byte&quot;,&quot;value&quot;:0}],&quot;kind&quot;:&quot;Coll&quot;} @ cost 63</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[O3] If(false, 1, Some(1)).map((x: Int) =&gt; 1): unification fails leaving mc.tpe = Option[R], yet SOption.map runs the lambda and returns Some(1) @73. SEPARATING."><code>option_map_if_recv_mismatch_some-accept#10</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1}} @ cost 73</code></td><td><code>errored</code></td><td class="note"></td></tr>
+<tr><td title="[O7] Global.some[Int](1).map((x: Int) =&gt; 1): concrete baseline returning Some(1). CONTROL."><code>option_map_some_valid_control-accept#14</code> <span class="dim">[value]</span></td><td><code>{&quot;kind&quot;:&quot;Option&quot;,&quot;value&quot;:{&quot;kind&quot;:&quot;Int&quot;,&quot;value&quot;:1}} @ cost 58</code></td><td><code>errored</code></td><td class="note"></td></tr>
+</table>
+</body></html>
