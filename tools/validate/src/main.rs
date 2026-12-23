@@ -166,6 +166,7 @@ fn main() -> ExitCode {
     println!("[wire corpus] {wok}/{} valid", wire_files.len());
     errs += wire_path_guard(&root, &wire_files);
     errs += wire_one_kind_guard(&root, &wire_files);
+    errs += wire_script_rule_guard(&root, &wire_files);
     errs += wire_actuals_guards(&wire_act_validator);
 
     // AuthDS corpus: validate every committed authds vector against the authds vector schema.
@@ -523,6 +524,32 @@ fn wire_one_kind_guard(root: &Path, files: &[PathBuf]) -> u32 {
     }
     if g == 0 {
         println!("  [OK] all {} wire files hold one kind", files.len());
+    }
+    g
+}
+
+/// A wire file marked `script_rule` holds refusals only (runner-contract-wire §1).
+fn wire_script_rule_guard(root: &Path, files: &[PathBuf]) -> u32 {
+    println!("\n[wire catalogue] script_rule files hold refusals only:");
+    let vroot = root.join("vectors");
+    let mut marked: u32 = 0;
+    let mut g: u32 = 0;
+    for f in files {
+        let doc = load(f);
+        if doc["script_rule"].as_bool() != Some(true) {
+            continue;
+        }
+        marked += 1;
+        let entries = doc["entries"].as_array().into_iter().flatten();
+        let taken: Vec<&str> =
+            entries.filter(|e| e["error"] != "errored").map(|e| e["name"].as_str().unwrap_or("(unnamed)")).collect();
+        if !taken.is_empty() {
+            g += 1;
+            println!("  [WRONG] {}: not a refusal: {}", f.strip_prefix(&vroot).unwrap().display(), taken.join(", "));
+        }
+    }
+    if g == 0 {
+        println!("  [OK] all {marked} marked wire files hold refusals only");
     }
     g
 }
@@ -1707,6 +1734,68 @@ mod tests {
         let bad = wire_path_guard(&tmp, &[f]);
         let _ = fs::remove_dir_all(&tmp);
         assert!(bad > 0, "unknown version directory v7 must fire at least one [WRONG]");
+    }
+
+    #[test]
+    fn wire_vector_schema_admits_boolean_script_rule() {
+        let schema = load(&schema_dir().join("santa-wire.vector.schema.json"));
+        let v = jsonschema::validator_for(&schema).expect("wire vector schema invalid");
+        let base = |script_rule: Option<Value>| {
+            let mut d = json!({
+                "schema": "santa-wire/v1",
+                "op": "Box.test",
+                "blessed_by": "test",
+                "entries": [{
+                    "name": "e#0", "kind": "Box", "source": "santa:test", "bytes_hex": "00",
+                    "error": "errored", "version": { "activated": 3, "ergoTree": 3 }
+                }]
+            });
+            if let Some(sr) = script_rule {
+                d["script_rule"] = sr;
+            }
+            d
+        };
+        assert!(v.is_valid(&base(None)));
+        assert!(v.is_valid(&base(Some(json!(true)))));
+        assert!(v.is_valid(&base(Some(json!(false)))));
+        assert!(!v.is_valid(&base(Some(json!("true")))));
+    }
+
+    #[test]
+    fn wire_script_rule_guard_requires_only_refusals() {
+        let tmp = std::env::temp_dir().join(format!("santa-wire-script-rule-{}", std::process::id()));
+        let vdir = tmp.join("vectors").join("wire").join("v6").join("authored");
+        fs::create_dir_all(&vdir).expect("create temp dir");
+        let write = |name: &str, script_rule: Option<bool>, errors: &[Option<&str>]| -> PathBuf {
+            let entries: Vec<Value> = errors
+                .iter()
+                .enumerate()
+                .map(|(i, err)| {
+                    let mut e = json!({
+                        "name": format!("e#{i}"), "kind": "Box", "source": "santa:test", "bytes_hex": "00",
+                        "version": { "activated": 3, "ergoTree": 3 }
+                    });
+                    if let Some(tag) = err {
+                        e["error"] = json!(tag);
+                    }
+                    e
+                })
+                .collect();
+            let mut doc = json!({ "schema": "santa-wire/v1", "op": name, "blessed_by": "test", "entries": entries });
+            if let Some(sr) = script_rule {
+                doc["script_rule"] = json!(sr);
+            }
+            let p = vdir.join(name);
+            fs::write(&p, doc.to_string()).unwrap();
+            p
+        };
+        let ok_marked = write("Box.refusals.json", Some(true), &[Some("errored"), Some("errored")]);
+        let ok_false = write("Box.false.json", Some(false), &[None]);
+        let ok_absent = write("Box.absent.json", None, &[None]);
+        let bad_accept = write("Box.accept.json", Some(true), &[Some("errored"), None]);
+        assert_eq!(wire_script_rule_guard(&tmp, &[ok_marked.clone(), ok_false, ok_absent]), 0);
+        assert_eq!(wire_script_rule_guard(&tmp, &[ok_marked, bad_accept]), 1);
+        let _ = fs::remove_dir_all(&tmp);
     }
 
     /// tx_path_guard fires [WRONG] for an unrecognized version directory (e.g. v7), mirroring

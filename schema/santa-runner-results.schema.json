@@ -25,7 +25,8 @@
           "type": "array", "minItems": 1, "uniqueItems": true,
           "items": { "enum": ["Constant", "Box", "Transaction", "Header", "SigmaBoolean", "ErgoTree", "BlockTransactions"] }
         },
-        "activation": { "type": "boolean" }
+        "activation": { "type": "boolean" },
+        "scripts": { "type": "boolean" }
       }
     },
     "slices": {

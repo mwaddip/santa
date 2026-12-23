@@ -36,7 +36,7 @@ const TIERS: [&str; 7] = ["eval", "wire", "transaction", "block", "chain", "auth
 const ENTRY_KEYS: [&str; 5] = ["name", "label", "impl", "control", "runner"];
 /// The scope keys, the runner's own claim: in SANTA's runner.json for a runner SANTA hosts, in the implementation's
 /// for one the implementation hosts (`runner`), and then only there.
-const SCOPE_KEYS: [&str; 5] = ["version", "tiers", "cost", "kinds", "activation"];
+const SCOPE_KEYS: [&str; 6] = ["version", "tiers", "cost", "kinds", "activation", "scripts"];
 
 /// The repo root, by real path: it is the `<santa-dir>` every runner gets, and a runner compares it with git's own
 /// top-level path (runner-integration §4.3).
@@ -109,11 +109,12 @@ fn select<'a>(vectors: &'a [Vec5], version: &str, tiers: &[String]) -> Vec<&'a V
         .collect()
 }
 
-/// What a wire file says about itself, read once: its one kind and whether its verdicts turn on the activated
-/// script version (the envelope's `activation_rule`, runner-contract-wire).
+/// What a wire file says about itself, read once: its one kind and its `activation_rule` and `script_rule`
+/// envelope markers (runner-contract-wire).
 struct WireFacts {
     kind: String,
     activation_rule: bool,
+    script_rule: bool,
 }
 
 /// The facts of every wire file in `vectors`, keyed by relpath. A file without exactly one kind is an error naming it
@@ -126,31 +127,37 @@ fn wire_facts(vectors_dir: &Path, vectors: &[Vec5]) -> Result<BTreeMap<String, W
             .map_err(|e| format!("{}: {e}", v.0))?;
         let kind = santa_check::wire::one_kind(&doc).map_err(|e| format!("{}: {e}", v.0))?;
         let activation_rule = doc.get("activation_rule").and_then(Value::as_bool).unwrap_or(false);
-        out.insert(v.0.clone(), WireFacts { kind, activation_rule });
+        let script_rule = doc.get("script_rule").and_then(Value::as_bool).unwrap_or(false);
+        out.insert(v.0.clone(), WireFacts { kind, activation_rule, script_rule });
     }
     Ok(out)
 }
 
-/// A runner's declared scope (runner-integration §2): a wire file of a kind it does not declare, or one decided by
-/// an activated-version rule when it declares none, is not selected for it. A file without facts (every file of
-/// another tier) is in scope.
-fn in_scope(rel: &str, facts: &BTreeMap<String, WireFacts>, kinds: &Option<Vec<String>>, activation: bool) -> bool {
+/// A runner's declared scope (runner-integration §2): a wire file of a kind it does not declare, or one carrying
+/// `activation_rule` or `script_rule` when it declares `activation` or `scripts` false, is not selected for it. A file
+/// without facts (every file of another tier) is in scope.
+fn in_scope(rel: &str, facts: &BTreeMap<String, WireFacts>, scope: &Scope) -> bool {
     match facts.get(rel) {
         None => true,
-        Some(f) => kinds.as_ref().map_or(true, |ks| ks.iter().any(|k| k == &f.kind)) && (activation || !f.activation_rule),
+        Some(f) => {
+            scope.kinds.as_ref().map_or(true, |ks| ks.iter().any(|k| k == &f.kind))
+                && (scope.activation || !f.activation_rule)
+                && (scope.scripts || !f.script_rule)
+        }
     }
 }
 
 /// The files a scope selects (runner-integration §4.1): its tiers at or below its version (`any` always), then its
-/// declared wire kinds and activation. Proven against oracle/selection.json.
+/// declared wire kinds, activation and scripts. Proven against oracle/selection.json.
 fn selection<'a>(vectors: &'a [Vec5], facts: &BTreeMap<String, WireFacts>, scope: &Scope) -> Vec<&'a Vec5> {
     select(vectors, &scope.version, &scope.tiers)
         .into_iter()
-        .filter(|v| in_scope(&v.0, facts, &scope.kinds, scope.activation))
+        .filter(|v| in_scope(&v.0, facts, scope))
         .collect()
 }
 
-/// The declared scope on a runner's header line: `, kinds=…` when declared, `, activation=False` when not claimed.
+/// The declared scope on a runner's header line: `, kinds=…` when declared, `, activation=False` and
+/// `, scripts=False` when not claimed.
 fn scope_suffix(sc: &Scope) -> String {
     let mut s = String::new();
     if let Some(ks) = &sc.kinds {
@@ -158,6 +165,9 @@ fn scope_suffix(sc: &Scope) -> String {
     }
     if !sc.activation {
         s.push_str(", activation=False");
+    }
+    if !sc.scripts {
+        s.push_str(", scripts=False");
     }
     s
 }
@@ -172,6 +182,8 @@ struct Scope {
     kinds: Option<Vec<String>>,
     /// Whether it applies consensus rules tied to the activated script version (`activation`, default true).
     activation: bool,
+    /// Whether it parses scripts inside wire objects rather than copying their bytes (`scripts`, default true).
+    scripts: bool,
 }
 
 /// Where a runner's santa-run and its scope live.
@@ -213,8 +225,8 @@ fn flag(j: &Value, k: &str, default: bool) -> Result<bool, String> {
     }
 }
 
-/// A runner.json, read. A misspelt key ("kind", "activations") would silently fall back to a default and widen or
-/// narrow the scope, so an unknown key is refused.
+/// A runner.json, read. A misspelt key ("kind", "activations", "script") would silently fall back to a default and
+/// widen or narrow the scope, so an unknown key is refused.
 fn parse_manifest(j: &Value, dir: &Path) -> Result<Runner, String> {
     let obj = j.as_object().ok_or("runner.json: not an object")?;
     if let Some(k) = obj.keys().find(|k| !ENTRY_KEYS.contains(&k.as_str()) && !SCOPE_KEYS.contains(&k.as_str())) {
@@ -299,6 +311,7 @@ fn parse_scope(j: &Value) -> Result<Scope, String> {
         cost: flag(j, "cost", true)?,
         kinds,
         activation: flag(j, "activation", true)?,
+        scripts: flag(j, "scripts", true)?,
     })
 }
 
@@ -1403,6 +1416,7 @@ fn result_row(m: &Runner, scope: Option<&Scope>, rest: Value) -> Value {
         "name": m.name, "label": m.label,
         "version": scope.map(|s| &s.version), "tiers": scope.map(|s| &s.tiers), "cost": scope.map(|s| s.cost),
         "kinds": scope.and_then(|s| s.kinds.as_ref()), "activation": scope.map(|s| s.activation),
+        "scripts": scope.map(|s| s.scripts),
         "impl": &m.impl_,
     });
     for (k, v) in rest.as_object().unwrap() {
@@ -1668,7 +1682,7 @@ fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
-    use super::{discover_dir, discover_vectors, hosted_entry, hosted_runner, in_scope, override_impl, parse_args, parse_hosted_manifest, parse_manifest, repo_name, select_runners, Args, parse_relpath, repo_root, resolve_impl, scope_suffix, select, unrun_controls, wire_facts, Host, Runner, Scope, Vec5, WireFacts, WIRE_KINDS};
+    use super::{discover_dir, discover_vectors, hosted_entry, hosted_runner, in_scope, override_impl, parse_args, parse_hosted_manifest, parse_manifest, repo_name, result_row, select_runners, Args, parse_relpath, repo_root, resolve_impl, scope_suffix, select, unrun_controls, wire_facts, Host, Runner, Scope, Vec5, WireFacts, WIRE_KINDS};
     use std::collections::BTreeMap;
     use serde_json::json;
     use std::fs;
@@ -1676,7 +1690,10 @@ mod tests {
     use std::process::Command;
 
     fn scope() -> Scope {
-        Scope { version: "v6".into(), tiers: vec!["eval".into()], cost: true, kinds: None, activation: true }
+        Scope {
+            version: "v6".into(), tiers: vec!["eval".into()], cost: true, kinds: None,
+            activation: true, scripts: true,
+        }
     }
 
     fn runner(name: &str, control: bool) -> Runner {
@@ -1786,12 +1803,19 @@ mod tests {
     }
 
     #[test]
+    fn manifest_scripts_without_wire_is_fine() {
+        let m = manifest(json!({"scripts": false, "tiers": ["eval"]}));
+        assert!(!parse_manifest(&m, Path::new("/dev")).unwrap().declared().unwrap().scripts);
+    }
+
+    #[test]
     fn manifest_defaults() {
         let r = parse_manifest(&manifest(json!({})), Path::new("/dev")).unwrap();
         assert!(!r.control);
         let s = r.declared().unwrap();
         assert_eq!(s.kinds, None);
         assert!(s.activation);
+        assert!(s.scripts);
         assert!(s.cost);
     }
 
@@ -1812,11 +1836,15 @@ mod tests {
     }
 
     fn facts() -> std::collections::BTreeMap<String, WireFacts> {
-        [("wire/v5/authored/Box.a.json", "Box", false), ("wire/v5/authored/ErgoTree.b.json", "ErgoTree", false),
-         ("wire/v5/authored/Box.tree_version_above_activated.json", "Box", true)]
-            .iter()
-            .map(|(r, k, a)| (r.to_string(), WireFacts { kind: k.to_string(), activation_rule: *a }))
-            .collect()
+        [
+            ("wire/v5/authored/Box.a.json", "Box", false, false),
+            ("wire/v5/authored/ErgoTree.b.json", "ErgoTree", false, false),
+            ("wire/v5/authored/Box.tree_version_above_activated.json", "Box", true, false),
+            ("wire/v6/authored/Transaction.bad_script.json", "Transaction", false, true),
+        ]
+        .iter()
+        .map(|(r, k, a, s)| (r.to_string(), WireFacts { kind: k.to_string(), activation_rule: *a, script_rule: *s }))
+        .collect()
     }
     fn fleet() -> Option<Vec<String>> {
         Some(vec!["Constant".into(), "Box".into(), "Transaction".into()])
@@ -1825,25 +1853,37 @@ mod tests {
     #[test]
     fn in_scope_defaults_keep_everything() {
         for rel in facts().keys() {
-            assert!(in_scope(rel, &facts(), &None, true), "{rel}");
+            assert!(in_scope(rel, &facts(), &scope()), "{rel}");
         }
     }
 
     #[test]
     fn in_scope_kinds_cut_other_kinds() {
-        assert!(in_scope("wire/v5/authored/Box.a.json", &facts(), &fleet(), true));
-        assert!(!in_scope("wire/v5/authored/ErgoTree.b.json", &facts(), &fleet(), true));
+        let sc = Scope { kinds: fleet(), ..scope() };
+        assert!(in_scope("wire/v5/authored/Box.a.json", &facts(), &sc));
+        assert!(!in_scope("wire/v5/authored/ErgoTree.b.json", &facts(), &sc));
     }
 
     #[test]
     fn in_scope_activation_false_cuts_marked_files_only() {
-        assert!(in_scope("wire/v5/authored/Box.a.json", &facts(), &None, false));
-        assert!(!in_scope("wire/v5/authored/Box.tree_version_above_activated.json", &facts(), &None, false));
+        let sc = Scope { activation: false, ..scope() };
+        assert!(in_scope("wire/v5/authored/Box.a.json", &facts(), &sc));
+        assert!(!in_scope("wire/v5/authored/Box.tree_version_above_activated.json", &facts(), &sc));
+        assert!(in_scope("wire/v6/authored/Transaction.bad_script.json", &facts(), &sc));
+    }
+
+    #[test]
+    fn in_scope_scripts_false_cuts_marked_files_only() {
+        let sc = Scope { scripts: false, ..scope() };
+        assert!(in_scope("wire/v5/authored/Box.a.json", &facts(), &sc));
+        assert!(in_scope("wire/v5/authored/Box.tree_version_above_activated.json", &facts(), &sc));
+        assert!(!in_scope("wire/v6/authored/Transaction.bad_script.json", &facts(), &sc));
     }
 
     #[test]
     fn in_scope_non_wire_always_in() {
-        assert!(in_scope("eval/v5/authored/c.json", &facts(), &fleet(), false));
+        let sc = Scope { kinds: fleet(), activation: false, scripts: false, ..scope() };
+        assert!(in_scope("eval/v5/authored/c.json", &facts(), &sc));
     }
 
     /// A temp dir removed on drop, so a failing assertion leaves nothing behind.
@@ -1876,22 +1916,41 @@ mod tests {
         let root = TempDir::new("wire-facts");
         let dir = root.0.join("wire/v5/authored");
         fs::create_dir_all(&dir).unwrap();
-        let file = |name: &str, kinds: &[&str], marker: Option<bool>| {
+        let file = |name: &str, kinds: &[&str], act: Option<serde_json::Value>, scr: Option<serde_json::Value>| {
             let entries: Vec<_> = kinds.iter().map(|k| json!({"kind": k})).collect();
             let mut doc = json!({"schema": "santa-wire/v1", "entries": entries});
-            if let Some(m) = marker {
-                doc["activation_rule"] = json!(m);
+            if let Some(m) = act {
+                doc["activation_rule"] = m;
+            }
+            if let Some(s) = scr {
+                doc["script_rule"] = s;
             }
             fs::write(dir.join(name), doc.to_string()).unwrap();
         };
-        file("Box.one.json", &["Box", "Box"], None);
-        file("Box.marked.json", &["Box"], Some(true));
-        file("Box.two.json", &["Box", "Transaction"], None);
-        file("Box.empty.json", &[], None);
-        let ok = wire_facts(&root.0, &vec5s(&["wire/v5/authored/Box.one.json", "wire/v5/authored/Box.marked.json"])).unwrap();
+        file("Box.one.json", &["Box", "Box"], None, None);
+        file("Box.marked.json", &["Box"], Some(json!(true)), Some(json!(false)));
+        file("Box.script.json", &["Box"], None, Some(json!(true)));
+        file("Box.nonbool.json", &["Box"], None, Some(json!("true")));
+        file("Box.two.json", &["Box", "Transaction"], None, None);
+        file("Box.empty.json", &[], None, None);
+        let ok = wire_facts(
+            &root.0,
+            &vec5s(&[
+                "wire/v5/authored/Box.one.json",
+                "wire/v5/authored/Box.marked.json",
+                "wire/v5/authored/Box.script.json",
+                "wire/v5/authored/Box.nonbool.json",
+            ]),
+        )
+        .unwrap();
         assert_eq!(ok["wire/v5/authored/Box.one.json"].kind, "Box");
         assert!(!ok["wire/v5/authored/Box.one.json"].activation_rule);
+        assert!(!ok["wire/v5/authored/Box.one.json"].script_rule);
         assert!(ok["wire/v5/authored/Box.marked.json"].activation_rule);
+        assert!(!ok["wire/v5/authored/Box.marked.json"].script_rule);
+        assert!(!ok["wire/v5/authored/Box.script.json"].activation_rule);
+        assert!(ok["wire/v5/authored/Box.script.json"].script_rule);
+        assert!(!ok["wire/v5/authored/Box.nonbool.json"].script_rule);
         for bad in ["wire/v5/authored/Box.two.json", "wire/v5/authored/Box.empty.json"] {
             let e = wire_facts(&root.0, &vec5s(&[bad])).err().unwrap();
             assert!(e.contains(bad.rsplit('/').next().unwrap()), "{e}");
@@ -1902,18 +1961,35 @@ mod tests {
     fn scope_suffix_names_what_is_declared() {
         let mut s = scope();
         assert_eq!(scope_suffix(&s), "");
+        s.scripts = false;
+        assert_eq!(scope_suffix(&s), ", scripts=False");
         s.kinds = Some(vec!["Constant".into(), "Box".into()]);
         s.activation = false;
-        assert_eq!(scope_suffix(&s), ", kinds=Constant,Box, activation=False");
+        assert_eq!(scope_suffix(&s), ", kinds=Constant,Box, activation=False, scripts=False");
+    }
+
+    #[test]
+    fn result_row_includes_scripts_with_the_scope() {
+        let r = runner("vixen", false);
+        let sc = Scope { scripts: false, ..scope() };
+        let row = result_row(&r, Some(&sc), json!({"mark": "nice"}));
+        assert_eq!(row["activation"], json!(true));
+        assert_eq!(row["scripts"], json!(false));
+        let unknown = result_row(&r, None, json!({"mark": "errored"}));
+        assert!(unknown["scripts"].is_null());
     }
 
     #[test]
     fn manifest_rejects_unknown_keys_and_non_bool_flags() {
-        for extra in [json!({"kind": ["Box"]}), json!({"activations": false}), json!({"activation": "false"}),
+        for extra in [json!({"kind": ["Box"]}), json!({"activations": false}), json!({"script": false}),
+                      json!({"activation": "false"}), json!({"scripts": "false"}),
                       json!({"cost": "false"}), json!({"control": 1})] {
             let e = parse_manifest(&manifest(extra.clone()), Path::new("/dev"));
             assert!(e.is_err(), "{extra}");
         }
+        let act_err = parse_manifest(&manifest(json!({"activation": 1})), Path::new("/dev")).err().unwrap();
+        let scr_err = parse_manifest(&manifest(json!({"scripts": 1})), Path::new("/dev")).err().unwrap();
+        assert_eq!(scr_err, act_err.replace("activation", "scripts"));
     }
 
     // ── a runner hosted in the implementation's repo: SANTA names it, the implementation declares its scope ──────
@@ -1939,7 +2015,7 @@ mod tests {
     fn a_runner_entry_refuses_the_scope_keys() {
         assert!(parse_manifest(&entry(json!({})), Path::new("/dev")).is_ok(), "the bare entry parses");
         for extra in [json!({"version": "v6"}), json!({"tiers": ["eval"]}), json!({"cost": true}),
-                      json!({"kinds": ["Box"]}), json!({"activation": true})] {
+                      json!({"kinds": ["Box"]}), json!({"activation": true}), json!({"scripts": true})] {
             let key = extra.as_object().unwrap().keys().next().unwrap().clone();
             let e = parse_manifest(&entry(extra.clone()), Path::new("/dev")).err().unwrap_or_else(|| panic!("{extra}"));
             assert!(e.contains(&key), "{e}");
@@ -1969,7 +2045,9 @@ mod tests {
     fn an_implementation_manifest_holds_only_the_scope() {
         let base = json!({"version": "v6", "tiers": ["eval", "wire"], "cost": false});
         let s = parse_hosted_manifest(&base).unwrap();
-        assert_eq!((s.version.as_str(), s.tiers.len(), s.cost, s.activation), ("v6", 2, false, true));
+        assert_eq!((s.version.as_str(), s.tiers.len(), s.cost, s.activation, s.scripts), ("v6", 2, false, true, true));
+        let no_scripts = parse_hosted_manifest(&json!({"version": "v6", "tiers": ["wire"], "scripts": false})).unwrap();
+        assert!(!no_scripts.scripts);
         for extra in [json!({"control": true}), json!({"name": "x"}), json!({"label": "x"}),
                       json!({"impl": "x#main"}), json!({"runner": "x"}), json!({"kinds": ["Box"], "tiers": ["eval"]})] {
             let mut m = base.clone();
@@ -2049,8 +2127,11 @@ mod tests {
         let vectors = discover_vectors(&vdir);
         let facts = wire_facts(&vdir, &vectors).unwrap();
         let kinds = Some(vec!["Constant".to_string(), "Box".to_string(), "Transaction".to_string()]);
+        let sc = Scope {
+            version: "v5".into(), tiers: vec!["wire".into()], cost: true, kinds, activation: false, scripts: true,
+        };
         let wire: Vec<&Vec5> = select(&vectors, "v5", &["wire".to_string()]);
-        let (kept, out): (Vec<&Vec5>, Vec<&Vec5>) = wire.iter().partition(|v| in_scope(&v.0, &facts, &kinds, false));
+        let (kept, out): (Vec<&Vec5>, Vec<&Vec5>) = wire.iter().partition(|v| in_scope(&v.0, &facts, &sc));
         for v in &kept {
             let f = &facts[&v.0];
             assert!(["Constant", "Box", "Transaction"].contains(&f.kind.as_str()) && !f.activation_rule, "{}", v.0);
@@ -3093,6 +3174,9 @@ mod tests {
                 if let Some(a) = f.get("activation_rule") {
                     w["activation_rule"] = a.clone();
                 }
+                if let Some(s) = f.get("script_rule") {
+                    w["script_rule"] = s.clone();
+                }
                 w.to_string()
             } else if path.extension().and_then(|x| x.to_str()) != Some("json") {
                 "not a vector".to_string()
@@ -3126,7 +3210,10 @@ mod tests {
         let good = json!({
             "schema": "santa-runner-results/v1",
             "santa": "4ce4855ef9b1b98ec14158ad12cc57ecb8a1265a",
-            "scope": {"version": "v6", "tiers": ["eval", "wire"], "cost": true, "kinds": ["Box"], "activation": false},
+            "scope": {
+                "version": "v6", "tiers": ["eval", "wire"], "cost": true, "kinds": ["Box"],
+                "activation": false, "scripts": false
+            },
             "slices": {
                 "eval/v6/authored": {
                     "files": ["eval/v6/authored/AND.json", "eval/v6/authored/OR.json"],
@@ -3169,6 +3256,7 @@ mod tests {
                 d.pointer_mut(&format!("{slice}/dims/value")).unwrap().as_object_mut().unwrap().remove("nice");
             })),
             ("scope version any", Box::new(|d| { d["scope"]["version"] = json!("any"); })),
+            ("scope scripts not boolean", Box::new(|d| { d["scope"]["scripts"] = json!("false"); })),
         ];
         for (what, f) in faults {
             let mut d = good.clone();

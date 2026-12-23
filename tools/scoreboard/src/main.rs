@@ -72,7 +72,7 @@ fn source_label(runner: &Value) -> String {
 }
 
 /// A runner's declared scope beyond version / tiers / cost (runner-integration §2), for its column header:
-/// "kinds Constant, Box, Transaction · no activation rules"; None when it declares neither.
+/// "kinds Constant, Box, Transaction · no activation rules · no script rules"; None when it declares none.
 fn scope_label(runner: &Value) -> Option<String> {
     let mut parts = Vec::new();
     if let Some(ks) = runner.get("kinds").and_then(Value::as_array) {
@@ -81,6 +81,9 @@ fn scope_label(runner: &Value) -> Option<String> {
     }
     if runner.get("activation").and_then(Value::as_bool) == Some(false) {
         parts.push("no activation rules".to_string());
+    }
+    if runner.get("scripts").and_then(Value::as_bool) == Some(false) {
+        parts.push("no script rules".to_string());
     }
     (!parts.is_empty()).then(|| parts.join(" \u{b7} "))
 }
@@ -1475,18 +1478,21 @@ mod tests {
     #[test]
     fn header_shows_declared_scope() {
         let th = header_th(json!({"name": "comet", "mark": "coal", "red_total": 1, "slices": {},
-            "kinds": ["Constant", "Box", "Transaction"], "activation": false}));
-        assert!(th.contains("kinds Constant, Box, Transaction"), "{th}");
-        assert!(th.contains("no activation rules"), "{th}");
+            "kinds": ["Constant", "Box", "Transaction"], "activation": false, "scripts": false}));
+        let want = "kinds Constant, Box, Transaction \u{b7} no activation rules \u{b7} no script rules";
+        assert!(th.contains(want), "{th}");
+        let scripts_only = header_th(json!({"name": "vixen", "mark": "nice", "red_total": 0, "slices": {},
+            "scripts": false}));
+        assert!(scripts_only.contains(">no script rules</span>"), "{scripts_only}");
     }
 
     #[test]
     fn header_without_scope_fields_is_unchanged() {
         let plain = header_th(json!({"name": "dasher", "mark": "nice", "red_total": 0, "slices": {}}));
         let defaults = header_th(json!({"name": "dasher", "mark": "nice", "red_total": 0, "slices": {},
-            "kinds": null, "activation": true}));
+            "kinds": null, "activation": true, "scripts": true}));
         assert_eq!(plain, defaults);
-        assert!(!plain.contains("kinds") && !plain.contains("activation"), "{plain}");
+        assert!(!plain.contains("kinds") && !plain.contains("activation") && !plain.contains("script"), "{plain}");
         assert_eq!(plain.matches("class=\"src\"").count(), 1, "{plain}");
     }
 
