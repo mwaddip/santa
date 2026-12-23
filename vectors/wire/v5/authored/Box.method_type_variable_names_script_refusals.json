@@ -1,0 +1,32 @@
+{
+  "schema" : "santa-wire/v1",
+  "op" : "Box.method_type_variable_names_script_refusals",
+  "blessed_by" : "jvm:sigma-state-6.0.7",
+  "script_rule" : true,
+  "entries" : [
+    {
+      "name" : "method-type-variable-names-option-iv-map-v0-box#1",
+      "kind" : "Box",
+      "source" : "santa:authored-method-type-variable-names",
+      "description" : "[N2] `sigmaProp(if (true) true else Coll[Option[IV]]()(0).map((x: IV) => 1).get == 1)` — REJECTED (`ConstraintFailed`, `SameType2`): `IV` is not `Option.map`'s `T`, the call stays `Option[R]`. SEPARATING: a table that names the item `IV` accepts it. Unsized tree v0 at activated 2: the rule is not version-gated.",
+      "bytes_hex" : "c0843d00d1950101010193e4dc2407b28300246702495604000001d901016702495604020402010000bdffbf6a7127f2c37bf59c67fd57fa31e83951b689dd0ded89f8df573e7e29d500",
+      "error" : "errored",
+      "version" : {
+        "activated" : 2,
+        "ergoTree" : 0
+      }
+    },
+    {
+      "name" : "method-type-variable-names-option-u-map-v0-box#2",
+      "kind" : "Box",
+      "source" : "santa:authored-method-type-variable-names",
+      "description" : "[N3] `sigmaProp(if (true) true else Coll[Option[U]]()(0).map((x: U) => 1).get == 1)` — REJECTED, as N2: a name in no table. SEPARATING: an implementation that unifies two type variables whatever their names accepts it. Unsized tree v0 at activated 2: the rule is not version-gated.",
+      "bytes_hex" : "c0843d00d1950101010193e4dc2407b283002467015504000001d9010167015504020402010000fda6c9d1c92cfbb0c72761b830a76a489bf95aaa896fd9c3f799c7a6942d42ce00",
+      "error" : "errored",
+      "version" : {
+        "activated" : 2,
+        "ergoTree" : 0
+      }
+    }
+  ]
+}

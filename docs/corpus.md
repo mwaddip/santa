@@ -77,7 +77,9 @@ the `(activated, ergoTree)` version it was blessed under.
 ### The reject arm
 
 The reject arm (`wire/v6/authored/`) pins bytes the reference refuses at parse, each with an accept twin on the
-other side of the bound:
+other side of the bound. What it refuses for a script inside the object is in a file of its own, named
+`<op>_script_refusals` when the family has other rows: an implementation that copies scripts as bytes is not graded on
+it ([contract §1](contract/runner-contract-wire.md#1-what-a-wire-runner-is)).
 
 - soft-fork SHeader constants, and **v1 SHeader `powDistance` bounds and zero encoding**
   (`{Constant,ErgoTree}.sheader_v1_pow_distance`): `ErgoHeader.sigmaSerializer` accepts `d < 2^255`,

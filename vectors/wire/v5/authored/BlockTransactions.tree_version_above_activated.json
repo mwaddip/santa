@@ -47,18 +47,6 @@
         "activated" : 2,
         "ergoTree" : 2
       }
-    },
-    {
-      "name" : "block-v3-output-tree-v4-unsized-reject#4",
-      "kind" : "BlockTransactions",
-      "source" : "santa:authored-tree-version",
-      "description" : "A block section of version 3 whose transaction's output has the tree header 04: version 4 without the size bit (04 08 d3). CheckHeaderSizeBit (rule 1012) does not depend on the version context: the JVM rejects. An impl that skips every header check outside a version context round-trips the section: the over-accept.",
-      "bytes_hex" : "584c27d285d6adf99452ebc3c59555749ab01cce2137bc152bc81cb21e32847983ade204010100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0408d3010000",
-      "error" : "errored",
-      "version" : {
-        "activated" : 2,
-        "ergoTree" : 2
-      }
     }
   ]
 }

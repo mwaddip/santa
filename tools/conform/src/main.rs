@@ -2118,38 +2118,39 @@ mod tests {
         assert!(n >= 2, "rudolph and dasher are in-tree");
     }
 
-    /// Comet's declared scope (Constant, Box, Transaction; no activation rules) over the REAL corpus at v5: what it
-    /// keeps and what it does not (2026-11-17: 9 wire files in; out 5 ErgoTree, 1 SigmaBoolean, 1 BlockTransactions,
-    /// 2 marked). A corpus change that moves these counts should be looked at, not just re-pinned.
+    /// Comet's declared scope (v6; Constant, Box, Transaction; no activation or script rules) over the REAL corpus: how
+    /// many wire files it keeps, and why it leaves out the others. A corpus change that moves these counts should be
+    /// looked at, not just re-pinned.
     #[test]
     fn comet_scope_over_the_real_corpus() {
         let vdir = repo_root().join("vectors");
         let vectors = discover_vectors(&vdir);
         let facts = wire_facts(&vdir, &vectors).unwrap();
-        let kinds = Some(vec!["Constant".to_string(), "Box".to_string(), "Transaction".to_string()]);
+        let kinds = ["Constant", "Box", "Transaction"];
         let sc = Scope {
-            version: "v5".into(), tiers: vec!["wire".into()], cost: true, kinds, activation: false, scripts: true,
+            version: "v6".into(), tiers: vec!["wire".into()], cost: false,
+            kinds: Some(kinds.map(String::from).to_vec()), activation: false, scripts: false,
         };
-        let wire: Vec<&Vec5> = select(&vectors, "v5", &["wire".to_string()]);
+        let wire: Vec<&Vec5> = select(&vectors, &sc.version, &sc.tiers);
         let (kept, out): (Vec<&Vec5>, Vec<&Vec5>) = wire.iter().partition(|v| in_scope(&v.0, &facts, &sc));
         for v in &kept {
             let f = &facts[&v.0];
-            assert!(["Constant", "Box", "Transaction"].contains(&f.kind.as_str()) && !f.activation_rule, "{}", v.0);
+            assert!(kinds.contains(&f.kind.as_str()) && !f.activation_rule && !f.script_rule, "{}", v.0);
         }
-        let mut why: BTreeMap<String, usize> = BTreeMap::new();
+        let mut why: BTreeMap<&str, usize> = BTreeMap::new();
         for v in &out {
+            // the first reason that holds: a file may be of another kind and marked, or carry both markers
             let f = &facts[&v.0];
-            // by kind first: the v5 BlockTransactions file is both an undeclared kind and marked
-            let in_kinds = ["Constant", "Box", "Transaction"].contains(&f.kind.as_str());
-            *why.entry(if in_kinds { "marked".into() } else { f.kind.clone() }).or_default() += 1;
+            *why.entry(match f {
+                f if !kinds.contains(&f.kind.as_str()) => &f.kind,
+                f if f.activation_rule => "activation_rule",
+                _ => "script_rule",
+            }).or_default() += 1;
         }
-        assert_eq!(kept.len(), 9);
-        let want: BTreeMap<String, usize> =
-            [("BlockTransactions", 2), ("ErgoTree", 5), ("SigmaBoolean", 1), ("marked", 5)]
-                .iter()
-                .map(|(k, n)| (k.to_string(), *n))
-                .collect();
-        assert_eq!(why, want);
+        assert_eq!(kept.len(), 81);
+        assert_eq!(why, BTreeMap::from([
+            ("BlockTransactions", 11), ("ErgoTree", 33), ("SigmaBoolean", 3), ("activation_rule", 12), ("script_rule", 46),
+        ]));
     }
 
     // Port of the former tools/test_checkout.py: a throwaway local "remote" with v1 then v2 on

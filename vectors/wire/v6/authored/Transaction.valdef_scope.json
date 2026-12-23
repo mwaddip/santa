@@ -15,35 +15,11 @@
       }
     },
     {
-      "name" : "tx-valuse-out0-valdef-out1-reject#1",
-      "kind" : "Transaction",
-      "source" : "santa:authored-reader-scope",
-      "description" : "The same outputs in the reverse order: output 0's bare ValUse(1) parses before any ValDef(1), so the store is empty and the JVM rejects (NoSuchElementException).",
-      "bytes_hex" : "01cb84cc69de00be49937f267ef8eebb2e9ae535f3b03c9514bb692aa7e1a3465a0000000002c0843d00720101000080897a00d801d60108d37201010000",
-      "error" : "errored",
-      "version" : {
-        "activated" : 3,
-        "ergoTree" : 3
-      }
-    },
-    {
       "name" : "tx-sbox-register-valdef-out0-valuse-out1-accept#2",
       "kind" : "Transaction",
       "source" : "santa:authored-reader-scope",
       "description" : "One transaction, two outputs: output 0's R4 holds an SBox constant (BoxConstant) whose ErgoTree is BlockValue(ValDef(1, SigmaProp(true)), ValUse(1)); output 1's ErgoTree is the bare ValUse(1) (00 72 01). The JVM parses the SBox data during output 0's register parsing (DataSerializer.parseSValue calls parseErgoTreeBytes on the shared reader), so the ValDef(1) is in the reader's store when output 1's tree parses. An impl that creates a fresh ValDef store for parseErgoTreeBytes (e.g. ergots) rejects: the over-reject.",
       "bytes_hex" : "019e4ec400bac42a182b75b2ce6bcd0545bdd2b89eeeff0c71a3dda5dec601fe120000000002c0843d0008d3010001630100d801d60108d37201010000baf9b6c74b9ce6ce701a0d7a74e020820c2bd889d5886e2be97afcf9b99f21470080897a007201010000",
-      "version" : {
-        "activated" : 3,
-        "ergoTree" : 3
-      }
-    },
-    {
-      "name" : "tx-sbox-register-valuse-out0-valdef-out1-reject#3",
-      "kind" : "Transaction",
-      "source" : "santa:authored-reader-scope",
-      "description" : "The same two outputs in reverse order: output 0's tree is the bare ValUse(1), output 1's R4 holds the SBox with ValDef(1). Output 0's ValUse(1) parses before any ValDef(1) is registered (the SBox's tree hasn't been parsed yet), so the store is empty and the JVM rejects (NoSuchElementException). The control for #2: even the JVM rejects when the ValUse comes first.",
-      "bytes_hex" : "01354cb9f9a7d791c356c0c1cf95bf8f238cccdf65150e8eff864d595d50b944e90000000002c0843d00720101000080897a0008d3010001630100d801d60108d37201010000baf9b6c74b9ce6ce701a0d7a74e020820c2bd889d5886e2be97afcf9b99f214700",
-      "error" : "errored",
       "version" : {
         "activated" : 3,
         "ergoTree" : 3
