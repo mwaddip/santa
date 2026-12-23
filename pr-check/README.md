@@ -66,7 +66,7 @@ adds a new comment.
   job summary has every file, then every entry with its expected and actual answer.
 - **Files on one side only.** A file graded on one side only, because the runner's scope moved, is listed apart
   with its red entries there, at most 50 in the comment. A moved scope (`version`, `tiers`, `cost`, `kinds`,
-  `activation`) is noted too.
+  `activation`, `scripts`) is noted too.
 - **"No delta: …"** says why there is no comparison:
   - a side could not run: no runner at the base, a base that cannot be checked out, a build failure, an oracle not
     reproduced, or a `results.json` that is not JSON or not readable `santa-runner-results/v1`;

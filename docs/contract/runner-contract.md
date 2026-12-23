@@ -429,7 +429,7 @@ argument. So no lambda over a data collection of non-pair tuples can be applied 
 `Filter`), while over an empty one they answer. Arithmetic picks its implementation by the LEFT operand's
 type, so a tuple item (typed `Any`) on the left throws whatever it holds, and on the right it answers.
 Vectors: `eval/v6/authored/Tuple.non_pair_value_{ops,gates}.json`,
-`wire/v6/authored/*.non_pair_tuple_operand.json`,
+`wire/v6/authored/*.non_pair_tuple_operand*.json`,
 `transaction/v6/authored/non-pair-tuple-spend.json`.
 
 **A pair can be a collection too: a `Tuple` EXPRESSION.** A `Tuple` node's value is a collection of `Any` at

@@ -35,8 +35,20 @@ Same `run(vector) → actuals` shape as eval (`runner-contract.md` §1), with th
   is refused, with that rule's controls. A runner that declares `activation: false` is not graded on
   such a file. The marker is per file: three of their rows (v6 `Box` / `Transaction` #7 and #11, v5
   `BlockTransactions` #4) are decided by the size-bit rule 1012 alone, which `tree_nested_degrade`
-  also grades, unmarked. A rule tied only to the TREE's version (e.g.
+  also grades, without this marker. A rule tied only to the TREE's version (e.g.
   `ErgoTree.numeric_methodcall_version_gate`) is not marked.
+- **`script_rule: true`** (optional envelope field, right after `activation_rule`; absent = false) marks a
+  file whose every entry the reference refuses because of a script inside the object: it threw while
+  `ErgoTreeSerializer` was reading that script or writing it back. A runner that declares `scripts: false`
+  copies scripts as bytes, so it cannot refuse such an object for its script, and is not graded on such a file.
+  - The blessers' writer sorts the refusals by the reference's own stack trace (`ScriptRule` in
+    `jvm-blesser/`). Beside other entries, they get a file of their own, `<op>_script_refusals`. An entry
+    keeps its name there, so a `#n` in a description may stand in either file.
+  - Unmarked, so `scripts` never takes them out of scope: a refusal decided outside the scripts (a creation
+    height, a register, an extension id), and every accept, the ones whose script the reference writes back
+    as other bytes included, since a transaction's id is the hash of the bytes it writes.
+  - An `ErgoTree` file is never marked. There the script is the object itself, and a runner that parses
+    none leaves the kind out of its `kinds`.
 - **Actuals** is the runner's output: a JSON object mapping each entry's `name` to the
   runner's **`{ bytes_hex, error }`** — its reserialization of the input bytes.
 
@@ -141,7 +153,8 @@ arms are named non-goals, to be specified when built (do not implement against t
 
 - **Wire reject/mutation arm — LIVE** (§3; `error` in `schema/santa-wire.vector.schema.json`):
   bytes the JVM rejects at parse, each built so a lenient parser round-trips them cleanly and the
-  over-accept surfaces as bytes rather than an incidental EOF. Families in `wire/v6/authored/`: the
+  over-accept surfaces as bytes rather than an incidental EOF. Families in `wire/v6/authored/` (a family
+  with other rows has its script refusals in `<op>_script_refusals`, §1): the
   soft-fork SHeader-constant rejects and v1 SHeader `powDistance` bounds / zero canonicalization
   (`{Constant,ErgoTree}.sheader_v1_pow_distance`); a group element whose 33 bytes start with 0x05 over a valid x (only 0x00, 0x02
   and 0x03 parse; in a GroupElement, ProveDlog or ProveDHTuple constant, a ProveDlog SigmaBoolean, and a P2PK tree

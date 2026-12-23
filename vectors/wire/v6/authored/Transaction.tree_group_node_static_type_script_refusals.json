@@ -1,0 +1,488 @@
+{
+  "schema" : "santa-wire/v1",
+  "op" : "Transaction.tree_group_node_static_type_script_refusals",
+  "blessed_by" : "jvm:sigma-state-6.0.7",
+  "script_rule" : true,
+  "entries" : [
+    {
+      "name" : "group-node-static-type-filter.ctl-v0#4",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[filter.ctl|v0] A transaction with an output whose tree (unsized, v0) is `Coll(1, 2, 3).filter({ (i: Int) => true })`, a Coll[Int] root. The JVM REJECTS it: rule 1001 (its root is no SigmaProp), which an unsized tree cannot degrade. CONTROL: no proposition (rule 1001), read in full: rejected without the size flag, degraded with it.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00b51003020406d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-filter.int-v0#8",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[filter.int|v0] A transaction with an output whose tree (unsized, v0) is `Filter` over the Int 1, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: Filter's type is a strict cast of its input's, which the root check reads: a ClassCastException, no ValidationException, so the size flag does not degrade it.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-filter.int-v0-sized#9",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[filter.int|v0-sized] A transaction with an output whose tree (sized, v0) is `Filter` over the Int 1, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: Filter's type is a strict cast of its input's, which the root check reads: a ClassCastException, no ValidationException, so the size flag does not degrade it.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0809b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-filter.int-v1-sized#10",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[filter.int|v1-sized] A transaction with an output whose tree (sized, v1) is `Filter` over the Int 1, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: Filter's type is a strict cast of its input's, which the root check reads: a ClassCastException, no ValidationException, so the size flag does not degrade it.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0909b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-filter.int-v3-sized#11",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[filter.int|v3-sized] A transaction with an output whose tree (sized, v3) is `Filter` over the Int 1, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: Filter's type is a strict cast of its input's, which the root check reads: a ClassCastException, no ValidationException, so the size flag does not degrade it.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b09b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-lambda.filter.int-v0#12",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[lambda.filter.int|v0] A transaction with an output whose tree (unsized, v0) is a lambda `{ (x: Int) => x.filter(...) }`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: the lambda's type reads its body's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00d9010904b57209d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-lambda.filter.int-v0-sized#13",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[lambda.filter.int|v0-sized] A transaction with an output whose tree (sized, v0) is a lambda `{ (x: Int) => x.filter(...) }`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: the lambda's type reads its body's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d080dd9010904b57209d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-lambda.filter.int-v1-sized#14",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[lambda.filter.int|v1-sized] A transaction with an output whose tree (sized, v1) is a lambda `{ (x: Int) => x.filter(...) }`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: the lambda's type reads its body's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d090dd9010904b57209d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-lambda.filter.int-v3-sized#15",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[lambda.filter.int|v3-sized] A transaction with an output whose tree (sized, v3) is a lambda `{ (x: Int) => x.filter(...) }`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: the lambda's type reads its body's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b0dd9010904b57209d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-block.filter.int-v0#16",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[block.filter.int|v0] A transaction with an output whose tree (unsized, v0) is a block `{ val v = 1; 1.filter(...) }`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: the block's type reads its result's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00d801d6010402b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-block.filter.int-v0-sized#17",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[block.filter.int|v0-sized] A transaction with an output whose tree (sized, v0) is a block `{ val v = 1; 1.filter(...) }`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: the block's type reads its result's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d080fd801d6010402b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-block.filter.int-v1-sized#18",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[block.filter.int|v1-sized] A transaction with an output whose tree (sized, v1) is a block `{ val v = 1; 1.filter(...) }`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: the block's type reads its result's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d090fd801d6010402b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-block.filter.int-v3-sized#19",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[block.filter.int|v3-sized] A transaction with an output whose tree (sized, v3) is a block `{ val v = 1; 1.filter(...) }`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: the block's type reads its result's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b0fd801d6010402b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-block.val-filter.int-v0#20",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[block.val-filter.int|v0] A transaction with an output whose tree (unsized, v0) is a block `{ val v = 1.filter(...); sigmaProp(true) }`. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: a ValDef's type reads its right side's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00d801d601b50402d90101040101d10101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-block.val-filter.int-v0-sized#21",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[block.val-filter.int|v0-sized] A transaction with an output whose tree (sized, v0) is a block `{ val v = 1.filter(...); sigmaProp(true) }`. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: a ValDef's type reads its right side's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0810d801d601b50402d90101040101d10101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-block.val-filter.int-v1-sized#22",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[block.val-filter.int|v1-sized] A transaction with an output whose tree (sized, v1) is a block `{ val v = 1.filter(...); sigmaProp(true) }`. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: a ValDef's type reads its right side's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0910d801d601b50402d90101040101d10101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-block.val-filter.int-v3-sized#23",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[block.val-filter.int|v3-sized] A transaction with an output whose tree (sized, v3) is a block `{ val v = 1.filter(...); sigmaProp(true) }`. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: a ValDef's type reads its right side's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b10d801d601b50402d90101040101d10101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-if.filter.int-v0#24",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[if.filter.int|v0] A transaction with an output whose tree (unsized, v0) is `if (true) 1.filter(...) else 1.filter(...)`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: If's type reads its branch's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00950101b50402d90101040101b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-if.filter.int-v0-sized#25",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[if.filter.int|v0-sized] A transaction with an output whose tree (sized, v0) is `if (true) 1.filter(...) else 1.filter(...)`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: If's type reads its branch's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0815950101b50402d90101040101b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-if.filter.int-v1-sized#26",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[if.filter.int|v1-sized] A transaction with an output whose tree (sized, v1) is `if (true) 1.filter(...) else 1.filter(...)`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: If's type reads its branch's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0915950101b50402d90101040101b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-if.filter.int-v3-sized#27",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[if.filter.int|v3-sized] A transaction with an output whose tree (sized, v3) is `if (true) 1.filter(...) else 1.filter(...)`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: If's type reads its branch's (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b15950101b50402d90101040101b50402d90101040101010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-tuple.filter.int-v0#28",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[tuple.filter.int|v0] A transaction with an output whose tree (unsized, v0) is the tuple `(1.filter(...), 1)`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: a Tuple's type reads its items' (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d008602b50402d901010401010402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-tuple.filter.int-v0-sized#29",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[tuple.filter.int|v0-sized] A transaction with an output whose tree (sized, v0) is the tuple `(1.filter(...), 1)`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: a Tuple's type reads its items' (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d080d8602b50402d901010401010402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-tuple.filter.int-v1-sized#30",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[tuple.filter.int|v1-sized] A transaction with an output whose tree (sized, v1) is the tuple `(1.filter(...), 1)`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: a Tuple's type reads its items' (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d090d8602b50402d901010401010402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-tuple.filter.int-v3-sized#31",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[tuple.filter.int|v3-sized] A transaction with an output whose tree (sized, v3) is the tuple `(1.filter(...), 1)`, the root. The JVM REJECTS it: Filter's type casts an Int to a collection (ClassCastException). CONTROL: a Tuple's type reads its items' (a Filter over an Int): a ClassCastException at any form.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b0d8602b50402d901010401010402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-exp.ctl-v0#40",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[exp.ctl|v0] A transaction with an output whose tree (unsized, v0) is `Exponentiate(g, 2)`, the root. The JVM REJECTS it: rule 1001 (its root is no SigmaProp), which an unsized tree cannot degrade. CONTROL: no proposition (rule 1001), whatever the node's type: rejected without the size flag, degraded with it.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d009f070279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798060102010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-exp.int-v0#44",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[exp.int|v0] A transaction with an output whose tree (unsized, v0) is `Exponentiate(1, 2)`, the root. The JVM REJECTS it: rule 1001 (its root is no SigmaProp), which an unsized tree cannot degrade. CONTROL: no proposition (rule 1001) whether the node is typed GroupElement or Int: rejected without the size flag, degraded with it.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d009f0402060102010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-exp.anyge-v0#48",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[exp.anyge|v0] A transaction with an output whose tree (unsized, v0) is `Exponentiate((g, true, 1L)(0), 2)`, the root. The JVM REJECTS it: rule 1001 (its root is no SigmaProp), which an unsized tree cannot degrade. CONTROL: no proposition (rule 1001) whether the node is typed GroupElement or Any: rejected without the size flag, degraded with it.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d009fb2480701050279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980102040000060102010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.exp.int+1==1-v0#68",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.exp.int+1==1|v0] A transaction with an output whose tree (unsized, v0) is `sigmaProp(Exponentiate(1, 2) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00d1939a9f040206010204020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.exp.int+1==1-v0-sized#69",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.exp.int+1==1|v0-sized] A transaction with an output whose tree (sized, v0) is `sigmaProp(Exponentiate(1, 2) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d080dd1939a9f040206010204020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.exp.int+1==1-v1-sized#70",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.exp.int+1==1|v1-sized] A transaction with an output whose tree (sized, v1) is `sigmaProp(Exponentiate(1, 2) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d090dd1939a9f040206010204020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.exp.int+1==1-v3-sized#71",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.exp.int+1==1|v3-sized] A transaction with an output whose tree (sized, v3) is `sigmaProp(Exponentiate(1, 2) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b0dd1939a9f040206010204020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.untaken.exp.int+1==1-v0#76",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.untaken.exp.int+1==1|v0] A transaction with an output whose tree (unsized, v0) is `sigmaProp(true || Exponentiate(1, 2) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept. Untaken: refused while the tree is read.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00d1ec0101939a9f040206010204020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.untaken.exp.int+1==1-v0-sized#77",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.untaken.exp.int+1==1|v0-sized] A transaction with an output whose tree (sized, v0) is `sigmaProp(true || Exponentiate(1, 2) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept. Untaken: refused while the tree is read.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0810d1ec0101939a9f040206010204020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.untaken.exp.int+1==1-v1-sized#78",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.untaken.exp.int+1==1|v1-sized] A transaction with an output whose tree (sized, v1) is `sigmaProp(true || Exponentiate(1, 2) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept. Untaken: refused while the tree is read.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0910d1ec0101939a9f040206010204020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.untaken.exp.int+1==1-v3-sized#79",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.untaken.exp.int+1==1|v3-sized] A transaction with an output whose tree (sized, v3) is `sigmaProp(true || Exponentiate(1, 2) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept. Untaken: refused while the tree is read.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b10d1ec0101939a9f040206010204020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.untaken.mul.int+1==1-v0#84",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.untaken.mul.int+1==1|v0] A transaction with an output whose tree (unsized, v0) is `sigmaProp(true || MultiplyGroup(1, g) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept. Untaken: refused while the tree is read.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00d1ec0101939aa00402070279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179804020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.untaken.mul.int+1==1-v0-sized#85",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.untaken.mul.int+1==1|v0-sized] A transaction with an output whose tree (sized, v0) is `sigmaProp(true || MultiplyGroup(1, g) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept. Untaken: refused while the tree is read.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d082fd1ec0101939aa00402070279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179804020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.untaken.mul.int+1==1-v1-sized#86",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.untaken.mul.int+1==1|v1-sized] A transaction with an output whose tree (sized, v1) is `sigmaProp(true || MultiplyGroup(1, g) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept. Untaken: refused while the tree is read.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d092fd1ec0101939aa00402070279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179804020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "group-node-static-type-prop.untaken.mul.int+1==1-v3-sized#87",
+      "kind" : "Transaction",
+      "source" : "santa:authored-node-static-type",
+      "description" : "[prop.untaken.mul.int+1==1|v3-sized] A transaction with an output whose tree (sized, v3) is `sigmaProp(true || MultiplyGroup(1, g) + 1 == 1)`. The JVM REJECTS it: the builder's arithmetic check fails (ConstraintFailed). STATIC TYPE: the node is GroupElement, so `+ 1` is arithmetic over a group element, which the builder refuses; a port that types the node by its left operand sees `Int + Int` and reads the tree: the over-accept. Untaken: refused while the tree is read.",
+      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d0b2fd1ec0101939aa00402070279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179804020402010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    }
+  ]
+}

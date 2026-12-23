@@ -43,6 +43,6 @@ class AuthoredWireNodeStaticTypeTest extends munit.FunSuite {
     v.values.foreach(j => assertEquals(j.hcursor.get[String]("blessed_by").toOption, Some(B.Stamp)))
     val outDir = java.nio.file.Paths.get("target", "wire-authored", "node-static-type")
     B.writeVectors(outDir)
-    assertEquals(java.nio.file.Files.list(outDir).count(), 2L)
+    assertEquals(java.nio.file.Files.list(outDir).count(), 4L) // per carrier, one more for the script refusals
   }
 }

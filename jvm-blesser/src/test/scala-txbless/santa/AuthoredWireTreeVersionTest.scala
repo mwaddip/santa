@@ -131,10 +131,14 @@ class AuthoredWireTreeVersionTest extends munit.FunSuite {
     }
   }
 
-  // The marker was added to the six committed files as one line each, entries untouched (12867f0's diff: +1 line per
-  // file). From then on the blesser must reproduce each committed file byte for byte, the marker right after blessed_by.
+  // The blesser must reproduce each committed file byte for byte, the marker right after blessed_by. The refusals are in
+  // files of their own (ScriptRule): the tree's header decides them.
   test("the blesser reproduces the committed files, the marker right after blessed_by") {
-    for ((vectors, dir) <- Seq(v6 -> "v6", v5 -> "v5"); (op, env) <- vectors) {
+    for {
+      (vectors, dir)  <- Seq(v6 -> "v6", v5 -> "v5")
+      (written, full) <- vectors
+      (op, env)       <- ScriptRule.files(written, full)
+    } {
       val path = java.nio.file.Paths.get("..", "vectors", "wire", dir, "authored", s"$op.json")
       val committed = new String(java.nio.file.Files.readAllBytes(path), "UTF-8")
       assertEquals(env.spaces2.trim, committed.trim, s"$dir/$op")

@@ -105,9 +105,24 @@ class OracleTest extends munit.FunSuite with Scratch {
       """{"version": "any", "tiers": ["eval"]}""",
       """{"version": "v6", "tiers": ["wire"], "kinds": []}""",
       """{"version": "v6", "tiers": ["wire"], "kinds": ["Boxes"]}""",
-      """{"version": "v6", "tiers": ["eval"], "activations": false}""")
+      """{"version": "v6", "tiers": ["eval"], "activations": false}""",
+      """{"version": "v6", "tiers": ["eval"], "script": false}""",
+      """{"version": "v6", "tiers": ["eval"], "scripts": "false"}""")
     bad.foreach(s => assert(Scope.parse(parse(s).toOption.get).isLeft, s"accepted $s"))
+    val actErr = Scope.parse(parse("""{"version": "v6", "tiers": ["eval"], "activation": 1}""").toOption.get)
+    val scrErr = Scope.parse(parse("""{"version": "v6", "tiers": ["eval"], "scripts": 1}""").toOption.get)
+    assertEquals(scrErr, actErr.left.map(_.replace("activation", "scripts")))
     val ok = Scope.parse(parse("""{"name": "x", "impl": null, "version": "v6", "tiers": ["eval", "wire"]}""").toOption.get)
-    assertEquals(ok, Right(Scope("v6", Seq("eval", "wire"), cost = true, kinds = None, activation = true)))
+    assertEquals(ok,
+      Right(Scope("v6", Seq("eval", "wire"), cost = true, kinds = None, activation = true, scripts = true)))
+    val noScripts = Scope.parse(parse("""{"version": "v6", "tiers": ["eval"], "scripts": false}""").toOption.get)
+    assertEquals(noScripts,
+      Right(Scope("v6", Seq("eval"), cost = true, kinds = None, activation = true, scripts = false)))
+    val v = temp("nonbool-marker").resolve("vectors")
+    Files.createDirectories(v.resolve("wire/v6/authored"))
+    val f = VectorFile("wire/v6/authored/s.json", "wire", "v6", "authored")
+    Files.write(v.resolve(f.rel), """{"entries": [{"kind": "Box"}], "script_rule": "true"}""".getBytes("UTF-8"))
+    val wireNoScripts = Scope("v6", Seq("wire"), cost = true, kinds = None, activation = true, scripts = false)
+    assertEquals(Selection.select(Seq(f), v, wireNoScripts), Right(Seq(f)))
   }
 }

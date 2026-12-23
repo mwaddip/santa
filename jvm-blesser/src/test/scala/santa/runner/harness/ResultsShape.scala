@@ -22,10 +22,13 @@ object ResultsShape {
     need(o("schema").contains(Json.fromString("santa-runner-results/v1")), "schema")
     need(o("santa").exists(s => s.isNull || s.asString.exists(_.matches("^[0-9a-f]{40}$"))), "santa")
     val sc = obj(o("scope").get, "scope")
-    need(keys(sc).subsetOf(Set("version", "tiers", "cost", "kinds", "activation")) && Set("version", "tiers", "cost").subsetOf(keys(sc)), s"scope keys ${keys(sc)}")
+    val scAllowed = Set("version", "tiers", "cost", "kinds", "activation", "scripts")
+    need(keys(sc).subsetOf(scAllowed) && Set("version", "tiers", "cost").subsetOf(keys(sc)), s"scope keys ${keys(sc)}")
     need(sc("version").flatMap(_.asString).exists(Set("v4", "v5", "v6")), "scope.version")
     need(sc("tiers").flatMap(_.asArray).exists(_.nonEmpty), "scope.tiers")
     need(sc("cost").exists(_.isBoolean), "scope.cost")
+    need(sc("activation").forall(_.isBoolean), "scope.activation")
+    need(sc("scripts").forall(_.isBoolean), "scope.scripts")
     var red = 0L
     var notImpl = 0L
     obj(o("slices").get, "slices").toIterable.foreach { case (k, sv) =>

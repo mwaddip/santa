@@ -28,6 +28,10 @@
       "description": "true: this file's verdicts are decided by a consensus rule tied to the activated script version (e.g. a tree above it is refused). A runner whose manifest declares `activation: false` is not graded on the file (runner-integration.md §2). Absent = false.",
       "type": "boolean"
     },
+    "script_rule": {
+      "description": "true: the reference refuses every entry of this file while it reads, or writes back, the script inside the object. A runner whose manifest declares `scripts: false` is not graded on the file (runner-integration.md §2). Absent = false.",
+      "type": "boolean"
+    },
     "entries": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entry" } }
   },
   "$defs": {

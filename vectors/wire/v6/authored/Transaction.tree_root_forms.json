@@ -26,18 +26,6 @@
       }
     },
     {
-      "name" : "transaction-context-datainputs-root-reject#2",
-      "kind" : "Transaction",
-      "source" : "santa:authored-sized-tree-requests",
-      "description" : "A transaction output whose unsized tree is 00 db 65 01 fe: PropertyCall(SContext.dataInputs) on CONTEXT, a Coll[Box] root. Rule 1001 fails, and unsized the tree cannot degrade: the JVM rejects. An impl that types an unknown method's result as 'any' passes the root check: the over-accept.",
-      "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710000000001c0843d00db6501fe010000",
-      "error" : "errored",
-      "version" : {
-        "activated" : 3,
-        "ergoTree" : 3
-      }
-    },
-    {
       "name" : "transaction-context-datainputs-root-sized-degrade-accept#3",
       "kind" : "Transaction",
       "source" : "santa:authored-sized-tree-requests",

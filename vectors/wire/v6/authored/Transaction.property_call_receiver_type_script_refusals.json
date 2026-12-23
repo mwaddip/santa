@@ -1,0 +1,20 @@
+{
+  "schema" : "santa-wire/v1",
+  "op" : "Transaction.property_call_receiver_type_script_refusals",
+  "blessed_by" : "jvm:sigma-state-6.0.7",
+  "script_rule" : true,
+  "entries" : [
+    {
+      "name" : "receiver-type-indices-over-filter-tx#2",
+      "kind" : "Transaction",
+      "source" : "santa:authored-property-call-receiver-type",
+      "description" : "CONTROL sigmaProp(Filter(1, (x: Int) => true).indices.size == 0) — `SCollection.indices` (method 14) as a PropertyCall with NO explicit type arguments, over the SAME receiver as the first entry. Parse takes the other branch, `specializeFor(obj.tpe, …)` READS the receiver's type, and `Filter.tpe` casts SInt to SCollection: a ClassCastException, not a ValidationException, so the size bit does NOT degrade it. REJECTED outright. Both sides should agree here — it is what separates the two branches. The same tree as a transaction's only output: a refusal here costs the whole transaction, not one box.",
+      "bytes_hex" : "01b0bc9baad3d6707ba5906e2a61fc77fde62892d602656e52fda444187ef72fff0000000001c0843d0b11d193b1db0c0eb50402d90101040101010400010000",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    }
+  ]
+}

@@ -26,8 +26,9 @@ once.
 - **Vector files are generated.** A blesser is a test suite in `jvm-blesser/`. Running it
   (`sbt "testOnly santa.<suite>"`) puts its inputs through the reference, checks the result (entry names, counts,
   pinned values), and writes the vector file. Some blessers write straight into `vectors/`; others write to a
-  staging directory under `jvm-blesser/target/`, and the file is copied in from there. To change an entry, change
-  the blesser or its inputs and bless again; do not edit the JSON.
+  staging directory under `jvm-blesser/target/`, and the file is copied in from there. A wire family can come out as
+  two files, `<op>` and `<op>_script_refusals` ([contract §1](docs/contract/runner-contract-wire.md#1-what-a-wire-runner-is)):
+  copy both. To change an entry, change the blesser or its inputs and bless again; do not edit the JSON.
 - **Run only the suites you changed.** A full `sbt test` re-blesses every blesser, and a few of them produce
   different bytes on every run (a fake-PoW chain drawn with random values, a signature with a fresh nonce), so it
   rewrites files you never touched. Don't commit those changes.

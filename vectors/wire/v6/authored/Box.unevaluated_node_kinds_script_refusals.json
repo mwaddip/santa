@@ -1,0 +1,80 @@
+{
+  "schema" : "santa-wire/v1",
+  "op" : "Box.unevaluated_node_kinds_script_refusals",
+  "blessed_by" : "jvm:sigma-state-6.0.7",
+  "script_rule" : true,
+  "entries" : [
+    {
+      "name" : "unevaluated-create-avl-tree-v0-reject-box#26",
+      "kind" : "Box",
+      "source" : "santa:authored-unevaluated-node-kinds",
+      "description" : "The four-value CreateAvlTree layout at tree version 0, UNSIZED. Its fourth field is a `None: Option[Int]` CONSTANT, and rule 1009 (`CheckSerializableTypeCode`) refuses that data value at v0 — type code 36. With no size bit there is nothing to degrade behind, so the carrier is REJECTED. The JVM will not WRITE this tree at v0 either (its serializer re-enters the version context at the tree's own version), so the bytes are composed; the v3 twin above is the accepted form.",
+      "bytes_hex" : "c0843d00d193b602070e2100000000000000000000000000000000000000000000000000000000000000000004402800b602070e21000000000000000000000000000000000000000000000000000000000000000000044028000100000d352e729de58ad8bb90801cdaebb573108a32cd8506f4905dd66c24e97ccc9700",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      }
+    },
+    {
+      "name" : "unevaluated-old-layout-v0-reject-box#27",
+      "kind" : "Box",
+      "source" : "santa:authored-unevaluated-node-kinds",
+      "description" : "CreateAvlTree in the fork's OLD layout — three values and then a bare `00` where the fourth value belongs. `00` is read as a type prefix and `TypeSerializer` has no type code 0 (`:138`): REJECTED. This is the arm that tells the two layouts apart.",
+      "bytes_hex" : "c0843d00d193b602070e21000000000000000000000000000000000000000000000000000000000000000000044000b602070e210000000000000000000000000000000000000000000000000000000000000000000440000100005f8fe4e6a17346b93e93f9b7e139d1e6c062f19743ed9e51f8ba2cd7a6f4730200",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      }
+    },
+    {
+      "name" : "unevaluated-old-layout-v3-reject-box#28",
+      "kind" : "Box",
+      "source" : "santa:authored-unevaluated-node-kinds",
+      "description" : "The same old layout, SIZE-FLAGGED at v3 — still REJECTED. An `InvalidTypePrefix` is not a ValidationException, so the size bit does not degrade it: the pair pins that the layout error is fatal at every version, unlike a missing opcode.",
+      "bytes_hex" : "c0843d0b54d193b602070e21000000000000000000000000000000000000000000000000000000000000000000044000b602070e210000000000000000000000000000000000000000000000000000000000000000000440000100002c1a9623e0bc8f82321c6aaabc5371a1418334387329142bc93c708d13613d7a00",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "unevaluated-bool-operand-v0-reject-box#29",
+      "kind" : "Box",
+      "source" : "santa:authored-unevaluated-node-kinds",
+      "description" : "`BitShiftLeft(true, 2)` at v0: `BitOp`'s `require(left.tpe.isNumTypeOrNoType && ...)` throws an IllegalArgumentException at BUILD, inside the parse. Note what the JVM then SAYS: `deserializeErgoTree` rethrows any IAE as `SerializerException(\"Tree version (0) is above activated script version (3)\")` (`ErgoTreeSerializer.scala:191-193`) — a message hard-coded for an unrelated hypothesis. The real reason, `invalid types left:SBoolean, right:SInt`, survives only as the CAUSE. Match on classes, not messages.",
+      "bytes_hex" : "c0843d00d193f7010104040408010000da6f46bf4dccb0771283d92acbe21915252a738315cb6f690a5b3661383c803b00",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      }
+    },
+    {
+      "name" : "unevaluated-bool-operand-v3-reject-box#30",
+      "kind" : "Box",
+      "source" : "santa:authored-unevaluated-node-kinds",
+      "description" : "The same Boolean operand SIZE-FLAGGED at v3 — still REJECTED, and this is the half worth having: the IAE is rethrown inside the inner try, BEFORE the catch that turns a ValidationException into a degrade, so the size bit cannot save a failed build check.",
+      "bytes_hex" : "c0843d0b09d193f701010404040801000072d7090bb7a7d35d3af2e58926c276e99524f484535d82f235551d19d523b7a200",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 3
+      }
+    },
+    {
+      "name" : "unevaluated-spip-filter-v0-reject-box#31",
+      "kind" : "Box",
+      "source" : "santa:authored-unevaluated-node-kinds",
+      "description" : "`sigmaProp(SigmaPropIsProven(Filter(1, (x: Int) => true)))`: SigmaPropIsProven is the one of the thirteen whose build check reads a child's TYPE (`val opType`), and `Filter.tpe` casts SInt to SCollection — a ClassCastException, not a ValidationException, so no degrade. The companion of the PropertyCall receiver-type family: the same cast, reached through a node that never evaluates.",
+      "bytes_hex" : "c0843d00d1cfb50402d901010401010100004bba7134e7ab1b1aaa3d34a791c0fe694607ab998622e3f60f7e369d78632e9200",
+      "error" : "errored",
+      "version" : {
+        "activated" : 3,
+        "ergoTree" : 0
+      }
+    }
+  ]
+}

@@ -536,17 +536,19 @@ object SpecExtract {
   /** Staging writer shared by authored/vendored blessers: slug-collision-guarded.
     * Writes one JSON file per key in `vectors` (key -> slug(key).json) under
     * `outDir`, which is created if absent. Fails loud on a slug collision so a silent
-    * overwrite can never drop entries.
+    * overwrite can never drop entries. A wire envelope's script refusals get a file of
+    * their own ([[ScriptRule.files]]).
     *
     * Note: 13 existing Authored/Vendored blessers carry an inlined copy of this
     * logic -- left for a future sweep to avoid unrelated churn in this commit. */
   def writeStaging(label: String, vectors: Map[String, Json], outDir: java.nio.file.Path): Unit = {
     java.nio.file.Files.createDirectories(outDir)
-    val collisions = vectors.keys.groupBy(slug).filter(_._2.size > 1)
+    val files = vectors.toSeq.flatMap { case (op, json) => ScriptRule.files(op, json) }
+    val collisions = files.map(_._1).groupBy(slug).filter(_._2.size > 1)
     if (collisions.nonEmpty)
       sys.error(s"$label.writeStaging: slug collision would silently drop entries -- " +
         collisions.map { case (stem, ops) => s"'$stem.json' <- ${ops.mkString(" / ")}" }.mkString("; "))
-    vectors.foreach { case (op, json) =>
+    files.foreach { case (op, json) =>
       val path = outDir.resolve(s"${slug(op)}.json")
       java.nio.file.Files.write(path, json.spaces2.getBytes(java.nio.charset.StandardCharsets.UTF_8))
     }

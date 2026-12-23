@@ -1,6 +1,6 @@
 {
  "schema": "santa-oracle-selection/v1",
- "description": "Selection cases for every runner (runner-integration §4.1): `files` is a synthetic vectors/ tree (paths relative to vectors/; a wire file carries its kind and, when set, its activation_rule); each case gives a runner.json scope and the sorted paths it selects. A runner reproduces every case before it grades.",
+ "description": "Selection cases for every runner (runner-integration §4.1): `files` is a synthetic vectors/ tree (paths relative to vectors/; a wire file carries its kind and, when set, its activation_rule and script_rule); each case gives a runner.json scope and the sorted paths it selects. A runner reproduces every case before it grades.",
  "files": [
   {
    "path": "authds/any/authored/k.json"
@@ -48,6 +48,22 @@
    "path": "wire/v6/authored/i.json",
    "kind": "ErgoTree",
    "activation_rule": false
+  },
+  {
+   "path": "wire/v6/authored/m.json",
+   "kind": "Transaction",
+   "script_rule": true
+  },
+  {
+   "path": "wire/v6/authored/n.json",
+   "kind": "Box",
+   "activation_rule": true,
+   "script_rule": true
+  },
+  {
+   "path": "wire/v6/authored/o.json",
+   "kind": "Box",
+   "script_rule": false
   }
  ],
  "cases": [
@@ -125,7 +141,7 @@
   },
   {
    "name": "wire-every-kind",
-   "description": "Without kinds, every wire kind is selected; without activation, activation_rule files are too.",
+   "description": "Without kinds, every wire kind is selected; without activation or scripts, files with either marker are too.",
    "scope": {
     "version": "v6",
     "tiers": [
@@ -135,7 +151,10 @@
    "selects": [
     "wire/any/vendored/g.json",
     "wire/v5/authored/h.json",
-    "wire/v6/authored/i.json"
+    "wire/v6/authored/i.json",
+    "wire/v6/authored/m.json",
+    "wire/v6/authored/n.json",
+    "wire/v6/authored/o.json"
    ]
   },
   {
@@ -153,7 +172,9 @@
    },
    "selects": [
     "wire/any/vendored/g.json",
-    "wire/v6/authored/i.json"
+    "wire/v6/authored/i.json",
+    "wire/v6/authored/n.json",
+    "wire/v6/authored/o.json"
    ]
   },
   {
@@ -168,7 +189,43 @@
    },
    "selects": [
     "wire/any/vendored/g.json",
-    "wire/v6/authored/i.json"
+    "wire/v6/authored/i.json",
+    "wire/v6/authored/m.json",
+    "wire/v6/authored/o.json"
+   ]
+  },
+  {
+   "name": "wire-no-scripts-drops-script-rule-files",
+   "description": "scripts false drops a file whose envelope says script_rule true; an absent script_rule counts as false.",
+   "scope": {
+    "version": "v6",
+    "tiers": [
+     "wire"
+    ],
+    "scripts": false
+   },
+   "selects": [
+    "wire/any/vendored/g.json",
+    "wire/v5/authored/h.json",
+    "wire/v6/authored/i.json",
+    "wire/v6/authored/o.json"
+   ]
+  },
+  {
+   "name": "wire-activation-and-scripts-together",
+   "description": "The two markers are independent: either flag drops a file that carries both.",
+   "scope": {
+    "version": "v6",
+    "tiers": [
+     "wire"
+    ],
+    "activation": false,
+    "scripts": false
+   },
+   "selects": [
+    "wire/any/vendored/g.json",
+    "wire/v6/authored/i.json",
+    "wire/v6/authored/o.json"
    ]
   },
   {
@@ -243,7 +300,10 @@
     "transaction/v6/captured/e.json",
     "wire/any/vendored/g.json",
     "wire/v5/authored/h.json",
-    "wire/v6/authored/i.json"
+    "wire/v6/authored/i.json",
+    "wire/v6/authored/m.json",
+    "wire/v6/authored/n.json",
+    "wire/v6/authored/o.json"
    ]
   },
   {
@@ -265,7 +325,7 @@
   },
   {
    "name": "wire-rules-leave-other-tiers-alone",
-   "description": "kinds and activation filter wire files only: a file of another tier has no kind and is never dropped by them.",
+   "description": "kinds, activation and scripts filter wire files only: a file of another tier has no kind and is never dropped by them.",
    "scope": {
     "version": "v6",
     "tiers": [
@@ -275,14 +335,16 @@
     "kinds": [
      "Box"
     ],
-    "activation": false
+    "activation": false,
+    "scripts": false
    },
    "selects": [
     "eval/any/authored/a.json",
     "eval/v4/spec/b.json",
     "eval/v5/authored/c.json",
     "eval/v6/captured/d.json",
-    "wire/any/vendored/g.json"
+    "wire/any/vendored/g.json",
+    "wire/v6/authored/o.json"
    ]
   }
  ]
