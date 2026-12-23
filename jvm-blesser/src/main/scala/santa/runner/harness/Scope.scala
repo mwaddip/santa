@@ -7,14 +7,16 @@ import scala.sys.process._
 import scala.util.Try
 
 /** What a runner declares it implements (runner-integration §2): it decides which vector files the runner grades. */
-final case class Scope(version: String, tiers: Seq[String], cost: Boolean, kinds: Option[Seq[String]], activation: Boolean)
+final case class Scope(version: String, tiers: Seq[String], cost: Boolean, kinds: Option[Seq[String]],
+  activation: Boolean, scripts: Boolean)
 
 object Scope {
   val Versions: Seq[String] = Seq("v4", "v5", "v6")
   val Tiers: Seq[String] = Seq("eval", "wire", "transaction", "block", "chain", "authds", "nipopow")
   val WireKinds: Seq[String] = Seq("Constant", "Box", "Transaction", "Header", "SigmaBoolean", "ErgoTree", "BlockTransactions")
   /** SANTA's entry keys and the scope keys: a misspelt key would silently fall back to a default. */
-  val Keys: Set[String] = Set("name", "label", "impl", "control", "runner", "version", "tiers", "cost", "kinds", "activation")
+  val Keys: Set[String] =
+    Set("name", "label", "impl", "control", "runner", "version", "tiers", "cost", "kinds", "activation", "scripts")
 
   /** The scope keys of a runner.json, refused as SANTA's conform refuses them. */
   def parse(j: Json): Either[String, Scope] = {
@@ -56,7 +58,8 @@ object Scope {
       }
       cost <- flag("cost")
       activation <- flag("activation")
-    } yield Scope(version, tiers, cost, kinds, activation)
+      scripts <- flag("scripts")
+    } yield Scope(version, tiers, cost, kinds, activation, scripts)
   }
 
   def read(runnerJson: Path): Either[String, Scope] =

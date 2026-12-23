@@ -73,7 +73,10 @@ object Oracle {
         val body = f.hcursor.downField("kind").focus match {
           case Some(kind) =>
             val base = Json.obj("entries" -> Json.arr(Json.obj("kind" -> kind)))
-            f.hcursor.downField("activation_rule").focus.fold(base)(a => base.mapObject(_.add("activation_rule", a))).noSpaces
+            val withAct = f.hcursor.downField("activation_rule").focus
+              .fold(base)(a => base.mapObject(_.add("activation_rule", a)))
+            f.hcursor.downField("script_rule").focus
+              .fold(withAct)(s => withAct.mapObject(_.add("script_rule", s))).noSpaces
           case None if !rel.endsWith(".json") => "not a vector"
           case None if rel == "grading.json"  => "{}"
           case None                           => """{"entries": []}"""

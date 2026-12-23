@@ -65,10 +65,11 @@ final class Tally {
       "cost" -> Json.fromBoolean(scope.cost))
     val sc2 = scope.kinds.fold(sc)(k => sc.mapObject(_.add("kinds", Json.fromValues(k.map(Json.fromString)))))
     val sc3 = if (scope.activation) sc2 else sc2.mapObject(_.add("activation", Json.False))
+    val sc4 = if (scope.scripts) sc3 else sc3.mapObject(_.add("scripts", Json.False))
     Json.obj(
       "schema" -> Json.fromString("santa-runner-results/v1"),
       "santa" -> santa.fold(Json.Null)(Json.fromString),
-      "scope" -> sc3,
+      "scope" -> sc4,
       "slices" -> Json.fromFields(slices.toSeq.map { case (k, s) =>
         k -> Json.obj(
           "files" -> Json.fromValues(s.files.map(Json.fromString)),

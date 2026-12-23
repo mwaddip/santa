@@ -36,7 +36,8 @@ object Selection {
   }
 
   /** The files `scope` selects: its tiers; `any`, or a slot at or below its version; for a wire file, its one kind among
-    * `kinds` (when declared) and, when `activation` is false, not an `activation_rule: true` envelope. */
+    * `kinds` (when declared) and not an `activation_rule: true` or `script_rule: true` envelope when `activation` or
+    * `scripts` is false. */
   def select(files: Seq[VectorFile], vectors: Path, scope: Scope): Either[String, Seq[VectorFile]] = {
     val vmax = Scope.Versions.indexOf(scope.version)
     if (vmax < 0) return Left(s"unknown version ${q(scope.version)}")
@@ -45,7 +46,7 @@ object Selection {
         val i = Scope.Versions.indexOf(f.version)
         val slot = f.version == "any" || (i >= 0 && i <= vmax)
         if (!scope.tiers.contains(f.tier) || !slot) Right(done)
-        else if (f.tier == "wire" && (scope.kinds.isDefined || !scope.activation)) {
+        else if (f.tier == "wire" && (scope.kinds.isDefined || !scope.activation || !scope.scripts)) {
           val text = new String(Files.readAllBytes(vectors.resolve(f.rel)), "UTF-8")
           parse(text) match {
             case Left(e) => Left(s"vectors/${f.rel}: $e")
@@ -55,8 +56,10 @@ object Selection {
               kinds match {
                 case Vector(k) if k.nonEmpty =>
                   val kindOk = scope.kinds.forall(_.contains(k))
-                  val ruled = doc.hcursor.downField("activation_rule").as[Boolean].getOrElse(false)
-                  Right(if (kindOk && (scope.activation || !ruled)) done :+ f else done)
+                  val actRule = doc.hcursor.downField("activation_rule").as[Boolean].getOrElse(false)
+                  val scrRule = doc.hcursor.downField("script_rule").as[Boolean].getOrElse(false)
+                  val keep = kindOk && (scope.activation || !actRule) && (scope.scripts || !scrRule)
+                  Right(if (keep) done :+ f else done)
                 case ks => Left(s"vectors/${f.rel}: a wire file holds one kind, this one ${ks.mkString("[", ", ", "]")}")
               }
           }

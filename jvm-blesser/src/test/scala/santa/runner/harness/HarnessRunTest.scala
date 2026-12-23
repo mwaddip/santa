@@ -132,4 +132,19 @@ class HarnessRunTest extends munit.FunSuite with Scratch {
     assertEquals(_root_.santa.runner.Runner.verbError(Array("run", "a", "b", "c")), None)
     assertEquals(_root_.santa.runner.Runner.verbError(Array("some/vector.json")), None)
   }
+
+  test("results.json omits scripts when true and writes scripts false after activation") {
+    val t = new Tally
+    val defScope = Scope("v6", Seq("eval"), cost = true, kinds = None, activation = true, scripts = true)
+    val defRes = t.resultsJson(None, defScope)
+    ResultsShape.check(defRes)
+    assertEquals(defRes.hcursor.downField("scope").focus.flatMap(_.asObject).map(_.keys.toVector),
+      Some(Vector("version", "tiers", "cost")))
+    val offScope = Scope("v6", Seq("wire"), cost = true, kinds = Some(Seq("Box")), activation = false, scripts = false)
+    val offRes = t.resultsJson(None, offScope)
+    ResultsShape.check(offRes)
+    assertEquals(offRes.hcursor.downField("scope").focus.flatMap(_.asObject).map(_.keys.toVector),
+      Some(Vector("version", "tiers", "cost", "kinds", "activation", "scripts")))
+    assertEquals(offRes.hcursor.downField("scope").downField("scripts").as[Boolean], Right(false))
+  }
 }
