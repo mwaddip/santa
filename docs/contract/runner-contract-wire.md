@@ -202,7 +202,9 @@ arms are named non-goals, to be specified when built (do not implement against t
   placeholder or an operation reject; the JVM writes a Constant and a constant Boolean collection back in
   their own forms — `Transaction.extension_evaluated_values`, `{Box,Transaction}.register_evaluated_values`;
   the `wire/v5/authored/` file pins the one pre-v3 difference, an Upcast of a constant written as the
-  constant);
+  constant); a `Downcast` or `Upcast` at the root of an extension value rejects at every tree version, while the
+  same node as a Tuple's or a collection's item parses, and below tree v3 the strip reaches inside that framing and
+  into the item (`Transaction.extension_downcast_values`);
   the reader's scope
   (a block's transactions each parse on a fresh reader, so neither leaked levels nor `ValDef` types
   reach the next transaction, while one transaction's outputs share theirs —

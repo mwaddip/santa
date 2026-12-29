@@ -58,11 +58,11 @@ the `(activated, ergoTree)` version it was blessed under.
 
 ## Wire
 
-1,561 entries, each `bytes → the reference's re-serialization`, or a refusal. By kind:
+1,573 entries, each `bytes → the reference's re-serialization`, or a refusal. By kind:
 
 | Kind | Entries |
 |---|---|
-| Transaction | 535 |
+| Transaction | 547 |
 | Box | 419 |
 | ErgoTree | 359 |
 | Constant | 201 |
@@ -94,6 +94,10 @@ it ([contract §1](contract/runner-contract-wire.md#1-what-a-wire-runner-is)).
 - **ContextExtension bounds:** a count of 128 or more, and a variable id of `0x80` or more (since sigma-state 6.0.5);
 - **ContextExtension values:** a v6-only type (`CheckV6Type`: Option, Header, UnsignedBigInt), and a value nested past
   the reader's 110-level cap;
+- **ContextExtension values, the root cast:** a `Downcast` or `Upcast` at the root of an extension value rejects — the
+  value is cast to `EvaluatedValue` and a Transformer is not one, at every tree version. The same node one level down,
+  a Tuple's or a collection's item, parses; below tree v3 the serializer's Upcast strip reaches inside that framing and
+  into the item, while an Upcast whose operand is not a Constant is kept (`Transaction.extension_downcast_values`);
 - **parse depth:** the same cap on registers, tree bodies, segregated constants, SigmaBooleans and a Box nested in an
   extension. It also covers the levels a soft-fork-degraded tree leaves on the reader, including when the degrade is
   nested inside a tree that parses;
