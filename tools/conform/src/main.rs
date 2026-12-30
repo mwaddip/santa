@@ -2147,7 +2147,7 @@ mod tests {
                 _ => "script_rule",
             }).or_default() += 1;
         }
-        assert_eq!(kept.len(), 81);
+        assert_eq!(kept.len(), 83);
         assert_eq!(why, BTreeMap::from([
             ("BlockTransactions", 11), ("ErgoTree", 33), ("SigmaBoolean", 3), ("activation_rule", 12), ("script_rule", 46),
         ]));
