@@ -89,7 +89,7 @@ object AuthoredWireEvaluatedValuesDowncast extends BoxTreeWireFixtures {
 
   private val Cast = "ClassCastException"
   private val RootCast = "the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a " +
-    "Transformer is not one (values.scala:310): ClassCastException"
+    "Transformer is not one (values.scala:310): ClassCastException."
   private val ItemsNotCast = "A Tuple's and a collection's items are read without that cast, so the root parses"
 
   // The six values, as AST nodes. Int(1) is the operand everywhere: it is the only operand whose Upcast is stripped
@@ -115,7 +115,7 @@ object AuthoredWireEvaluatedValuesDowncast extends BoxTreeWireFixtures {
         "re-serialization. D4 answers it one level down.",
         extOf(DowncastUpcast, "7d7e04020506", 3, 3), Seq(Cast), 3, 3),
       rejectAt("ext-d3-upcast-over-downcast-reject#2", kind,
-        s"$ext = 7e 7d 04 02 05 06, Upcast(Downcast(Int(1), Long), BigInt): the root is an Upcast, so $RootCast. " +
+        s"$ext = 7e 7d 04 02 05 06, Upcast(Downcast(Int(1), Long), BigInt): the root is an Upcast, so $RootCast " +
         "Below tree v3 this value is written as itself: the strip yields a Downcast, which is not a Constant, so the " +
         "original node is written (ValueSerializer.scala:372-373).",
         extOf(UpcastDowncast, "7e7d04020506", 3, 3), Seq(Cast), 3, 3),
@@ -132,7 +132,7 @@ object AuthoredWireEvaluatedValuesDowncast extends BoxTreeWireFixtures {
       acceptAt("ext-d6-coll-of-upcast-accept#5", kind,
         s"$ext = 83 01 05 7e 04 02 05, a ConcreteCollection Coll[Long] whose one item is Upcast(Int(1), Long). The " +
         "item's type matches the declared element type, so ConcreteCollectionSerializer's assert passes. " +
-        "$ItemsNotCast Round-trip identity at tree v3.",
+        s"$ItemsNotCast. Round-trip identity at tree v3.",
         extOf(CollOfUpcast, "8301057e040205", 3, 3), 3, 3))))
   }
 
@@ -149,7 +149,7 @@ object AuthoredWireEvaluatedValuesDowncast extends BoxTreeWireFixtures {
         extOf(DowncastConst, "7d040205", 2, 2), Seq(Cast), 2, 2),
       rejectAt("ext-d2-downcast-over-upcast-below-v3-reject#1", kind,
         s"$ext = 7d 7e 04 02 05 06, the v6 file's D2, Downcast(Upcast(Int(1), Long), BigInt), under (2, 2): the root " +
-        "is a Downcast, so $RootCast Parsing is version-independent, so this rejects exactly where tree v3 rejects.",
+        s"is a Downcast, so $RootCast Parsing is version-independent, so this rejects exactly where tree v3 rejects.",
         extOf(DowncastUpcast, "7d7e04020506", 3, 3), Seq(Cast), 2, 2),
       rejectAt("ext-d3-upcast-over-downcast-below-v3-reject#2", kind,
         s"$ext = 7e 7d 04 02 05 06, the v6 file's D3, Upcast(Downcast(Int(1), Long), BigInt), under (2, 2): $RootCast " +

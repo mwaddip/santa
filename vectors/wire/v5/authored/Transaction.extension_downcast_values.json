@@ -7,7 +7,7 @@
       "name" : "ext-d1-downcast-root-const-below-v3-reject#0",
       "kind" : "Transaction",
       "source" : "santa:authored-downcast-values",
-      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7d 04 02 05, Downcast(Int(1), Long): the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException The bytes a v4+ block carries are the same at both tree versions, and parsing never strips, so a pre-6.0 node rejects it too.",
+      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7d 04 02 05, Downcast(Int(1), Long): the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException. The bytes a v4+ block carries are the same at both tree versions, and parsing never strips, so a pre-6.0 node rejects it too.",
       "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710001007d040205000001c0843d0008d3010000",
       "error" : "errored",
       "version" : {
@@ -19,7 +19,7 @@
       "name" : "ext-d2-downcast-over-upcast-below-v3-reject#1",
       "kind" : "Transaction",
       "source" : "santa:authored-downcast-values",
-      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7d 7e 04 02 05 06, the v6 file's D2, Downcast(Upcast(Int(1), Long), BigInt), under (2, 2): the root is a Downcast, so $RootCast Parsing is version-independent, so this rejects exactly where tree v3 rejects.",
+      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7d 7e 04 02 05 06, the v6 file's D2, Downcast(Upcast(Int(1), Long), BigInt), under (2, 2): the root is a Downcast, so the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException. Parsing is version-independent, so this rejects exactly where tree v3 rejects.",
       "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710001007d7e04020506000001c0843d0008d3010000",
       "error" : "errored",
       "version" : {
@@ -31,7 +31,7 @@
       "name" : "ext-d3-upcast-over-downcast-below-v3-reject#2",
       "kind" : "Transaction",
       "source" : "santa:authored-downcast-values",
-      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7e 7d 04 02 05 06, the v6 file's D3, Upcast(Downcast(Int(1), Long), BigInt), under (2, 2): the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException Under (2, 2): below tree v3 the serializer drops an Upcast only when the stripped value is a Constant (ValueSerializer.scala:157-169, :362-390). The strip yields a Downcast here, which is not a Constant, so even a re-serialization would keep the framing — the v6 file's identity twin.",
+      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7e 7d 04 02 05 06, the v6 file's D3, Upcast(Downcast(Int(1), Long), BigInt), under (2, 2): the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException. Under (2, 2): below tree v3 the serializer drops an Upcast only when the stripped value is a Constant (ValueSerializer.scala:157-169, :362-390). The strip yields a Downcast here, which is not a Constant, so even a re-serialization would keep the framing — the v6 file's identity twin.",
       "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710001007e7d04020506000001c0843d0008d3010000",
       "error" : "errored",
       "version" : {

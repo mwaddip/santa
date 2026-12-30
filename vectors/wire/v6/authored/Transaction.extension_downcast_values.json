@@ -7,7 +7,7 @@
       "name" : "ext-d1-downcast-root-const-reject#0",
       "kind" : "Transaction",
       "source" : "santa:authored-downcast-values",
-      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7d 04 02 05, Downcast(Int(1), Long): the root is a Transformer, so the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException The strip decides how a value is written, never what parses, so the same bytes reject under (2, 2) as well (the v5 twin).",
+      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7d 04 02 05, Downcast(Int(1), Long): the root is a Transformer, so the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException. The strip decides how a value is written, never what parses, so the same bytes reject under (2, 2) as well (the v5 twin).",
       "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710001007d040205000001c0843d0008d3010000",
       "error" : "errored",
       "version" : {
@@ -19,7 +19,7 @@
       "name" : "ext-d2-downcast-over-upcast-reject#1",
       "kind" : "Transaction",
       "source" : "santa:authored-downcast-values",
-      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7d 7e 04 02 05 06, Downcast(Upcast(Int(1), Long), BigInt): the root is a Downcast, so the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException Whether the below-v3 Upcast strip reaches inside the framing cannot be seen at the root — a reject has no re-serialization. D4 answers it one level down.",
+      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 7d 7e 04 02 05 06, Downcast(Upcast(Int(1), Long), BigInt): the root is a Downcast, so the extension's value is cast to EvaluatedValue (ContextExtension.scala:61) and a Transformer is not one (values.scala:310): ClassCastException. Whether the below-v3 Upcast strip reaches inside the framing cannot be seen at the root — a reject has no re-serialization. D4 answers it one level down.",
       "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710001007d7e04020506000001c0843d0008d3010000",
       "error" : "errored",
       "version" : {
@@ -65,7 +65,7 @@
       "name" : "ext-d6-coll-of-upcast-accept#5",
       "kind" : "Transaction",
       "source" : "santa:authored-downcast-values",
-      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 83 01 05 7e 04 02 05, a ConcreteCollection Coll[Long] whose one item is Upcast(Int(1), Long). The item's type matches the declared element type, so ConcreteCollectionSerializer's assert passes. $ItemsNotCast Round-trip identity at tree v3.",
+      "description" : "A one-input transaction whose input 0 carries the extension {0: v}, with v = 83 01 05 7e 04 02 05, a ConcreteCollection Coll[Long] whose one item is Upcast(Int(1), Long). The item's type matches the declared element type, so ConcreteCollectionSerializer's assert passes. A Tuple's and a collection's items are read without that cast, so the root parses. Round-trip identity at tree v3.",
       "bytes_hex" : "0100a19de1b5fa998df5a48630a611180690abad5270c33f23a79baba2f8840d710001008301057e040205000001c0843d0008d3010000",
       "version" : {
         "activated" : 3,
